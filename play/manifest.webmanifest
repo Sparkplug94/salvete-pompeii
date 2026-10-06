@@ -1,0 +1,15 @@
+{
+  "name": "Nǐ Hǎo, Shanghai · 你好，上海",
+  "short_name": "你好上海",
+  "description": "A pixel-art Mandarin learning adventure set in Shanghai (HSK 1–4).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#17131d",
+  "theme_color": "#17131d",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

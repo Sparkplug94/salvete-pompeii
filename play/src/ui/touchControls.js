@@ -56,7 +56,7 @@ export class TouchControls {
     // where the browser allows it (Android, installed app) the screen is locked.
     const rotate = document.createElement('div');
     rotate.className = 'rotate-hint';
-    rotate.innerHTML = '<div class="rh-phone">📱</div><b class="zh">请横屏</b><span>Turn your phone sideways to play</span>';
+    rotate.innerHTML = '<div class="rh-phone">📱</div><b class="zh">Converte!</b><span>Turn your phone sideways to play</span>';
     document.body.appendChild(rotate);
     window.addEventListener('pointerdown', () => {
       if (this.on) screen.orientation?.lock?.('landscape').catch(() => {});

@@ -189,7 +189,7 @@ export class DialogueBox {
   }
 }
 
-// ['中文', 'pīnyīn', 'English'] – a single line, not a list of lines.
+// ['Latīna', 'English'] or Nǐ Hǎo's ['中文', 'pīnyīn', 'English'] – a single line, not a list of lines.
 function isTuple(v) {
-  return Array.isArray(v) && v.length <= 3 && typeof v[0] === 'string' && /[㐀-鿿]/.test(v[0]) && typeof v[1] === 'string';
+  return Array.isArray(v) && v.length >= 2 && v.length <= 3 && v.every((x) => typeof x === 'string');
 }

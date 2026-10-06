@@ -191,7 +191,7 @@ export class WorldScene {
   // on to the next location), keeping the ones that stay in place.
   refreshNpcs() {
     const defs = (this.map.def.npcs ?? []).filter((n) => !n.when || n.when(this.state));
-    const keep = this.npcs.filter((n) => defs.includes(n.def));
+    const keep = this.npcs.filter((n) => defs.includes(n.def) || n.chaser);
     for (const d of defs) if (!keep.some((n) => n.def === d)) keep.push(new NPC(d));
     this.npcs = keep;
     this.syncFollower(false);

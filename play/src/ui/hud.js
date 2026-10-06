@@ -265,7 +265,7 @@ export class Hud {
           <div><b>${stars}</b><span>task stars</span></div>
           <div><b>${mins}′</b><span>play time</span></div>
         </div>
-        <p class="sc-levels">HSK 1 <b>${lv(1).known}/${lv(1).total}</b> · HSK 2 <b>${lv(2).known}/${lv(2).total}</b> · HSK 3 <b>${lv(3).known}/${lv(3).total}</b> · HSK 4 <b>${lv(4).known}/${lv(4).total}</b></p>
+        <p class="sc-levels">Gradus I words <b>${lv(1).known}/${lv(1).total}</b> · names and places <b>${lv(0).known}/${lv(0).total}</b></p>
         <p>${S.blurb}</p>
         <p class="sc-next">${S.next}</p>
         <p class="sc-tip">Tip: replay tasks without hints to push words to <b>Mastered</b>.</p>`,

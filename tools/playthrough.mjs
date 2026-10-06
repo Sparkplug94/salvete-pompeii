@@ -45,6 +45,9 @@ async function settle(max = 200) {
   for (let i = 0; i < max; i++) {
     const s = await state();
     if (s.scene === 'EncounterScene') return s;
+    // the stage-complete screen (a modal) appears while a script is running
+    const modalBtn = await page.$('.modal .btn.primary');
+    if (modalBtn) { await snap('stage-complete'); await modalBtn.click(); await wait(400); continue; }
     if (s.choice) { await page.keyboard.press('1'); await wait(250); continue; }
     if (s.dialog) { await page.keyboard.press('Space'); await wait(160); continue; }
     if (s.busy || s.warping || s.trans) { await wait(150); continue; }
@@ -267,7 +270,7 @@ if (STEAL) {
   await settle();
   await snap('chase');
   // stand still and get caught
-  for (let i = 0; i < 40 && (await state()).scene !== 'EncounterScene'; i++) await wait(250);
+  for (let i = 0; i < 40 && (await state()).scene !== 'EncounterScene'; i++) { await settle(); await wait(250); }
   await playEncounter('excusatio');
   await expectFlag('paidForLoaves');
 } else {

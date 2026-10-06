@@ -1,0 +1,351 @@
+// Scripted playthrough of Stage I in a real browser, through the visible
+// controls: arrow keys to walk, Space to talk, clicks on encounter options,
+// tiles and coins. Fails loudly on page errors or a stuck story.
+//
+// Usage: node tools/serve.mjs 4180 &  node tools/playthrough.mjs [url] [--steal]
+// Screenshots go to tools/out/.
+
+import { mkdir } from 'node:fs/promises';
+
+const pw = await import(process.env.PLAYWRIGHT_MODULE_PATH ?? '/tmp/fieldnotes-browser/node_modules/playwright/index.js');
+const chromium = pw.chromium ?? pw.default.chromium;
+const url = process.argv.find((a) => a.startsWith('http')) ?? 'http://localhost:4180/play/';
+const STEAL = process.argv.includes('--steal');
+const OUT = new URL('./out/', import.meta.url).pathname;
+await mkdir(OUT, { recursive: true });
+
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1100, height: 720 } });
+const errors = [];
+page.on('pageerror', (e) => errors.push(e.message));
+page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('404')) errors.push(m.text()); });
+const wait = (ms) => page.waitForTimeout(ms);
+const ev = (fn, arg) => page.evaluate(fn, arg);
+let shot = 0;
+const snap = async (name) => page.screenshot({ path: `${OUT}${String(++shot).padStart(2, '0')}-${name}.png` });
+function check() {
+  if (errors.length) throw new Error(`page errors:\n${errors.join('\n')}`);
+}
+
+// ------------------------------------------------------------ helpers
+
+const state = () => ev(() => {
+  const g = window.game;
+  const w = g.world;
+  const top = g.router.top;
+  return {
+    map: g.state.mapId, x: w?.player?.x, y: w?.player?.y, flags: { ...g.state.flags },
+    money: g.state.money, scene: top?.constructor?.name, busy: w?.busy, dialog: w?.dialog?.active,
+    choice: Boolean(w?.dialog?.choice), warping: w?.warping, trans: g.transitions.active,
+  };
+});
+
+async function settle(max = 200) {
+  // Click through overworld dialogue until the world is free (or an encounter starts).
+  for (let i = 0; i < max; i++) {
+    const s = await state();
+    if (s.scene === 'EncounterScene') return s;
+    if (s.choice) { await page.keyboard.press('1'); await wait(250); continue; }
+    if (s.dialog) { await page.keyboard.press('Space'); await wait(160); continue; }
+    if (s.busy || s.warping || s.trans) { await wait(150); continue; }
+    // stage-complete or other modal
+    const modal = await page.$('.modal .btn.primary');
+    if (modal) { await modal.click(); await wait(300); continue; }
+    return s;
+  }
+  throw new Error('world never settled');
+}
+
+// Shortest walkable path on the current map (tiles + NPCs), then walk it.
+async function walkTo(tx, ty, { adjacent = false } = {}) {
+  const startMap = (await state()).map;
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const now = await settle();
+    if (now.map !== startMap || now.scene !== 'WorldScene') return now; // a door or a script took over
+    const path = await ev(([tx, ty, adjacent]) => {
+      const w = window.game.world;
+      const blocked = (x, y) => w.map.tile(x, y) === undefined || window.__blocked(w, x, y);
+      const start = [w.player.x, w.player.y];
+      const key = (x, y) => `${x},${y}`;
+      const prev = new Map([[key(...start), null]]);
+      const q = [start];
+      const goal = (x, y) => (adjacent ? Math.abs(x - tx) + Math.abs(y - ty) === 1 : x === tx && y === ty);
+      while (q.length) {
+        const [x, y] = q.shift();
+        if (goal(x, y)) {
+          const out = [];
+          let k = key(x, y);
+          while (prev.get(k)) { out.unshift(k); k = prev.get(k); }
+          return out.map((s) => s.split(',').map(Number));
+        }
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const nx = x + dx, ny = y + dy;
+          if (prev.has(key(nx, ny)) || nx < 0 || ny < 0 || nx >= w.map.w || ny >= w.map.h) continue;
+          if (blocked(nx, ny) && !goal(nx, ny)) continue;
+          if (blocked(nx, ny)) continue;
+          prev.set(key(nx, ny), key(x, y));
+          q.push([nx, ny]);
+        }
+      }
+      return null;
+    }, [tx, ty, adjacent]);
+    if (!path) throw new Error(`no path to ${tx},${ty} on ${(await state()).map}`);
+    let ok = true;
+    for (const [nx, ny] of path) {
+      const s = await state();
+      if (s.x === nx && s.y === ny) continue;
+      const dir = nx > s.x ? 'ArrowRight' : nx < s.x ? 'ArrowLeft' : ny > s.y ? 'ArrowDown' : 'ArrowUp';
+      // Hold the key only until the step toward (nx, ny) has started, so the
+      // player doesn't overshoot; then wait for the step to finish.
+      await page.keyboard.down(dir);
+      let arrived = false;
+      for (let i = 0; i < 40; i++) {
+        await wait(20);
+        const m = await ev(() => { const p = window.game.world?.player; return p && { moving: p.moving, toX: p.toX, toY: p.toY, x: p.x, y: p.y }; });
+        if (!m || (m.moving && m.toX === nx && m.toY === ny) || (m.x === nx && m.y === ny)) { arrived = true; break; }
+      }
+      await page.keyboard.up(dir);
+      for (let i = 0; i < 30 && (await ev(() => window.game.world?.player?.moving)); i++) await wait(20);
+      await wait(30);
+      const t = await state();
+      if (t.map !== s.map || t.busy || t.scene !== 'WorldScene') return t; // warped or a script started
+      if (!arrived) {
+        if (process.env.DEBUG) console.log('stuck', JSON.stringify({ from: [s.x, s.y], to: [nx, ny], now: [t.x, t.y], map: t.map, dialog: t.dialog, busy: t.busy }));
+        ok = false;
+        break;
+      }
+    }
+    if (ok) return state();
+  }
+  throw new Error(`could not reach ${tx},${ty}`);
+}
+
+async function face(tx, ty) {
+  const s = await state();
+  const dir = tx > s.x ? 'ArrowRight' : tx < s.x ? 'ArrowLeft' : ty > s.y ? 'ArrowDown' : 'ArrowUp';
+  await page.keyboard.press(dir);
+  await wait(120);
+}
+
+async function talk(tx, ty) {
+  await walkTo(tx, ty, { adjacent: true });
+  await face(tx, ty);
+  await page.keyboard.press('Space');
+  await wait(400);
+}
+
+// Play an encounter to the end, answering right (or taking an outcome).
+async function playEncounter(name, { outcome = null, wrongFirst = false } = {}) {
+  // The encounter opens after a flash and a transition.
+  for (let i = 0; i < 40 && (await state()).scene !== 'EncounterScene'; i++) await wait(100);
+  if ((await state()).scene !== 'EncounterScene') throw new Error(`encounter ${name} never started`);
+  for (let i = 0; i < 60; i++) {
+    const info = await ev(() => {
+      const e = window.game.router.top;
+      if (e?.constructor?.name !== 'EncounterScene') return { done: true };
+      return { done: false, fsm: e.fsm.name, locked: e.locked, type: e.node?.step?.type, step: e.node?.step, nodeId: e.node?.id };
+    });
+    if (info.done) return;
+    if (process.env.DEBUG) console.log(name, info.fsm, info.nodeId, info.type, info.locked);
+    if (info.fsm === 'result') {
+      await wait(400);
+      await snap(`${name}-result`);
+      await page.click('.enc-result [data-r="continue"]');
+      await wait(1200);
+      continue;
+    }
+    if (info.fsm === 'intro' || info.locked) { await wait(300); continue; }
+    const s = info.step;
+    if (outcome && s.alt?.some((o) => o.outcome === outcome)) {
+      await page.click('.step-alt .opt.alt');
+      await wait(2500);
+      continue;
+    }
+    if (info.type === 'choice') {
+      const opts = await page.$$eval('.step-choice .opt', (els) => els.map((b) => b.querySelector('.o-hz').textContent));
+      const plain = (t) => t.normalize('NFD').replace(/[\u0304]/g, '').normalize('NFC');
+      const isRight = (t) => s.options.some((o) => o.correct && plain(o.zh) === plain(t));
+      if (wrongFirst) {
+        wrongFirst = false;
+        const wrongIdx = opts.findIndex((t) => !isRight(t));
+        if (wrongIdx >= 0) {
+          await page.click(`.step-choice .opt >> nth=${wrongIdx}`);
+          await snap(`${name}-wrong`);
+          await wait(3800);
+          continue;
+        }
+      }
+      const idx = opts.findIndex(isRight);
+      await page.click(`.step-choice .opt >> nth=${idx}`);
+      await wait(2200);
+    } else if (info.type === 'build') {
+      for (const form of s.target) {
+        const tiles = await page.$$('.build-bank .tile:not(.ghost)');
+        for (const t of tiles) {
+          if ((await t.$eval('.t-hz', (x) => x.textContent)).normalize('NFC') === form.normalize('NFC')) { await t.click(); break; }
+        }
+        await wait(120);
+      }
+      await page.click('.step-build [data-a="submit"]');
+      await wait(2200);
+    } else if (info.type === 'pay') {
+      let left = s.price;
+      const coins = [16, 4, 2, 1];
+      while (left > 0) {
+        const c = coins.find((v) => v <= left);
+        const idx = coins.length - 1 - coins.indexOf(c); // buttons are listed 1, 2, 4, 16
+        await page.click(`.pay-coins .money >> nth=${idx}`);
+        left -= c;
+        await wait(100);
+      }
+      await page.click('.step-pay [data-a="pay"]');
+      await wait(2200);
+    } else {
+      await page.keyboard.press('Space');
+      await wait(900);
+    }
+  }
+  throw new Error(`encounter ${name} did not finish`);
+}
+
+async function expectFlag(flag) {
+  const s = await settle();
+  if (!s.flags[flag]) throw new Error(`expected flag ${flag}; have ${Object.keys(s.flags).join(', ')}`);
+  console.log(`✓ ${flag}`);
+}
+
+async function sleepInBed() {
+  await talk(10, 2);
+  await settle();
+}
+
+// ------------------------------------------------------------ the play
+
+await page.goto(url);
+await wait(1200);
+await page.keyboard.press('Enter');
+await wait(600);
+await page.fill('.cc-name', 'Marcus');
+await snap('creator');
+await page.click('.cc-go');
+await wait(3500);
+await page.evaluate(() => {
+  // the playthrough's BFS uses the game's own collision test
+  return import('./src/world/collision.js').then((m) => { window.__blocked = (w, x, y) => m.isBlocked(w, x, y, w.player); });
+});
+await settle();
+await snap('harbour');
+check();
+
+// s1_salve: Fulvia on the quay
+await talk(15, 6);
+await playEncounter('salve', { wrongFirst: true });
+await expectFlag('arrived');
+
+// s1_avus: up through the gate, ask at the fountain, find the house
+await walkTo(14, 0);
+await settle();
+await snap('street');
+await talk(14, 5);
+await playEncounter('via');
+await expectFlag('knowsAvus');
+await walkTo(11, 4);
+await settle();
+await talk(3, 3);
+await playEncounter('avus');
+await expectFlag('metAvus');
+await snap('avus');
+
+// the bakery side quest (pay, or steal and get chased)
+await walkTo(5, 9);
+await settle();
+await walkTo(5, 4);
+await settle();
+await talk(6, 3);
+if (STEAL) {
+  await playEncounter('pistrinum', { outcome: 'stoleLoaf' });
+  await settle();
+  await snap('chase');
+  // stand still and get caught
+  for (let i = 0; i < 40 && (await state()).scene !== 'EncounterScene'; i++) await wait(250);
+  await playEncounter('excusatio');
+  await expectFlag('paidForLoaves');
+} else {
+  await playEncounter('pistrinum');
+  await expectFlag('boughtBread');
+  await walkTo(4, 7);
+  await settle();
+}
+
+// s1_isis: sleep, then the procession
+await walkTo(11, 4);
+await settle();
+await sleepInBed();
+await expectFlag('day2');
+await walkTo(5, 9);
+await settle();
+await snap('procession');
+await talk(24, 7);
+await playEncounter('lucerna');
+await expectFlag('sawProcession');
+
+// s1_milo
+await walkTo(13, 10);
+await settle();
+await playEncounter('milo_door');
+await settle();
+await expectFlag('metMilo');
+await snap('milo');
+
+// s1_hilaria: sleep at Avus's, then the Forum
+await walkTo(6, 9);
+await settle();
+await walkTo(11, 4);
+await settle();
+await sleepInBed();
+await expectFlag('hilariaDay');
+await walkTo(5, 9);
+await settle();
+await walkTo(39, 7);
+await settle();
+await talk(15, 8);
+await playEncounter('iudicium');
+await expectFlag('hilaria');
+await snap('forum');
+
+// s1_noctua: Photis at Milo's
+await walkTo(0, 10);
+await settle();
+await walkTo(13, 10);
+await settle();
+await talk(9, 3);
+await playEncounter('noctua');
+await expectFlag('sawOwl');
+
+// s1_asinus: sleep, back to Milo's, the transformation
+await walkTo(6, 9);
+await settle();
+await walkTo(11, 4);
+await settle();
+await sleepInBed();
+await expectFlag('owlNext');
+await walkTo(5, 9);
+await settle();
+await walkTo(13, 10);
+await settle();
+await playEncounter('asinus');
+await expectFlag('knowsCure');
+await snap('donkey');
+await walkTo(6, 9);
+await settle();
+await snap('donkey-street');
+await walkTo(11, 4);
+await settle();
+await expectFlag('robbed');
+await snap('end');
+
+const s = await state();
+console.log(`money ${s.money} · words ${await ev(() => window.game.lexicon.known().length)} · mastered ${await ev(() => window.game.lexicon.counts().mastered)}`);
+check();
+console.log('PLAYTHROUGH OK');
+await browser.close();

@@ -1,0 +1,13 @@
+{
+  "name": "salvete-pompeii",
+  "private": true,
+  "type": "module",
+  "description": "A pixel-art Latin adventure in Pompeii, AD 79. Built on the engine of Nǐ Hǎo, Shanghai.",
+  "scripts": {
+    "start": "node tools/serve.mjs 4180",
+    "lint": "node tools/lint.mjs",
+    "test": "node tools/lint.mjs && node tests/morph.test.mjs",
+    "playthrough": "node tools/playthrough.mjs",
+    "playthrough:steal": "node tools/playthrough.mjs --steal"
+  }
+}

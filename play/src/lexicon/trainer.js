@@ -1,76 +1,61 @@
-// 练 Trainer — the phone's vocabulary trainer. Spaced-repetition review of
-// every word you've discovered, in five modes:
+// The tablet's Trainer: spaced-repetition review of every word you've
+// discovered, in five modes:
 //   flash    flashcards (recall, flip, grade yourself)
-//   meaning  汉字 → pick the English meaning
-//   reverse  English → pick the 汉字
-//   listen   hear it → pick the 汉字 (no pinyin)
-//   tones    pick the pinyin with the right tone marks
+//   meaning  Latin → pick the English meaning
+//   reverse  English → pick the Latin
+//   listen   hear it → pick the Latin
+//   tones    Quantitās: pick the spelling with the right long vowels
+//            (Nǐ Hǎo's tone drill; the id is kept so saved stats still match)
 // Answers move words between Leitner boxes (lexicon.drill); sessions favour
 // words that are due and weak. A daily streak rewards coming back.
 
 import { shuffle } from '../core/rng.js';
-import { LEVEL_LABEL } from './hskData.js';
+import { LEVEL_LABEL } from './latinData.js';
 import { STATUS_LABEL } from './lexicon.js';
-import { pinyinTones } from '../audio/speech.js';
+import { stripMacrons } from './latin.js';
 
 const SESSION = 10;
 
 const MODES = [
-  { id: 'flash', icon: '🃏', zh: '闪卡', en: 'Flashcards', desc: 'Recall the meaning, flip, grade yourself' },
-  { id: 'meaning', icon: '💡', zh: '意思', en: 'Meaning quiz', desc: '汉字 → pick the English' },
-  { id: 'reverse', icon: '🔁', zh: '认字', en: 'Reverse quiz', desc: 'English → pick the 汉字' },
-  { id: 'listen', icon: '🔊', zh: '听力', en: 'Listening', desc: 'Hear it → pick the 汉字' },
-  { id: 'tones', icon: '🎵', zh: '声调', en: 'Tones', desc: 'Pick the correctly toned pinyin' },
+  { id: 'flash', icon: '🃏', zh: 'Chartae', en: 'Flashcards', desc: 'Recall the meaning, flip, grade yourself' },
+  { id: 'meaning', icon: '💡', zh: 'Sēnsus', en: 'Meaning quiz', desc: 'Latin → pick the English' },
+  { id: 'reverse', icon: '🔁', zh: 'Conversiō', en: 'Reverse quiz', desc: 'English → pick the Latin' },
+  { id: 'listen', icon: '🔊', zh: 'Audītus', en: 'Listening', desc: 'Hear it → pick the Latin' },
+  { id: 'tones', icon: 'ā', zh: 'Quantitās', en: 'Long vowels', desc: 'Pick the spelling with the right macrons' },
 ];
 
 const DECKS = [
   { id: 'smart', label: '⭐ Smart mix' },
   { id: 'due', label: '⏰ Due' },
   { id: 'weak', label: '💪 Weak' },
-  { id: '1', label: 'HSK 1' },
-  { id: '2', label: 'HSK 2' },
-  { id: '3', label: 'HSK 3' },
-  { id: '4', label: 'HSK 4' },
-  { id: '0', label: 'Places' },
+  { id: '1', label: 'Gradus I' },
+  { id: '0', label: 'Names' },
 ];
 
-// ---------------------------------------------------------------- tones ---
+// ---------------------------------------------------------- vowel length ---
 
-const MARKS = { a: 'āáǎà', e: 'ēéěè', i: 'īíǐì', o: 'ōóǒò', u: 'ūúǔù', ü: 'ǖǘǚǜ' };
+const LONG = { a: 'ā', e: 'ē', i: 'ī', o: 'ō', u: 'ū', y: 'ȳ', A: 'Ā', E: 'Ē', I: 'Ī', O: 'Ō', U: 'Ū' };
 
-function markedVowel(ch) {
-  for (const [v, marks] of Object.entries(MARKS)) {
-    const t = marks.indexOf(ch);
-    if (t >= 0) return { v, tone: t + 1 };
-  }
-  return null;
-}
-
-export function stripTones(py) {
-  return [...py.normalize('NFC')].map((ch) => markedVowel(ch)?.v ?? ch).join('');
-}
-
-// Same pinyin with at least one syllable's tone changed.
-function retone(py, rand = Math.random) {
-  const chars = [...py.normalize('NFC')];
-  const idx = chars.map((c, i) => (markedVowel(c) ? i : -1)).filter((i) => i >= 0);
+// The same word with the length of one or more vowels flipped.
+function relength(word, rand = Math.random) {
+  const chars = [...stripMacrons(word)];
+  const orig = [...word.normalize('NFC')];
+  const idx = chars.map((c, i) => (LONG[c] ? i : -1)).filter((i) => i >= 0);
   if (!idx.length) return null;
-  const out = [...chars];
+  const out = [...orig];
   const force = idx[Math.floor(rand() * idx.length)];
   for (const i of idx) {
     if (i !== force && rand() < 0.5) continue;
-    const { v, tone } = markedVowel(chars[i]);
-    const choices = [1, 2, 3, 4].filter((t) => t !== tone);
-    out[i] = MARKS[v][choices[Math.floor(rand() * choices.length)] - 1];
+    out[i] = orig[i] === chars[i] ? LONG[chars[i]] : chars[i];
   }
   return out.join('');
 }
 
-function toneVariants(py) {
-  const seen = new Set([py]);
+function toneVariants(word) {
+  const seen = new Set([word]);
   const out = [];
   for (let tries = 0; tries < 40 && out.length < 3; tries++) {
-    const v = retone(py);
+    const v = relength(word);
     if (v && !seen.has(v)) {
       seen.add(v);
       out.push(v);
@@ -109,7 +94,7 @@ export class Trainer {
 
   pool(mode) {
     let words = this.lex.known();
-    if (mode === 'tones') words = words.filter((w) => pinyinTones(w.pinyin).some((t) => t !== 5) && toneVariants(w.pinyin).length >= 3);
+    if (mode === 'tones') words = words.filter((w) => toneVariants(w.lemma).length >= 3);
     const d = this.deck;
     if (d === 'due') words = words.filter((w) => this.lex.isDue(w.id));
     else if (d === 'weak') words = words.filter((w) => (this.lex.record(w.id)?.box ?? 0) <= 1 && this.lex.status(w.id) !== 'mastered');
@@ -148,7 +133,7 @@ export class Trainer {
     const st = this.stats();
     const streak = this.streak();
     this.body.innerHTML = `
-      <div class="app-head"><h3><span class="zh">练</span> Trainer</h3><span class="tr-streak" title="Days in a row">🔥 ${streak} day${streak === 1 ? '' : 's'}</span></div>
+      <div class="app-head"><h3><span class="zh">Exercitātiō</span> Trainer</h3><span class="tr-streak" title="Days in a row">🔥 ${streak} day${streak === 1 ? '' : 's'}</span></div>
       <div class="lex-sum tr-sum">
         <div><b>${known.length}</b>words known</div>
         <div class="${due ? 'tr-due' : ''}"><b>${due}</b>due now</div>
@@ -189,7 +174,7 @@ export class Trainer {
   options(w) {
     const mode = this.session.mode;
     if (mode === 'tones') {
-      return shuffle([{ text: w.pinyin, correct: true }, ...toneVariants(w.pinyin).map((t) => ({ text: t, correct: false }))]);
+      return shuffle([{ text: w.lemma, correct: true }, ...toneVariants(w.lemma).map((t) => ({ text: t, correct: false }))]);
     }
     const others = this.lex.known().filter((x) => x.id !== w.id && (mode !== 'meaning' || x.en !== w.en));
     const same = others.filter((x) => x.level === w.level);
@@ -204,28 +189,28 @@ export class Trainer {
     s.flipped = false;
     const head = `<div class="app-head tr-head"><button class="chip" data-act="quit">‹ Quit</button>
       <span class="tr-progress"><i style="width:${(s.i / s.words.length) * 100}%"></i></span><small>${s.i + 1}/${s.words.length}</small></div>`;
-    const say = () => this.game.speech.speak(w.hanzi, w.pinyin);
+    const say = () => this.game.speech.speak(w.lemma);
     let prompt = '';
-    if (s.mode === 'flash' || s.mode === 'meaning') prompt = `<div class="tr-hz">${w.hanzi}</div>${s.mode === 'meaning' ? `<div class="tr-py py">${w.pinyin}</div>` : ''}`;
+    if (s.mode === 'flash' || s.mode === 'meaning') prompt = `<div class="tr-hz">${w.lemma}</div>${s.mode === 'meaning' ? `<div class="tr-py">${w.dict}</div>` : ''}`;
     if (s.mode === 'reverse') prompt = `<div class="tr-en">${w.en}</div><div class="tr-sub">${LEVEL_LABEL[w.level]} · ${w.cat}</div>`;
     if (s.mode === 'listen') prompt = '<button class="tr-listen" data-act="say">🔊</button><div class="tr-sub">Tap to hear it again</div>';
-    if (s.mode === 'tones') prompt = `<div class="tr-hz">${w.hanzi}</div><div class="tr-plain">${stripTones(w.pinyin)}</div><div class="tr-sub">${w.en}</div>`;
+    if (s.mode === 'tones') prompt = `<div class="tr-hz">${stripMacrons(w.lemma)}</div><div class="tr-sub">${w.en}</div>`;
 
     let body = '';
     if (s.mode === 'flash') {
-      body = `<div class="tr-back hidden"><div class="tr-py">${w.pinyin}</div><div class="tr-en">${w.en}</div>
+      body = `<div class="tr-back hidden"><div class="tr-py">${w.dict}</div><div class="tr-en">${w.en}</div>
           ${w.example ? `<div class="tr-ex">${w.example.zh}<small>${w.example.en}</small></div>` : ''}</div>
         <div class="tr-actions">
           <button class="btn primary" data-act="flip">Show answer <kbd>Space</kbd></button>
-          <button class="btn ghost hidden" data-grade="0">✗ 再来 Again <kbd>1</kbd></button>
-          <button class="btn primary hidden" data-grade="1">✓ 记得 Got it <kbd>2</kbd></button>
+          <button class="btn ghost hidden" data-grade="0">✗ Iterum · Again <kbd>1</kbd></button>
+          <button class="btn primary hidden" data-grade="1">✓ Teneō · Got it <kbd>2</kbd></button>
         </div>`;
     } else {
       s.opts = this.options(w);
       body = `<div class="tr-opts ${s.mode}">${s.opts.map((o, i) => {
         const inner = s.mode === 'meaning' ? o.word.en
           : s.mode === 'tones' ? o.text
-            : `<span class="tr-o-hz">${o.word.hanzi}</span>${s.mode === 'reverse' ? `<span class="py">${o.word.pinyin}</span>` : ''}`;
+            : `<span class="tr-o-hz">${o.word.lemma}</span>${s.mode === 'reverse' ? `<span class="py">${o.word.dict}</span>` : ''}`;
         return `<button class="tr-opt" data-opt="${i}"><kbd>${i + 1}</kbd>${inner}</button>`;
       }).join('')}</div>
       <div class="tr-feedback"></div>
@@ -250,7 +235,7 @@ export class Trainer {
     this.body.querySelectorAll('[data-grade]').forEach((b) => b.classList.remove('hidden'));
     this.game.sfx.menu();
     const w = this.current();
-    this.game.speech.speak(w.hanzi, w.pinyin);
+    this.game.speech.speak(w.lemma);
   }
 
   grade(correct) {
@@ -273,9 +258,9 @@ export class Trainer {
     if (!correct) btns[i].classList.add('wrong');
     const w = this.current();
     const st = this.lex.status(w.id);
-    this.body.querySelector('.tr-feedback').innerHTML = `${correct ? '✓ 对！' : '✗ 不对'} <b class="zh">${w.hanzi}</b> <span class="py">${w.pinyin}</span> — ${w.en} <span class="badge st-${st}">${STATUS_LABEL[st]}</span>`;
+    this.body.querySelector('.tr-feedback').innerHTML = `${correct ? '✓ Rēctē!' : '✗ Nōn rēctē'} <b class="zh">${w.lemma}</b> <span class="py">${w.dict}</span> — ${w.en} <span class="badge st-${st}">${STATUS_LABEL[st]}</span>`;
     this.body.querySelector('[data-act="next"]').classList.remove('hidden');
-    this.game.speech.speak(w.hanzi, w.pinyin);
+    this.game.speech.speak(w.lemma);
   }
 
   record(correct) {
@@ -328,11 +313,11 @@ export class Trainer {
     const mode = MODES.find((m) => m.id === s.mode);
     const missed = [...new Set(s.missed)].map((id) => this.lex.get(id));
     this.body.innerHTML = `
-      <div class="app-head"><h3><span class="zh">练</span> ${mode.en}</h3><span class="tr-streak">🔥 ${this.streak()}</span></div>
+      <div class="app-head"><h3><span class="zh">${mode.zh}</span> ${mode.en}</h3><span class="tr-streak">🔥 ${this.streak()}</span></div>
       <div class="tr-result">
         <div class="stars">${[1, 2, 3].map((i) => `<span class="${i <= stars ? 'on' : ''}">★</span>`).join('')}</div>
         <div class="tr-score"><b>${s.correct}</b>/${s.words.length}</div>
-        <div class="tr-sub">${pct === 1 ? '太棒了！Perfect!' : pct >= 0.7 ? '很好！Great work!' : '加油！Keep going!'}</div>
+        <div class="tr-sub">${pct === 1 ? 'Optimē! Perfect!' : pct >= 0.7 ? 'Bene! Great work!' : 'Perge! Keep going!'}</div>
       </div>
       ${missed.length ? `<div class="tr-missed"><h4>Review these</h4>${missed.map((w) => `<button class="res-chip" data-say="${w.id}"><span class="hz">${w.hanzi}</span><span class="py">${w.pinyin}</span><span class="tr-m-en">${w.en}</span></button>`).join('')}</div>` : ''}
       <div class="tr-actions">
@@ -341,7 +326,7 @@ export class Trainer {
       </div>`;
     this.body.querySelectorAll('[data-say]').forEach((b) => b.addEventListener('click', () => {
       const w = this.lex.get(b.dataset.say);
-      this.game.speech.speak(w.hanzi, w.pinyin);
+      this.game.speech.speak(w.lemma);
     }));
     this.body.querySelector('[data-act="home"]').addEventListener('click', () => this.quit());
     this.body.querySelector('[data-act="again"]').addEventListener('click', () => this.start(s.mode));

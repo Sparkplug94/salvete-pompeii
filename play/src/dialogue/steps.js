@@ -4,8 +4,8 @@
 
 import { shuffle } from '../core/rng.js';
 import { buildStep } from './sentenceBuilder.js';
-import { renderHanzi } from './hanziText.js';
-import { toChineseNumber } from './dialogueTree.js';
+import { renderHanzi, showLatin } from './hanziText.js';
+import { roman, numberWord } from '../lexicon/latin.js';
 import { mappickStep, menuStep, shootStep } from './stageTwoSteps.js';
 import { routeStep } from './stageThreeSteps.js';
 
@@ -52,7 +52,7 @@ function choiceStep(step, ctx) {
   const buttons = opts.map((o, i) => {
     const b = document.createElement('button');
     b.className = 'opt';
-    b.innerHTML = `<kbd>${i + 1}</kbd><span class="o-hz">${o.zh}</span><span class="o-py py">${o.py}</span><span class="o-say" title="Hear it">🔊</span>`;
+    b.innerHTML = `<kbd>${i + 1}</kbd><span class="o-hz">${showLatin(o.zh, game)}</span><span class="o-say" title="Hear it">🔊</span>`;
     b.querySelector('.o-say').addEventListener('click', (e) => {
       e.stopPropagation();
       game.speech.speak(o.zh, o.py);
@@ -171,30 +171,30 @@ export function noteEl(note, game) {
 
 // ------------------------------------------------------------------ pay ---
 
+// Roman coins, valued in asses (state.money is kept in asses).
 const COINS = [
-  { v: 1, label: '¥1', zh: '一块', cls: 'coin' },
-  { v: 5, label: '¥5', zh: '五块', cls: 'note five' },
-  { v: 10, label: '¥10', zh: '十块', cls: 'note ten' },
-  { v: 20, label: '¥20', zh: '二十块', cls: 'note twenty' },
-  { v: 50, label: '¥50', zh: '五十块', cls: 'note fifty' },
-  { v: 100, label: '¥100', zh: '一百块', cls: 'note hundred' },
+  { v: 1, label: 'I', zh: 'as', cls: 'coin as' },
+  { v: 2, label: 'II', zh: 'dupondius', cls: 'coin dupondius' },
+  { v: 4, label: 'IV', zh: 'sēstertius', cls: 'coin sestertius' },
+  { v: 16, label: 'XVI', zh: 'dēnārius', cls: 'coin denarius' },
 ];
+export const asses = (n) => `${roman(n) || '0'} ${n === 1 ? 'as' : 'assēs'}`;
 
 function payStep(step, ctx) {
   const { game } = ctx;
   const state = game.state;
   if (state.money < step.price) {
     let gift = 0;
-    while (state.money + gift < step.price) gift += 50;
+    while (state.money + gift < step.price) gift += 16;
     state.money += gift;
-    game.bus.emit('toast', { icon: '🧧', text: `小李 sent you a 红包 (hóngbāo): +¥${gift}` });
+    game.bus.emit('toast', { icon: '🪙', text: `Avus slipped you some coins: +${asses(gift)}` });
   }
   let tray = [];
   const el = document.createElement('div');
   el.className = 'step-pay';
   el.innerHTML = `
     <div class="pay-row">
-      <div class="pay-wallet">钱包 <b></b></div>
+      <div class="pay-wallet">Purse <b></b></div>
       <div class="pay-coins"></div>
     </div>
     <div class="pay-row">
@@ -203,7 +203,7 @@ function payStep(step, ctx) {
     </div>
     <div class="build-actions">
       <button class="btn ghost" data-a="clear">Clear</button>
-      <button class="btn primary" data-a="pay">付钱 Pay <kbd>Enter</kbd></button>
+      <button class="btn primary" data-a="pay">Solvō · Pay <kbd>Enter</kbd></button>
     </div>`;
   const $coins = el.querySelector('.pay-coins');
   const $tray = el.querySelector('.pay-tray');
@@ -218,7 +218,7 @@ function payStep(step, ctx) {
   const sum = () => tray.reduce((s, c) => s + c.v, 0);
 
   function render() {
-    el.querySelector('.pay-wallet b').textContent = `¥${state.money - sum()}`;
+    el.querySelector('.pay-wallet b').textContent = asses(state.money - sum());
     $tray.innerHTML = tray.length ? '' : '<span class="build-ph">Tap money to put it on the counter</span>';
     tray.forEach((c, i) => {
       const b = document.createElement('button');
@@ -232,7 +232,7 @@ function payStep(step, ctx) {
       $tray.appendChild(b);
     });
     const s = sum();
-    el.querySelector('.pay-total').innerHTML = s ? `¥${s} · <span class="zh">${toChineseNumber(s, { money: true })}块</span>` : '¥0';
+    el.querySelector('.pay-total').innerHTML = s ? `${asses(s)} · <span class="zh">${showLatin(numberWord(s), game)}</span>` : '0';
   }
 
   function add(c) {
@@ -253,7 +253,7 @@ function payStep(step, ctx) {
       state.money -= s;
       game.bus.emit('money:changed', { money: state.money });
       game.sfx.coin();
-      ctx.answer({ correct: true, playerLine: { zh: '给你。', py: 'gěi nǐ.', en: 'Here you go.' } });
+      ctx.answer({ correct: true, playerLine: { zh: 'Ecce pecūnia.', py: '', en: 'Here is the money.' } });
     } else {
       tray = [];
       render();
@@ -274,7 +274,7 @@ function payStep(step, ctx) {
       if (el.querySelector('.pay-hint')) return false;
       const h = document.createElement('div');
       h.className = 'pay-hint';
-      h.textContent = `💡 The price is ¥${step.price} (${toChineseNumber(step.price, { money: true })}块 = ${step.price} yuan).`;
+      h.textContent = `💡 The price is ${step.price} (${numberWord(step.price)}) ${step.price === 1 ? 'as' : 'asses'}. A dupondius is 2 asses, a sestertius 4.`;
       el.prepend(h);
       return true;
     },

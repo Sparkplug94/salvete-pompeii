@@ -1,37 +1,27 @@
-// Mandarin pronunciation, best source first:
-//   1. pre-recorded clips (audio/voices/, made by tools/build_voices.py with
-//      macOS's Mandarin voices) — every scripted line and lexicon word, with a
-//      voice per speaker; dynamic lines are stitched from sentence clips
-//   2. the browser's zh-CN speechSynthesis voice, if one is installed
-//   3. an offline procedural "tone contour" synth driven by the pinyin tones
+// Latin pronunciation, best source first:
+//   1. recorded clips (audio/voices/, imported from the voice studio) — a
+//      manifest maps each line's text to its clip, per speaker voice
+//   2. the browser's Italian voice reading a respelling of restored
+//      classical pronunciation (c = k, ae = ai, v = w-ish)
+//   3. silence: listen-only steps then show their text (encounterScene)
 
-const PREFERRED = /Tingting|Ting-Ting|Xiaoxiao|Yunxi|Yunyang|Google 普通话|Huihui|Yaoyao|Kangkang|Lili|Xiaoyi|Yu-shu/i;
+import { stripMacrons } from '../lexicon/latin.js';
 
-const TONE_MARKS = {
-  1: 'āēīōūǖĀĒĪŌŪǕ',
-  2: 'áéíóúǘÁÉÍÓÚǗ',
-  3: 'ǎěǐǒǔǚǍĚǏǑǓǙ',
-  4: 'àèìòùǜÀÈÌÒÙǛ',
-};
-const VOWELS = /[aeiouüvāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+/gi;
-const PUNCT = '\\s。！？!?，,.、…—～~：:；;“”"\'（）()';
+const PREFERRED = /Alice|Federica|Luca|Paola|Google italiano|Elsa|Cosimo|Isabella/i;
+const PUNCT = '\\s.!?,;:…—“”"\'()«»';
 const STRIP = new RegExp(`^[${PUNCT}]+|[${PUNCT}]+$`, 'g');
-const SENTENCES = /[。！？!?；]/;
+const SENTENCES = /[.!?;]/;
 const CLIP_DIR = 'audio/voices/';
 
-const norm = (t) => String(t).replace(STRIP, '');
+const norm = (t) => stripMacrons(String(t)).replace(STRIP, '');
 
-export function pinyinTones(pinyin) {
-  const tones = [];
-  const clusters = pinyin.normalize('NFC').match(VOWELS) ?? [];
-  for (const cl of clusters) {
-    let tone = 5;
-    for (const ch of cl) {
-      for (const [t, marks] of Object.entries(TONE_MARKS)) if (marks.includes(ch)) tone = Number(t);
-    }
-    tones.push(tone);
-  }
-  return tones;
+// Italian spelling that a TTS voice reads close to classical Latin.
+export function classicalRespell(text) {
+  return stripMacrons(text)
+    .replace(/ae/gi, 'ai').replace(/oe/gi, 'oi')
+    .replace(/c(?=[eiy])/gi, 'k').replace(/g(?=[eiy])/gi, 'gh')
+    .replace(/v/g, 'u').replace(/V/g, 'U')
+    .replace(/ph/gi, 'f').replace(/th/gi, 't').replace(/y/gi, 'i');
 }
 
 export class Speech {
@@ -58,9 +48,7 @@ export class Speech {
 
   pickVoice() {
     const voices = window.speechSynthesis.getVoices();
-    const zhCN = voices.filter((v) => /^(zh[-_]CN|cmn)/i.test(v.lang));
-    const zhAny = voices.filter((v) => /^zh/i.test(v.lang));
-    const pool = zhCN.length ? zhCN : zhAny;
+    const pool = voices.filter((v) => /^it/i.test(v.lang));
     const prev = this.voice;
     this.voice = pool.find((v) => PREFERRED.test(v.name)) ?? pool[0] ?? null;
     if (prev !== this.voice) this.onVoiceChange?.(this.voice);
@@ -71,8 +59,8 @@ export class Speech {
   }
 
   get voiceName() {
-    if (this.clips) return `Recorded Mandarin voices (${Object.keys(this.clips.files).length} lines)`;
-    return this.voice ? `${this.voice.name} (${this.voice.lang})` : 'Tone synth (no zh-CN voice installed)';
+    if (this.clips) return `Recorded voices (${Object.keys(this.clips.files).length} lines)`;
+    return this.voice ? `${this.voice.name} (${this.voice.lang}), reading Latin` : 'No voice: install an Italian system voice, or record lines in the studio';
   }
 
   // Which recorded voice a speaker uses (mirrors tools/build_voices.py).
@@ -161,80 +149,32 @@ export class Speech {
   }
 
   // Resolves when playback ends (or immediately-ish on failure).
-  // opts.speaker picks the recorded voice (小李, 王阿姨, 广播 …).
-  speak(text, pinyin = '', { rate, speaker } = {}) {
+  // opts.speaker picks the recorded voice. (The second argument is unused;
+  // Nǐ Hǎo passed pinyin there.)
+  speak(text, _unused = '', { rate, speaker } = {}) {
     const r = rate ?? this.getSettings().voiceRate ?? 0.8;
     this.cancel();
     const files = this.clipsFor(text, speaker);
     if (files) return this.playClips(files, r);
-    if (this.voice && this.supported) {
-      return new Promise((resolve) => {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = this.voice.lang || 'zh-CN';
-        u.voice = this.voice;
-        u.rate = r;
-        u.pitch = 1;
-        let done = false;
-        const finish = () => {
-          if (done) return;
-          done = true;
-          this.a.duck(false);
-          resolve();
-        };
-        u.onstart = () => this.a.duck(true);
-        u.onend = finish;
-        u.onerror = finish;
-        setTimeout(finish, 1500 + text.length * 600);
-        window.speechSynthesis.speak(u);
-      });
-    }
-    return this.toneSynth(pinyin, r);
-  }
-
-  toneSynth(pinyin, rate = 0.8) {
-    const a = this.a;
-    const tones = pinyinTones(pinyin);
-    if (!a.ctx || !tones.length) return Promise.resolve();
-    const ctx = a.ctx;
-    const base = 205;
-    const contours = { 1: [1.32, 1.32], 2: [1.0, 1.38], 3: [0.95, 0.78, 1.08], 4: [1.42, 0.82], 5: [1.02, 0.96] };
-    let t = ctx.currentTime + 0.03;
-    a.duck(true);
-    for (const tone of tones) {
-      const dur = (tone === 5 ? 0.14 : 0.27) / Math.max(0.5, rate);
-      const pts = contours[tone];
-      const osc = ctx.createOscillator();
-      osc.type = 'sawtooth';
-      pts.forEach((k, i) => {
-        const at = t + (dur * i) / (pts.length - 1);
-        if (i === 0) osc.frequency.setValueAtTime(base * k, at);
-        else osc.frequency.linearRampToValueAtTime(base * k, at);
-      });
-      const f1 = ctx.createBiquadFilter();
-      f1.type = 'bandpass';
-      f1.frequency.value = 750;
-      f1.Q.value = 4;
-      const f2 = ctx.createBiquadFilter();
-      f2.type = 'bandpass';
-      f2.frequency.value = 1250;
-      f2.Q.value = 5;
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.5, t + 0.025);
-      g.gain.setValueAtTime(0.5, t + dur - 0.04);
-      g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
-      osc.connect(f1).connect(g);
-      osc.connect(f2).connect(g);
-      g.connect(a.voice);
-      osc.start(t);
-      osc.stop(t + dur + 0.05);
-      t += dur + 0.05;
-    }
-    const total = (t - ctx.currentTime) * 1000;
-    return new Promise((resolve) => setTimeout(() => {
-      a.duck(false);
-      resolve();
-    }, total));
+    if (!this.voice || !this.supported) return Promise.resolve();
+    return new Promise((resolve) => {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(classicalRespell(text));
+      u.lang = this.voice.lang || 'it-IT';
+      u.voice = this.voice;
+      u.rate = r;
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        this.a.duck(false);
+        resolve();
+      };
+      u.onstart = () => this.a.duck(true);
+      u.onend = finish;
+      u.onerror = finish;
+      setTimeout(finish, 1500 + text.length * 120);
+      window.speechSynthesis.speak(u);
+    });
   }
 }

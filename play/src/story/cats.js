@@ -24,9 +24,9 @@ export const NAME_IDEAS = [
   ['年糕', 'Niángāo', 'Rice cake'], ['包子', 'Bāozi', 'Bun'], ['小白', 'Xiǎo Bái', 'Whitey'], ['橘子', 'Júzi', 'Orange'],
 ];
 
-// The pop-up store's stock lives with its shop task (dialogue/tasks/catShop.js).
-export { SHOP } from '../dialogue/tasks/catShop.js';
-import { SHOP } from '../dialogue/tasks/catShop.js';
+// (Nǐ Hǎo's kittens. Dormant in Pompeii until the donkey system replaces it;
+// the cat shop and its stock were Shanghai content.)
+export const SHOP = [];
 export const HAT_IDS = SHOP.filter((i) => i.id !== 'food').map((i) => i.id);
 export const shopItem = (id) => SHOP.find((i) => i.id === id);
 

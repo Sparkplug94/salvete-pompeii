@@ -1,0 +1,111 @@
+// The main street: Avus's house, Modestus's bakery and a shop on the north
+// side, Milo's house across the street from the fountain. West: down to the
+// Sea Gate and the harbour. East: the Forum.
+
+import { createGrid } from './mapBuilder.js';
+import { questActive } from '../../core/gameState.js';
+import { L, N } from '../../story/stageOne.js';
+
+const W = 40;
+export const DOORS = { bakery: 5, avus: 11, milo: 13 };
+
+function grid() {
+  const g = createGrid(W, 16, 'β');
+  g.fill(0, 0, W, 2, 'Q');
+  // north facades (rows 2–4): bakery · Avus · shop · more shops
+  g.fill(0, 2, W, 3, 'ω');
+  g.fill(9, 2, 6, 3, 'ρ');
+  g.fill(20, 2, 5, 3, 'ρ');
+  g.fill(30, 2, 4, 3, 'ρ');
+  g.set(DOORS.bakery, 4, 'δ').set(6, 4, 'ξ').set(7, 4, 'ξ');
+  g.set(DOORS.avus, 4, 'δ');
+  for (const x of [16, 17, 18, 22, 23, 26, 27, 31, 32, 36, 37]) g.set(x, 4, 'ξ');
+  g.fill(0, 5, W, 1, 'π');
+  g.set(13, 5, 'φ');
+  // the street (rows 6–8) with stepping stones
+  for (const x of [20, 33]) for (let y = 6; y <= 8; y++) g.set(x, y, 'σ');
+  g.fill(0, 9, W, 1, 'π');
+  // south facades (rows 10–12): Milo's house and shops
+  g.fill(0, 10, W, 3, 'ω');
+  g.fill(9, 10, 8, 3, 'ρ');
+  g.set(DOORS.milo, 10, 'δ');
+  for (const x of [3, 4, 19, 20, 24, 25, 29, 30, 35]) g.set(x, 10, 'ξ');
+  g.fill(0, 13, W, 3, 'Q');
+  return g.toStrings();
+}
+
+const procession = (s) => s.flags.day2 && !s.flags.sawProcession;
+
+async function miloDoor(api, world) {
+  const f = world.state.flags;
+  if (!f.sawProcession) {
+    await api.say([N('A heavy door with a bronze knocker. Nobody answers.')]);
+    return;
+  }
+  if (!f.metMilo) {
+    const r = await api.encounter('milo_door', null);
+    if (!r?.success && !r?.outcome) return;
+  }
+  await api.warp({ to: 'miloDomus', tx: 6, ty: 8, dir: 'up', style: 'fade' });
+}
+
+export default {
+  id: 'via',
+  name: { zh: 'Via', py: 'the main street', en: 'Pompeii · the main street' },
+  music: 'lane',
+  ambient: 'day',
+  grid,
+  spawn: { x: 1, y: 7, dir: 'right' },
+  pigeons: [[8, 7], [27, 8]],
+  props: [
+    { type: 'planeTree', x: 2, y: 5 },
+    { type: 'amphorae', x: 19, y: 5, examine: [N('The shopkeeper’s amphorae, stacked against the wall.')] },
+    { type: 'cart', x: 28, y: 7, examine: [N('A cart with one wheel off. Its owner is arguing with a carpenter.')] },
+  ],
+  labels: [
+    { text: 'PISTRĪNUM', x: 4.2, y: 2.3, w: 3.6, h: 0.5, color: '#efe6d2', bg: '#7c2420' },
+    { text: 'TABERNA', x: 15.6, y: 2.3, w: 3, h: 0.5, color: '#efe6d2', bg: '#7c2420' },
+    { text: 'O·V·F', x: 21, y: 2.5, w: 2.6, h: 0.5, color: '#a8332b', bg: '#efe6d2' },
+  ],
+  npcs: [
+    { id: 'aquaria', char: 'aquaria', x: 14, y: 5, dir: 'down', name: 'Vīcīna', talk: async (api, w, npc) => {
+      if (!w.state.flags.knowsAvus) {
+        await api.encounter('via', npc);
+        return;
+      }
+      await api.say([L('Vīcīna', 'Aqua bona est! Ex monte venit.', 'The water is good! It comes from the mountains.')]);
+    } },
+    { id: 'puer', char: 'puer', x: 24, y: 9, dir: 'down', name: 'Puer', wander: 3, lines: [
+      L('Puer', 'Asinum habēs? Ego asinōs amō!', 'Do you have a donkey? I love donkeys!'),
+    ], when: (s) => !s.flags.robbed },
+    // the Isis procession (5 March)
+    { id: 'lucius', char: 'lucius', x: 24, y: 7, dir: 'left', name: 'Lūcius', when: procession, talk: (api, w, npc) => api.encounter('lucerna', npc) },
+    { id: 'priest1', char: 'priest', x: 27, y: 7, dir: 'left', name: 'Sacerdōs', when: procession, lines: [L('Sacerdōs', 'Īsis nāvēs servat! Rosās spectā!', 'Isis protects the ships! Look at the roses!')] },
+    { id: 'priest2', char: 'priest', x: 29, y: 6, dir: 'left', name: 'Sacerdōs', when: procession, lines: [N('A priest of Isis in white linen, carrying a garland of roses and shaking a rattle.')] },
+    { id: 'crowd1', char: 'civis1', x: 26, y: 5, dir: 'down', name: 'Cīvis', when: procession, lines: [L('Cīvis', 'Hodiē nāvis Īsidis in mare it!', 'Today Isis’s ship goes out to sea!')] },
+    { id: 'crowd2', char: 'civis3', x: 22, y: 9, dir: 'up', name: 'Cīvis', when: procession, lines: [L('Cīvis', 'Quot rosae! Pulchrum est!', 'So many roses! It’s beautiful!')] },
+    { id: 'crowd3', char: 'civis4', x: 30, y: 9, dir: 'up', name: 'Cīvis', when: procession, lines: [L('Cīvis', 'Spectā sacerdōtēs!', 'Look at the priests!')] },
+  ],
+  warps: [
+    ...[6, 7, 8].map((y) => ({ x: 0, y, to: 'portus', tx: 14, ty: 2, dir: 'down', style: 'fade' })),
+    ...[6, 7, 8].map((y) => ({ x: W - 1, y, to: 'forum', tx: 1, ty: 10, dir: 'right', style: 'fade' })),
+    { x: DOORS.bakery, y: 4, to: 'pistrinumMap', tx: 4, ty: 6, dir: 'up', style: 'fade' },
+    { x: DOORS.avus, y: 4, to: 'avusDomus', tx: 5, ty: 8, dir: 'up', style: 'fade', when: (w) => w.state.flags.knowsAvus || w.state.flags.metAvus },
+    { x: DOORS.milo, y: 10, script: (api, world) => miloDoor(api, world) },
+  ],
+  examine: {
+    [`${DOORS.avus},4`]: [N('A plain door. Behind it, someone is whistling a marching song.')],
+  },
+  examineTiles: {
+    φ: [N('A street fountain. The water pours from a carved head into a stone basin. Pompeii has dozens of these.')],
+    σ: [N('Stepping stones, so you can cross without stepping in what the street carries. The cart wheels go between them.')],
+    ξ: [N('Wooden shutters. At night the shops close them; in the day they fold back.')],
+  },
+  onEnter(world, api) {
+    const f = world.state.flags;
+    if (questActive(world.state, 's1_avus') && !f.knowsAvus && !f.viaIntro) {
+      api.flag('viaIntro');
+      world.run(() => api.say([N('The main street. Shops, painted walls, election notices, and a woman filling her jug at the fountain.')]));
+    }
+  },
+};

@@ -7,7 +7,9 @@ import { parseTask, line } from './dialogueTree.js';
 import { playerName } from '../story/profile.js';
 import { visualRect } from '../ui/uiScale.js';
 import { renderHanzi, hideWordPopover } from './hanziText.js';
-import { createStep } from './steps.js';
+import { createStep, asses } from './steps.js';
+import { showLatin } from './hanziText.js';
+import { drawRomanBackdrop, ROMAN_PLATFORM } from './romanBackdrops.js';
 import { CHARACTERS } from '../assets/spriteGen.js';
 import { portrait } from '../assets/portraits.js';
 import { bubbleSprite } from '../assets/propArt.js';
@@ -15,8 +17,8 @@ import { P } from '../assets/palette.js';
 import { PATIENCE_MAX, PATIENCE_PENALTY, CONFIDENCE_GAIN, MASTERY_CLEAN_RUNS } from '../config.js';
 import { STATUS_LABEL } from '../lexicon/lexicon.js';
 
-const DEFAULT_REACT = line(['嗯……不对。', 'ńg… bú duì.', 'Hmm… that’s not right.']);
-const HZ_RATE = 14;
+const DEFAULT_REACT = line(['Hmm… nōn rēctē.', 'Hmm… that’s not right.']);
+const HZ_RATE = 42; // Latin letters per second (Nǐ Hǎo typed 14 hanzi/s)
 
 export class EncounterScene {
   constructor(game, taskDef, onEnd) {
@@ -39,6 +41,7 @@ export class EncounterScene {
     this.reset();
     this.keyOff = g.input.onRawKey((e) => this.onKey(e));
     this.busOff = g.bus.on('lexicon:status', ({ id, to }) => this.changes?.set(id, to));
+    this.lookOff = g.bus.on('lexicon:lookup', ({ id }) => this.lookedUp?.add(id));
     g.music.play('encounter');
     g.hud.setVisible(false);
     this.fsm = new StateMachine(this, {
@@ -69,7 +72,10 @@ export class EncounterScene {
     this.shownConf = 0;
     this.hints = 0;
     this.mistakes = 0;
-    this.used = new Set();
+    this.used = new Set(); // words answered right (→ Practiced)
+    this.cleanUsed = new Set(); // words answered right on the first try (→ clean credit)
+    this.lookedUp = new Set(); // words whose English was looked up this run
+    this.nodeMissed = false;
     this.changes = new Map();
     this.mood = 'neutral';
     this.baseMood = 'neutral';
@@ -88,6 +94,7 @@ export class EncounterScene {
     this.root.remove();
     this.keyOff?.();
     this.busOff?.();
+    this.lookOff?.();
     hideWordPopover();
     this.game.hud.setVisible(true);
   }
@@ -104,7 +111,7 @@ export class EncounterScene {
         <div class="meter"><label>PATIENCE</label><div class="bar"><i></i></div><span class="meter-num"></span></div>
       </div>
       <div class="enc-plate me">
-        <div class="plate-name"><span class="zh">你</span><span class="role">${playerName(this.game.state)} · ${t.title}</span></div>
+        <div class="plate-name"><span class="zh">Tū</span><span class="role">${playerName(this.game.state)} · ${t.title}</span></div>
         <div class="meter"><label>CONFIDENCE</label><div class="bar conf"><i></i></div></div>
         <div class="plate-wallet"></div>
       </div>
@@ -115,14 +122,14 @@ export class EncounterScene {
           <div class="enc-py py"></div>
           <div class="enc-en"></div>
         </div>
-        <div class="enc-me hidden"><span class="enc-me-tag">你</span><span class="enc-me-hz"></span><span class="enc-me-py py"></span></div>
+        <div class="enc-me hidden"><span class="enc-me-tag">Tū</span><span class="enc-me-hz"></span><span class="enc-me-py py"></span></div>
         <div class="enc-task"></div>
         <div class="enc-step"></div>
         <div class="enc-cmds">
           <button data-cmd="listen" title="Replay audio (L)">🔊 Listen <kbd>L</kbd></button>
           <button data-cmd="translate" title="Show the English translation (counts as a hint)">EN Translate <kbd>T</kbd></button>
           <button data-cmd="hint" title="Get help with this step (counts as a hint)">💡 Hint <kbd>H</kbd></button>
-          <button data-cmd="pinyin" title="Show/hide pinyin (P)">拼 Pinyin <kbd>P</kbd></button>
+          <button data-cmd="pinyin" title="Show/hide long-vowel marks (M)">ā Macrons <kbd>M</kbd></button>
           <button data-cmd="leave" title="Leave the conversation (Esc)">Leave <kbd>Esc</kbd></button>
         </div>
       </div>`;
@@ -163,6 +170,7 @@ export class EncounterScene {
     }
     const node = (this.node = this.task.nodes[id]);
     this.translated = false;
+    this.nodeMissed = false;
     this.revealed = !node.listen || !this.game.speech.hasVoice;
     this.setMood(node.mood, 0);
     this.$me.classList.add('hidden');
@@ -181,6 +189,21 @@ export class EncounterScene {
     this.$step.innerHTML = '';
     this.$step.appendChild(this.stepCtl.el);
     this.$step.dataset.type = node.step.type;
+    // Bad-idea buttons: correct Latin that sends the story somewhere else.
+    if (node.step.alt?.length) {
+      const row = document.createElement('div');
+      row.className = 'step-alt';
+      row.innerHTML = '<span class="alt-tag">or…</span>';
+      for (const o of node.step.alt) {
+        const b = document.createElement('button');
+        b.className = 'opt alt';
+        b.innerHTML = `<span class="o-hz">${showLatin(o.zh, this.game)}</span>`;
+        b.title = o.en;
+        b.addEventListener('click', () => this.takeOutcome(o));
+        row.appendChild(b);
+      }
+      this.$step.appendChild(row);
+    }
   }
 
   advance() {
@@ -232,6 +255,8 @@ export class EncounterScene {
       this.confidence = Math.min(100, this.confidence + CONFIDENCE_GAIN);
       g.lexicon.practice(node.words);
       node.words.forEach((w) => this.used.add(w));
+      // First-try credit: a node answered after a mistake gives no clean credit.
+      if (!this.nodeMissed) node.words.forEach((w) => this.cleanUsed.add(w));
       if (!this.revealed) {
         this.revealed = true;
         this.sayLine(node.say);
@@ -257,6 +282,7 @@ export class EncounterScene {
       return;
     }
     this.mistakes++;
+    this.nodeMissed = true;
     this.patience = Math.max(0, this.patience - PATIENCE_PENALTY);
     g.sfx.error();
     setTimeout(() => this.alive && g.sfx.patienceDrop(), 260);
@@ -315,6 +341,21 @@ export class EncounterScene {
     this.game.speech.speak(l.zh, l.py, { speaker: this.task.npcName.zh });
   }
 
+  // A bad idea, said in correct Latin: the words count as used, then the task
+  // ends in a named outcome that the world script handles (worldScene.applyOutcome).
+  takeOutcome(o) {
+    if (this.locked || !this.node) return;
+    this.locked = true;
+    const g = this.game;
+    g.lexicon.practice(g.lexicon.idsInText(o.zh));
+    this.showPlayerLine({ zh: o.zh, py: '', en: o.en });
+    g.speech.speak(o.zh);
+    this.setMood('annoyed', 99);
+    this.emote('!');
+    g.sfx.error();
+    this.after(1.6, () => this.finish({ success: false, outcome: o.outcome }));
+  }
+
   translate() {
     if (!this.node || this.translated || this.fsm.is('result', 'done')) return;
     this.translated = true;
@@ -354,7 +395,7 @@ export class EncounterScene {
     const g = this.game;
     this.locked = true;
     const clean = success && this.hints === 0;
-    if (clean) g.lexicon.cleanRun([...this.used]);
+    if (clean) g.lexicon.cleanRun([...this.cleanUsed].filter((id) => !this.lookedUp.has(id)));
     const stars = !success ? 0 : this.hints + this.mistakes === 0 ? 3 : this.hints + this.mistakes <= 2 ? 2 : 1;
     const stats = (g.state.stats.tasks[this.task.id] ??= { runs: 0, wins: 0, best: 0 });
     stats.runs++;
@@ -377,7 +418,7 @@ export class EncounterScene {
     el.className = `enc-result ${success ? 'win' : 'lose'}`;
     el.innerHTML = `
       <div class="res-head">
-        <h2>${success ? '任务完成！<small>Task complete</small>' : '没关系…<small>Out of patience — try again!</small>'}</h2>
+        <h2>${success ? 'Perfēcistī!<small>Task complete</small>' : 'Nihil est…<small>Out of patience — try again!</small>'}</h2>
         <div class="stars">${[1, 2, 3].map((i) => `<span class="${i <= stars ? 'on' : ''}">★</span>`).join('')}</div>
       </div>
       <div class="res-stats">Mistakes: <b>${this.mistakes}</b> · Hints: <b>${this.hints}</b> · ${clean ? '<span class="clean">Hint-free run ✓ counts toward Mastery</span>' : success ? 'Used hints — no Mastery progress this time' : ''}</div>
@@ -445,7 +486,7 @@ export class EncounterScene {
     const lower = k.toLowerCase();
     if (lower === 'h') { this.useHint(); return true; }
     if (lower === 'l') { this.listen(); return true; }
-    if (lower === 'p') { this.togglePinyin(); return true; }
+    if (lower === 'm' || lower === 'p') { this.togglePinyin(); return true; }
     if (lower === 't') { this.translate(); return true; }
     return false;
   }
@@ -481,7 +522,7 @@ export class EncounterScene {
     this.$patBar.className = pct > 0.5 ? 'ok' : pct > 0.25 ? 'mid' : 'low';
     this.$patNum.textContent = `${Math.round(this.shownPatience)}/${PATIENCE_MAX}`;
     this.$confBar.style.width = `${this.shownConf}%`;
-    this.$wallet.textContent = `钱包 ¥${this.game.state.money}`;
+    this.$wallet.textContent = `Purse: ${asses(this.game.state.money)}`;
   }
 
   render(r) {
@@ -490,7 +531,9 @@ export class EncounterScene {
     const W = r.viewW, H = r.viewH;
     r.clearLayers();
     const panelTop = Math.min(H - 20, visualRect(this.panel).top * r.cssToWorld);
-    drawBackdrop(ctx, W, H, panelTop, this.task.backdrop);
+    const roman = ROMAN_PLATFORM[this.task.backdrop] ?? null;
+    if (roman) drawRomanBackdrop(ctx, W, H, panelTop, this.task.backdrop);
+    else drawBackdrop(ctx, W, H, panelTop, this.task.backdrop);
 
     const k = easeOut(Math.min(1, this.time / 0.7));
     const npcX = Math.round(W * 0.7);
@@ -502,7 +545,7 @@ export class EncounterScene {
     const mx = Math.round(W + 60 + (meX - W - 60) * k);
 
     ellipse(ctx, nx, npcBase, 46, 9, 'rgba(40,30,50,0.18)');
-    const [plDk, plHi] = PLATFORM[this.task.backdrop] ?? PLATFORM.street;
+    const [plDk, plHi] = roman ?? PLATFORM[this.task.backdrop] ?? PLATFORM.street;
     ellipse(ctx, nx, npcBase - 1, 44, 8, plDk);
     ellipse(ctx, nx, npcBase - 2, 40, 6, plHi);
 

@@ -18,7 +18,7 @@ import { buildCharacter } from '../assets/spriteGen.js';
 import { portrait } from '../assets/portraits.js';
 
 // Strollers on the promenade (no story characters on the title).
-const EXTRAS = ['musician', 'stroller', 'couple', 'infoLady'];
+const EXTRAS = ['aquaria', 'puer'];
 const STAGES = [1, 2, 3, 4];
 // Where the landing page lives relative to the game (tools/build_dist.py
 // rewrites this for the published layout: website at /, game at /play/).
@@ -41,22 +41,22 @@ export class TitleScene {
     el.className = 'title';
     el.innerHTML = `
       <header class="t-bar">
-        <span class="t-brand"><span class="t-seal" lang="zh">你好</span><b>Nǐ Hǎo, Shanghai</b></span>
+        <span class="t-brand"><span class="t-seal" lang="la">SPQP</span><b>Salvēte, Pompēiī</b></span>
         <a class="t-link hidden" href="${SITE_URL}">About the game <span aria-hidden="true">→</span></a>
       </header>
-      <section class="t-card" aria-label="Nǐ Hǎo, Shanghai">
-        <span class="t-pill"><i></i>A pixel-art Mandarin adventure · HSK 1–4</span>
-        <h1 class="t-zh" lang="zh">你好，上海</h1>
-        <p class="t-en">Learn Mandarin by <em>living</em> in Shanghai</p>
+      <section class="t-card" aria-label="Salvēte, Pompēiī">
+        <span class="t-pill"><i></i>A pixel-art Latin adventure · Pompeii, AD 79</span>
+        <h1 class="t-zh" lang="la">Salvēte, Pompēiī!</h1>
+        <p class="t-en">Learn Latin by <em>living</em> in Pompeii. Your best friend is about to become a donkey.</p>
         <ol class="t-route" aria-label="Your trip">
-          ${STAGES.map((n) => `<li class="${n < stage ? 'done' : n === stage ? 'here' : ''}"><i>${n}</i><small>HSK ${n}</small></li>`).join('')}
+          ${STAGES.map((n) => `<li class="${n < stage ? 'done' : n === stage ? 'here' : ''}"><i>${['I', 'II', 'III', 'IV'][n - 1]}</i><small>${['Vēr', 'Aestās', 'Autumnus', 'Ultimus diēs'][n - 1]}</small></li>`).join('')}
         </ol>
-        ${save ? `<p class="t-save"><b>Stage ${save.stage}</b><span lang="zh">${save.place}</span><span>${save.words} words</span></p>` : ''}
+        ${save ? `<p class="t-save"><b>Stage ${save.stage}</b><span lang="la">${save.place}</span><span>${save.words} words</span></p>` : ''}
         <div class="t-actions">
           ${save ? '<button class="t-btn t-red" data-a="continue">Continue <span class="t-arr" aria-hidden="true">→</span><kbd>Enter</kbd></button>' : ''}
-          <button class="t-btn ${save ? 't-line' : 't-red'}" data-a="new">${save ? 'New game' : 'Start your trip <span class="t-arr" aria-hidden="true">→</span><kbd>Enter</kbd>'}</button>
+          <button class="t-btn ${save ? 't-line' : 't-red'}" data-a="new">${save ? 'New game' : 'Begin <span class="t-arr" aria-hidden="true">→</span><kbd>Enter</kbd>'}</button>
         </div>
-        <p class="t-tip">🔊 Sound on — every line is voiced</p>
+        <p class="t-tip">🔊 Sound on: Latin is read aloud where a voice is available</p>
       </section>`;
     g.ui.appendChild(el);
     // The landing page only exists next to the web build (not in the iOS app).
@@ -93,7 +93,7 @@ export class TitleScene {
       }
       return false;
     });
-    this.view = makeBundView(g);
+    this.view = makeStreetView(g);
   }
 
   choose(action, button) {
@@ -132,7 +132,7 @@ export class TitleScene {
     const card = this.el.querySelector('.t-card:not(.t-create)');
     card.classList.add('hidden');
     this.el.classList.add('t-creating');
-    const prev = this.profile ?? { name: '', country: 'deguo', look: 'b1' };
+    const prev = this.profile ?? { name: '', country: 'hispania', look: 'b1' };
     const box = document.createElement('section');
     box.className = 't-card t-create';
     box.setAttribute('role', 'dialog');
@@ -140,7 +140,7 @@ export class TitleScene {
     const lookBtn = (l) => `<button type="button" class="cc-look" data-look="${l.id}" aria-label="${l.name}"><canvas width="16" height="32"></canvas><small>${l.name}</small></button>`;
     box.innerHTML = `
       <header class="cc-head">
-        <span class="t-pill"><i></i><span lang="zh">创建角色</span> · Create your character</span>
+        <span class="t-pill"><i></i><span lang="la">Quis es?</span> · Create your character</span>
         <button type="button" class="cc-back" aria-label="Back">✕</button>
       </header>
       <div class="cc-grid">
@@ -153,20 +153,20 @@ export class TitleScene {
           </figcaption>
         </figure>
         <div class="cc-form">
-          <label class="cc-field"><span>Your name <i lang="zh">名字</i></span>
-            <input class="cc-name" type="text" maxlength="14" autocomplete="off" spellcheck="false" placeholder="e.g. Anna, Max, 小明" value="${prev.name}"></label>
-          <label class="cc-field"><span>Where are you from? <i lang="zh">国家</i></span>
-            <select class="cc-country">${COUNTRIES.map((c) => `<option value="${c.id}"${c.id === prev.country ? ' selected' : ''}>${c.flag} ${c.en.replace(/^the /, '')} · ${c.zh}</option>`).join('')}</select></label>
+          <label class="cc-field"><span>Your name <i lang="la">nōmen</i></span>
+            <input class="cc-name" type="text" maxlength="14" autocomplete="off" spellcheck="false" placeholder="e.g. Marcus, Julia, Anna" value="${prev.name}"></label>
+          <label class="cc-field"><span>Where are you from? <i lang="la">patria</i></span>
+            <select class="cc-country">${COUNTRIES.map((c) => `<option value="${c.id}"${c.id === prev.country ? ' selected' : ''}>${c.nom} · ${c.en}</option>`).join('')}</select></label>
           <div class="cc-field"><span>Pick your look</span>
             <div class="cc-looks">
-              <div class="cc-row"><b lang="zh">男</b><span>Boy</span>${LOOKS.filter((l) => l.gender === 'm').map(lookBtn).join('')}</div>
-              <div class="cc-row"><b lang="zh">女</b><span>Girl</span>${LOOKS.filter((l) => l.gender === 'f').map(lookBtn).join('')}</div>
+              <div class="cc-row"><b lang="la">vir</b><span>Man (Latin endings: -us)</span>${LOOKS.filter((l) => l.gender === 'm').map(lookBtn).join('')}</div>
+              <div class="cc-row"><b lang="la">fēmina</b><span>Woman (Latin endings: -a)</span>${LOOKS.filter((l) => l.gender === 'f').map(lookBtn).join('')}</div>
             </div>
           </div>
         </div>
       </div>
       <div class="t-actions">
-        <button type="button" class="t-btn t-red cc-go">Start your trip <span class="t-arr" aria-hidden="true">→</span><kbd>Enter</kbd></button>
+        <button type="button" class="t-btn t-red cc-go">Sail to Pompeii <span class="t-arr" aria-hidden="true">→</span><kbd>Enter</kbd></button>
       </div>`;
     this.el.appendChild(box);
     const $ = (sel) => box.querySelector(sel);
@@ -192,10 +192,11 @@ export class TitleScene {
       pc.drawImage(portrait(l.spec, 'happy'), 0, 0);
       const c = COUNTRIES.find((x) => x.id === country.value) ?? COUNTRIES[0];
       const n = cleanName(name.value);
-      // A first sentence of Chinese, live: 我叫…，我是…人。
-      $('.cc-zh').textContent = `${n ? `我叫${n}，` : ''}我是${c.zh}人。`;
-      $('.cc-py').textContent = `${n ? `Wǒ jiào ${n}, w` : 'W'}ǒ shì ${c.py} rén.`;
-      $('.cc-en').textContent = `${n ? `My name is ${n}. ` : ''}I’m ${c.adj}.`;
+      // A first sentence of Latin, live: … sum. Ex Hispāniā veniō.
+      const adj = l.gender === 'f' ? c.adjF : c.adjM;
+      $('.cc-zh').textContent = `${n ? `${n} sum. ` : ''}${adj} sum.`;
+      $('.cc-py').textContent = `Ex ${c.abl} veniō.`;
+      $('.cc-en').textContent = `${n ? `I am ${n}. ` : ''}I am ${c.enAdj}. I come from ${c.en}.`;
       $('.cc-go').disabled = !n;
     };
     let frame = 0;
@@ -265,10 +266,10 @@ export class TitleScene {
     v.time = this.time;
     v.dyn.time = this.time;
     for (const n of v.npcs) n.update(dt, v);
-    // Drift east and back along the promenade, looking out over the river.
+    // Drift east and back along the main street.
     const k = (1 - Math.cos(this.time * 0.035)) / 2;
-    const cx = (24 + k * 26) * TILE;
-    const cy = 30.5 * TILE;
+    const cx = (8 + k * 24) * TILE;
+    const cy = 7 * TILE;
     const vw = this.game.renderer.view('world');
     v.camera.follow(cx, cy, v.map, vw.viewW, vw.viewH);
   }
@@ -287,11 +288,11 @@ function readSave(game) {
     const s = migrateState(raw);
     return {
       stage: currentStage(s),
-      place: MAPS[s.mapId]?.name?.zh ?? '上海',
+      place: MAPS[s.mapId]?.name?.zh ?? 'Pompēiī',
       words: Object.keys(s.lexicon ?? {}).length,
     };
   } catch {
-    return { stage: 1, place: '上海', words: 0 };
+    return { stage: 1, place: 'Pompēiī', words: 0 };
   }
 }
 
@@ -307,9 +308,9 @@ function playEntrance(game, titleEl, fresh, start) {
   ov.innerHTML = `
     <div class="t-flood"></div>
     <div class="t-stamp">
-      <span class="t-seal-big" lang="zh">你好</span>
-      <b lang="zh">${fresh ? '第一天' : '欢迎回来'}</b>
-      <small>${fresh ? 'Day one · 浦东国际机场' : 'Welcome back'}</small>
+      <span class="t-seal-big" lang="la">SPQP</span>
+      <b lang="la">${fresh ? 'Diēs prīmus' : 'Salvē iterum'}</b>
+      <small>${fresh ? 'Day one · the harbour of Pompeii' : 'Welcome back'}</small>
     </div>`;
   game.ui.appendChild(ov);
 
@@ -337,12 +338,11 @@ function playEntrance(game, titleEl, fresh, start) {
   });
 }
 
-// A stand-in "world" with just what WorldScene's renderer reads: the Bund
-// map at night, a camera, a few strollers and an invisible player.
-function makeBundView(game) {
-  const def = MAPS.bund;
+// A stand-in "world" with just what WorldScene's renderer reads: the main
+// street of Pompeii, a camera, a few locals and an invisible player.
+function makeStreetView(game) {
+  const def = MAPS.via;
   const state = newGameState();
-  Object.assign(state.flags, { stage3: true, s3AtYuyuan: true, ateXLB: true });
   const view = Object.create(WorldScene.prototype, { state: { value: state } });
   Object.assign(view, {
     game,

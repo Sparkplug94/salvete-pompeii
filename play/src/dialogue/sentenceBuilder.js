@@ -1,13 +1,22 @@
-// Sentence-builder step: tap word tiles (Hanzi + pinyin) into order.
-// Wrong answers bounce back from the first incorrect tile; the hint trims
-// wrong tiles and pulses the next correct one.
+// Sentence-builder step: tap word tiles into a sentence.
+// Tiles are Latin forms (step.target + step.distractors). Latin word order is
+// free, so by default the check is "the right forms, any order"
+// (step.order: 'free'); 'fixed' keeps Nǐ Hǎo's exact-order check. The
+// distractors are other forms of the same words, which is where case gets
+// learned. step.reacts maps a wrong tile to its own joke reaction.
+// Hints: first remove a wrong tile from the answer or bank, then pulse a
+// tile the sentence still needs.
 
 import { shuffle } from '../core/rng.js';
+import { showLatin } from './hanziText.js';
 
 export function buildStep(step, ctx) {
   const { game } = ctx;
   const lex = game.lexicon;
-  const tiles = shuffle([...step.target, ...(step.distractors ?? [])]).map((id, i) => ({ key: i, w: lex.get(id), used: false }));
+  const free = (step.order ?? 'free') === 'free';
+  const tiles = shuffle([...step.target, ...(step.distractors ?? [])]).map((form, i) => ({
+    key: i, form, id: lex.parse(form)[0]?.id ?? null, used: false, gone: false,
+  }));
   let answer = [];
   let busy = false;
 
@@ -19,7 +28,7 @@ export function buildStep(step, ctx) {
     <div class="build-actions">
       <button class="btn ghost" data-a="undo">⌫ Undo</button>
       <button class="btn ghost" data-a="clear">Clear</button>
-      <button class="btn primary" data-a="submit">✓ Say it <kbd>Enter</kbd></button>
+      <button class="btn primary" data-a="submit">✓ Dīc · Say it <kbd>Enter</kbd></button>
     </div>`;
   const $answer = el.querySelector('.build-answer');
   const $bank = el.querySelector('.build-bank');
@@ -28,7 +37,7 @@ export function buildStep(step, ctx) {
     const b = document.createElement('button');
     b.className = `tile${t.used && !inAnswer ? ' ghost' : ''}`;
     b.dataset.key = t.key;
-    b.innerHTML = `${inAnswer ? '' : `<kbd>${idx + 1}</kbd>`}<span class="t-hz">${t.w.hanzi}</span><span class="t-py py">${t.w.pinyin}</span>`;
+    b.innerHTML = `${inAnswer ? '' : `<kbd>${idx + 1}</kbd>`}<span class="t-hz">${showLatin(t.form, game)}</span>`;
     b.addEventListener('click', () => (inAnswer ? remove(t) : add(t)));
     return b;
   }
@@ -49,16 +58,16 @@ export function buildStep(step, ctx) {
       $answer.appendChild(p);
     }
     $bank.innerHTML = '';
-    tiles.forEach((t, i) => $bank.appendChild(tileEl(t, i, false)));
+    tiles.filter((t) => !t.gone).forEach((t, i) => $bank.appendChild(tileEl(t, i, false)));
   }
 
   function add(t) {
-    if (busy || t.used || ctx.locked()) return;
+    if (busy || t.used || t.gone || ctx.locked()) return;
     t.used = true;
     answer.push(t);
     game.sfx.select(answer.length);
-    if (game.state.settings.speakTiles) game.speech.speak(t.w.hanzi, t.w.pinyin);
-    lex.discover([t.w.id]);
+    if (game.state.settings.speakTiles) game.speech.speak(t.form);
+    if (t.id) lex.discover([t.id]);
     render();
   }
 
@@ -84,35 +93,48 @@ export function buildStep(step, ctx) {
     render();
   }
 
-  const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+  // Forms still missing from the answer (multiset difference).
+  function missing(forms) {
+    const need = [...step.target];
+    for (const f of forms) {
+      const i = need.indexOf(f);
+      if (i >= 0) need.splice(i, 1);
+    }
+    return need;
+  }
+  const wrongIn = (forms) => forms.filter((f, i) => (free ? !step.target.includes(f) || forms.slice(0, i).filter((x) => x === f).length >= step.target.filter((x) => x === f).length : f !== step.target[i]));
+
+  function isRight(forms) {
+    const exact = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+    if (!free) return exact(forms, step.target) || (step.accept ?? []).some((alt) => exact(forms, alt));
+    return forms.length === step.target.length && !missing(forms).length;
+  }
 
   function submit() {
     if (busy || !answer.length || ctx.locked()) return;
-    const ids = answer.map((t) => t.w.id);
-    const ok = same(ids, step.target) || (step.accept ?? []).some((alt) => same(ids, alt));
+    const forms = answer.map((t) => t.form);
     const nodes = [...$answer.querySelectorAll('.tile')];
-    if (ok) {
+    if (isRight(forms)) {
       nodes.forEach((n) => n.classList.add('good'));
       busy = true;
+      const text = forms.join(' ');
       ctx.answer({
         correct: true,
-        playerLine: {
-          // step.commaBefore: word ids that start a new clause (e.g. 但是)
-          zh: answer.map((t, i) => (i && step.commaBefore?.includes(t.w.id) ? '，' : '') + t.w.hanzi).join('') + (step.punct ?? ''),
-          py: answer.map((t, i) => (i && step.commaBefore?.includes(t.w.id) ? ', ' : ' ') + t.w.pinyin).join('').trim() + (step.punct === '？' ? '?' : '.'),
-          en: step.en ?? '',
-        },
+        playerLine: { zh: text.charAt(0).toUpperCase() + text.slice(1) + (step.punct ?? '.'), py: '', en: step.en ?? '' },
       });
       return;
     }
-    let k = 0;
-    while (k < answer.length && answer[k].w.id === step.target[k]) k++;
-    nodes.forEach((n, i) => n.classList.toggle('bad', i >= k));
+    // Bounce back the wrong tiles (and any extras); keep the good ones.
+    const bad = new Set(wrongIn(forms));
+    const firstBad = forms.find((f) => bad.has(f));
+    const keep = answer.filter((t) => !bad.has(t.form));
+    nodes.forEach((n, i) => n.classList.toggle('bad', bad.has(forms[i]) || !bad.size));
     busy = true;
-    ctx.answer({ correct: false, react: step.react });
+    ctx.answer({ correct: false, react: (firstBad && step.reacts?.[firstBad]) ?? step.react });
     setTimeout(() => {
-      answer.slice(k).forEach((t) => (t.used = false));
-      answer = answer.slice(0, k);
+      answer.filter((t) => !keep.includes(t)).forEach((t) => (t.used = false));
+      answer = bad.size ? keep : [];
+      if (!bad.size) tiles.forEach((t) => (t.used = false));
       busy = false;
       render();
     }, 750);
@@ -120,17 +142,22 @@ export function buildStep(step, ctx) {
 
   function hint() {
     if (busy) return false;
-    let k = 0;
-    while (k < answer.length && answer[k].w.id === step.target[k]) k++;
-    if (k >= step.target.length) return false;
-    answer.slice(k).forEach((t) => (t.used = false));
-    answer = answer.slice(0, k);
+    // 1. Take a wrong tile out of play.
+    const wrong = tiles.find((t) => !t.gone && !step.target.includes(t.form));
+    if (wrong) {
+      if (wrong.used) remove(wrong);
+      wrong.gone = true;
+      render();
+      return true;
+    }
+    // 2. Pulse a tile that is still needed.
+    const need = missing(answer.map((t) => t.form));
+    if (!need.length) return false;
+    const want = free ? need[0] : step.target[answer.length];
+    const t = tiles.find((x) => !x.used && !x.gone && x.form === want);
     render();
-    const want = step.target[k];
-    const t = tiles.find((x) => !x.used && x.w.id === want);
-    const node = t && $bank.querySelector(`[data-key="${t.key}"]`);
-    node?.classList.add('hinted');
-    return true;
+    $bank.querySelector(`[data-key="${t?.key}"]`)?.classList.add('hinted');
+    return Boolean(t);
   }
 
   el.addEventListener('click', (e) => {
@@ -147,8 +174,9 @@ export function buildStep(step, ctx) {
     hint,
     onKey(e) {
       const n = Number(e.key);
-      if (n >= 1 && n <= tiles.length) {
-        add(tiles[n - 1]);
+      const bank = tiles.filter((t) => !t.gone);
+      if (n >= 1 && n <= bank.length) {
+        add(bank[n - 1]);
         return true;
       }
       if (e.key === 'Backspace') { undo(); return true; }

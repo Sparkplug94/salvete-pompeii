@@ -20,7 +20,7 @@
   --st-mastered: #3f9a4f;
   --shadow: 0 4px 0 var(--ink);
   --radius: 10px;
-  --hz: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "Heiti SC", sans-serif;
+  --hz: "Palatino Linotype", "Book Antiqua", Palatino, "URW Palladio L", P052, Georgia, serif; /* Latin text (the var name is from Nǐ Hǎo) */
   --ui: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -133,7 +133,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outl
   --t-jade-dk: #5f8f1e;
   --t-display: 'Bricolage Grotesque', var(--ui);
   --t-body: 'Plus Jakarta Sans', var(--ui);
-  --t-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --t-serif: "Palatino Linotype", "Book Antiqua", Palatino, "URW Palladio L", P052, Georgia, serif;
   position: absolute;
   inset: 0;
   font-family: var(--t-body);
@@ -161,7 +161,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outl
 .t-brand b { font: 800 18px/1 var(--t-display); color: var(--t-ink); letter-spacing: -0.01em; }
 .t-seal {
   width: 36px; height: 36px; display: grid; place-items: center; transform: rotate(-5deg);
-  background: var(--t-red); color: var(--t-paper); border-radius: 9px; font: 900 14px/1 var(--t-serif);
+  background: var(--t-red); color: var(--t-paper); border-radius: 9px; font: 900 10px/1 var(--t-serif); letter-spacing: 0.02em;
 }
 .t-link {
   font: 700 14px/1 var(--t-body); color: var(--t-ink); text-decoration: none;
@@ -195,7 +195,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outl
 }
 .t-pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--t-jade); animation: t-pulse 2.4s ease-in-out infinite; }
 @keyframes t-pulse { 50% { box-shadow: 0 0 0 5px rgba(140, 198, 62, 0.25); } }
-.t-zh { margin: 16px 0 4px; font: 900 clamp(42px, 5.6vw, 66px)/1.05 var(--t-serif); color: var(--t-red); letter-spacing: 0.03em; white-space: nowrap; }
+.t-zh { margin: 16px 0 4px; font: 700 clamp(34px, 4.2vw, 50px)/1.05 var(--t-serif); color: var(--t-red); letter-spacing: 0.01em; }
 .t-en { margin: 0; font: 800 clamp(19px, 2.2vw, 24px)/1.2 var(--t-display); color: var(--t-ink); letter-spacing: -0.01em; }
 .t-en em { font-style: normal; color: var(--t-jade-dk); }
 
@@ -253,7 +253,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outl
   @keyframes t-rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
   @keyframes t-out { to { opacity: 0; transform: translateX(-60px) scale(0.96); filter: blur(4px); } }
   .t-pill, .t-tip { display: none; }
-  .t-zh { margin-top: 0; font-size: 40px; }
+  .t-zh { margin-top: 0; font-size: 32px; }
   .t-en { font-size: 17px; }
   .t-route { margin: 12px 0 2px; }
   .t-actions { margin-top: 12px; }
@@ -346,7 +346,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outl
 }
 .t-seal-big {
   width: 150px; height: 150px; display: grid; place-items: center; border-radius: 30px;
-  background: #d63c3a; color: #fff8ec; font: 900 54px/1 'Noto Serif SC', 'Songti SC', serif;
+  background: #d63c3a; color: #fff8ec; font: 900 40px/1 var(--t-serif);
   box-shadow: 0 0 0 8px #fff8ec, 0 26px 60px -20px rgba(0, 0, 0, 0.7);
   opacity: 0; transform: scale(2.6) rotate(-18deg);
 }
@@ -370,7 +370,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outl
   to { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(8deg); }
 }
 @media (max-height: 560px) {
-  .t-seal-big { width: 104px; height: 104px; font-size: 38px; border-radius: 22px; }
+  .t-seal-big { width: 104px; height: 104px; font-size: 28px; border-radius: 22px; }
   .t-stamp b { font-size: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {

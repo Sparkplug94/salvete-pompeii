@@ -1,0 +1,58 @@
+// The Forum: the Temple of Jupiter (still under repair since the earthquake
+// of 62) on the north side, the basilica to the west. On the Hilaria
+// (25 March) the aedile holds a mock trial here.
+
+import { createGrid } from './mapBuilder.js';
+import { L, N } from '../../story/stageOne.js';
+
+const W = 30;
+
+function grid() {
+  const g = createGrid(W, 20, 'ϕ');
+  g.fill(0, 0, W, 2, 'Q');
+  g.fill(0, 2, 3, 16, 'ω');
+  g.fill(W - 3, 2, 3, 16, 'ω');
+  g.fill(0, 9, 3, 3, 'ϕ'); // the street from the main road comes in here
+  g.fill(9, 2, 12, 2, 'ω');
+  for (let x = 9; x <= 20; x += 2) g.set(x, 4, 'χ');
+  g.fill(0, 18, W, 2, 'ω');
+  return g.toStrings();
+}
+
+const trial = (s) => s.flags.hilariaDay && !s.flags.hilaria;
+
+export default {
+  id: 'forum',
+  name: { zh: 'Forum', py: 'the town square', en: 'Pompeii · the Forum' },
+  music: 'lane',
+  ambient: 'day',
+  grid,
+  spawn: { x: 1, y: 10, dir: 'right' },
+  pigeons: [[12, 12], [18, 15], [7, 8]],
+  props: [
+    { type: 'shrine', x: 6, y: 6, examine: [N('A bronze statue of a local worthy. The inscription lists every office he ever held.')] },
+    { type: 'shrine', x: 23, y: 6, seed: 1, examine: [N('An emperor in marble. Somebody has drawn a moustache on him in charcoal.')] },
+  ],
+  labels: [
+    { text: 'IOVI·OPTIMO·MAXIMO', x: 10.4, y: 2.4, w: 9.2, h: 0.55, color: '#7c2420', bg: '#efe6d2' },
+  ],
+  npcs: [
+    { id: 'aedilis', char: 'aedilis', x: 15, y: 8, dir: 'down', name: 'Aedīlis', when: trial, talk: (api, w, npc) => api.encounter('iudicium', npc) },
+    { id: 'lucius', char: 'lucius', x: 13, y: 9, dir: 'down', name: 'Lūcius', when: trial, lines: [L('Lūcius', 'Iuvā mē! Trēs latrōnēs necāvī... crēdō.', 'Help me! I killed three robbers… I think.')] },
+    { id: 'crowd1', char: 'civis1', x: 11, y: 12, dir: 'up', name: 'Cīvis', when: trial, lines: [L('Cīvis', 'Hahae! Iūdicium!', 'Ha! A trial!')] },
+    { id: 'crowd2', char: 'civis3', x: 18, y: 12, dir: 'up', name: 'Cīvis', when: trial, lines: [L('Cīvis', 'Spectā! Corpora sub linteō!', 'Look! Bodies under a sheet!')] },
+    { id: 'crowd3', char: 'civis2', x: 15, y: 13, dir: 'up', name: 'Cīvis', when: trial, lines: [N('He is trying very hard not to laugh.')] },
+    { id: 'fulvia', char: 'fulvia', x: 20, y: 10, dir: 'left', name: 'Fulvia', when: (s) => !trial(s), lines: [L('Fulvia', 'Forum magnum est, nōn? Templum Iovis nōndum refectum est.', 'The forum is big, isn’t it? The Temple of Jupiter still isn’t repaired.')] },
+  ],
+  warps: [9, 10, 11].map((y) => ({ x: 0, y, to: 'via', tx: 38, ty: 7, dir: 'left', style: 'fade' })),
+  examineTiles: {
+    χ: [N('Columns of the Temple of Jupiter. Scaffolding still leans against them: the earthquake of 62 cracked the whole temple.')],
+    ω: [N('Painted plaster, covered in notices: elections, games, a lost mule.')],
+  },
+  onEnter(world, api) {
+    if (trial(world.state) && !world.state.flags.trialIntro) {
+      api.flag('trialIntro');
+      world.run(() => api.say([N('The forum is packed. Three bodies lie under a sheet. Lucius stands in front of the aedile, looking very pale.')]));
+    }
+  },
+};

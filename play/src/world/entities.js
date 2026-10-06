@@ -92,7 +92,8 @@ export class Actor {
       const b = bikeSprite(this.dir, this.moving ? k : 0);
       ctx.drawImage(b.canvas, x + b.dx, y + b.dy);
     } else {
-      ctx.drawImage(this.sprite.sheet, f.sx, f.sy, 16, 32, x, y - 16, 16, 32);
+      const { w, h } = this.sprite; // people are 16×32; the donkey is 24×32
+      ctx.drawImage(this.sprite.sheet, f.sx, f.sy, w, h, x - (w - 16) / 2, y + 16 - h, w, h);
     }
     if (this.bubble && time < this.bubbleUntil) {
       const bob = Math.round(Math.sin(time * 8));

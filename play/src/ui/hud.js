@@ -3,37 +3,17 @@
 // announcement subtitles and modals (touch controls: touchControls.js).
 
 import { currentObjective } from '../core/gameState.js';
+import { roman } from '../lexicon/latin.js';
 import { renderHanzi } from '../dialogue/hanziText.js';
 import { tripGuidance } from '../metro/metroState.js';
 
 const STAGES = {
   1: {
-    title: '第一关完成！',
-    sub: 'HSK 1 complete · 陆家嘴 · 江苏路 · 浦东机场 · 老西门',
-    blurb: 'You rode Line 2 across the river, met 小李 and walked him home, talked your way past a 保安, had dumplings with 李妈妈, picked 丽丽 up at the airport and listened to 爷爷’s stories of old Shanghai — all in Mandarin. 太好了！',
-    next: '<b>Stage 2 · 法租界 French Concession</b> — directions, ordering lunch, basketball in the park, finding 丽丽 when she’s lost and buying medicine for 爷爷 (HSK 2).',
-    buttons: [{ label: 'Start Stage 2 ▶', value: 'next', primary: true }, { label: 'Keep exploring', value: 'stay' }],
-  },
-  2: {
-    title: '第二关完成！',
-    sub: 'HSK 2 complete · 新天地 · 复兴公园 · 上海图书馆 · 老西门',
-    blurb: 'You asked for directions, ordered lunch from a Chinese menu, shot hoops in Fuxing Park, guided a lost 丽丽 by phone and explained 爷爷’s cold at the pharmacy — 一天三次，每次两片. 很棒！',
-    next: '<b>Stage 3 · 静安 & 外滩 Jing’an & the Bund</b> — metro transfers, 比 and 虽然…但是, a lost phone, 爷爷’s old photo of the Bund and renting a room for 丽丽 (HSK 3).',
-    buttons: [{ label: 'Start Stage 3 ▶', value: 'next', primary: true }, { label: 'Keep exploring', value: 'stay' }],
-  },
-  3: {
-    title: '第三关完成！',
-    sub: 'HSK 3 complete · 静安寺 · 豫园 · 外滩 · 交通大学',
-    blurb: 'You planned a transfer, compared dumplings with 比, tracked down a lost phone, stood on the Bund with 爷爷 comparing 1960 with today, and negotiated a flat for 丽丽 — real problems, solved in Mandarin. 太棒了！',
-    next: '<b>Stage 4 · 浦东 & 机场 Pudong & the Airport</b> — your last day: breakfast with 爷爷, the Shanghai Tower, the Maglev, checking in and saying goodbye (HSK 3–4).',
-    buttons: [{ label: 'Start Stage 4 ▶', value: 'next', primary: true }, { label: 'Keep exploring', value: 'stay' }],
-  },
-  4: {
-    title: '全部完成！',
-    sub: 'Stage 4 complete · 上海中心 → 磁悬浮 → 浦东机场',
-    blurb: 'Breakfast with 爷爷, tickets to the 118th floor, a Maglev at 300 km/h, an overweight suitcase, a gate change announced only in Mandarin — and goodbyes to 小李 and 丽丽. 一路平安！',
-    next: '🎉 <b>You’ve finished Nǐ Hǎo, Shanghai!</b> Come back any time: ride the metro to every station, replay tasks without hints, and use the phone’s <b>练 Trainer</b> to master every word.',
-    buttons: [{ label: 'Keep exploring Shanghai ▶', value: 'stay', primary: true }],
+    title: 'Gradus prīmus perfectus!',
+    sub: 'Stage I complete · the harbour · the main street · the Forum · Milo’s house',
+    blurb: 'You stepped off the boat, found your grandfather, bought a lamp at Isis’s festival, talked your way past a miser, defended Lucius at the Hilaria and watched a witch turn into an owl, all in Latin. Then Lucius tried the wrong box. Bene fēcistī!',
+    next: '<b>Stage II · Aestās</b> (not built yet): up Vesuvius after the robbers, a kidnapped bride, an auction, fake priests and a bakery mill.',
+    buttons: [{ label: 'Keep exploring Pompeii ▶', value: 'stay', primary: true }],
   },
 };
 
@@ -50,19 +30,18 @@ export class Hud {
       </div>
       <div class="hud-tr">
         <button class="hud-bike hidden" title="Shared bike — get on / park (B)">🚲<kbd>B</kbd></button>
-        <div class="hud-card hidden" title="交通卡 transit card balance">💳<b>0</b></div>
-        <div class="hud-money">¥<b>0</b></div>
-        <button class="hud-phone" title="Phone (Tab / M)">📱<span class="hud-badge hidden">0</span><kbd>Tab</kbd></button>
+                <div class="hud-money" title="Purse, in asses">🪙<b>0</b></div>
+        <button class="hud-phone" title="Wax tablet (Tab)">📜<span class="hud-badge hidden">0</span><kbd>Tab</kbd></button>
       </div>
       <div class="hud-prompt hidden"><kbd data-touch="A">Space</kbd><span></span></div>
-      <div class="hud-help">Move <kbd>WASD</kbd>/<kbd>←↑→↓</kbd> · Run <kbd>Shift</kbd> · Talk <kbd>Space</kbd> · Phone <kbd>Tab</kbd> · Pinyin <kbd>P</kbd></div>
+      <div class="hud-help">Move <kbd>WASD</kbd>/<kbd>←↑→↓</kbd> · Run <kbd>Shift</kbd> · Talk <kbd>Space</kbd> · Tablet <kbd>Tab</kbd> · Macrons <kbd>M</kbd></div>
       <div class="hud-led hidden" aria-live="polite">
         <div class="led-top"><b class="led-num"></b><span class="led-toward"></span><span class="led-ff"><kbd data-touch="B">Shift</kbd> ⏩ fast-forward</span></div>
         <div class="led-main"><span class="led-phase"></span><span class="led-hz"></span><span class="led-sub"><span class="led-py py"></span><span class="led-en"></span></span></div>
         <div class="led-meta"><span class="led-xfer"></span><span class="led-door"></span><span class="led-dest"></span></div>
         <div class="led-strip"></div>
       </div>
-      <div class="hud-announce hidden"><div class="ann-tag">📢 广播</div><div class="ann-hz"></div><div class="ann-py py"></div><div class="ann-en"></div></div>`;
+      <div class="hud-announce hidden"><div class="ann-tag">📢 Praecō</div><div class="ann-hz"></div><div class="ann-py py"></div><div class="ann-en"></div></div>`;
     parent.appendChild(el);
     this.toasts = document.createElement('div');
     this.toasts.className = 'toasts';
@@ -80,7 +59,7 @@ export class Hud {
       const words = ids.map((id) => game.lexicon.get(id));
       if (words.length === 1) {
         const w = words[0];
-        this.toast({ icon: '📖', text: `New word · <b class="zh">${w.hanzi}</b> ${w.pinyin} — ${w.en}`, html: true });
+        this.toast({ icon: '📖', text: `New word · <b class="zh">${w.dict}</b> — ${w.en}`, html: true });
       } else {
         this.toast({ icon: '📖', text: `+${words.length} new words · <b class="zh">${words.map((w) => w.hanzi).join(' · ')}</b>`, html: true });
       }
@@ -104,18 +83,12 @@ export class Hud {
 
   refresh() {
     const s = this.game.state;
-    this.$('.hud-money b').textContent = s.money;
+    this.$('.hud-money b').textContent = `${roman(s.money) || 0} assēs`;
     this.$('.hud-obj-t').textContent = currentObjective(s);
     const bike = this.$('.hud-bike');
     bike.classList.toggle('hidden', !s.flags.bikePass);
     bike.classList.toggle('on', Boolean(s.riding));
     bike.classList.toggle('off', Boolean(this.game.world && !this.game.world.bikeAllowed?.()));
-    const card = this.$('.hud-card');
-    card.classList.toggle('hidden', !(s.flags.transitCard && s.card));
-    if (s.card) {
-      card.querySelector('b').textContent = `¥${s.card.balance}`;
-      card.classList.toggle('neg', s.card.balance < 0);
-    }
     // Metro trip guidance (hidden while riding — the LED board takes over).
     const here = this.game.world?.map?.def.station ?? null;
     const guide = s.ride ? null : tripGuidance(s, here);
@@ -235,7 +208,7 @@ export class Hud {
     a.querySelector('.ann-py').textContent = line.py;
     a.querySelector('.ann-en').textContent = line.en;
     a.classList.remove('hidden');
-    this.game.speech.speak(line.zh, line.py, { speaker: line.speaker ?? '广播' });
+    this.game.speech.speak(line.zh, line.py, { speaker: line.speaker ?? 'Praecō' });
     clearTimeout(this.annT);
     this.annT = setTimeout(() => a.classList.add('hidden'), 5200);
   }

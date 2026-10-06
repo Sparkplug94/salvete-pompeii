@@ -6,7 +6,7 @@ import { line as toLine } from './dialogueTree.js';
 import { renderHanzi, hideWordPopover } from './hanziText.js';
 import { personalize, playerName } from '../story/profile.js';
 
-const HZ_RATE = 16; // hanzi per second
+const HZ_RATE = 45; // Latin letters per second
 const EN_RATE = 55; // latin chars per second
 
 export class DialogueBox {

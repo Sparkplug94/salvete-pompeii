@@ -2,11 +2,12 @@
 // steps) into a validated runtime structure, and resolves which lexicon
 // words each step exercises.
 //
-// Line shorthand: ['中文', 'pīnyīn', 'English']  →  { zh, py, en }
+// Line shorthand: ['Latīna', 'English']  →  { zh, py: '', en }
+// (The engine kept Nǐ Hǎo's field names: `zh` holds the Latin.)
 
 export function line(l) {
   if (!l) return null;
-  if (Array.isArray(l)) return { zh: l[0], py: l[1] ?? '', en: l[2] ?? '' };
+  if (Array.isArray(l)) return l.length === 2 ? { zh: l[0], py: '', en: l[1] } : { zh: l[0], py: l[1] ?? '', en: l[2] ?? '' };
   if (typeof l === 'string') return { text: l };
   return { ...l };
 }
@@ -22,15 +23,19 @@ export function parseTask(def, lexicon) {
     if (raw.next && raw.next !== 'end' && !def.nodes[raw.next]) {
       throw new Error(`Task "${def.id}" node "${id}" points to missing node "${raw.next}"`);
     }
+    const opt = (o) => ({ ...o, zh: o.la ?? o.zh, py: o.py ?? '', react: line(o.react) });
+    if (step.alt) step.alt = step.alt.map(opt);
+    for (const o of step.alt ?? []) {
+      if (!def.outcomes?.[o.outcome]) throw new Error(`Task "${def.id}" node "${id}": unknown outcome "${o.outcome}"`);
+    }
     if (step.options) {
-      step.options = step.options.map((o) => ({ ...o, react: line(o.react) }));
+      step.options = step.options.map(opt);
       if (!step.options.some((o) => o.correct)) throw new Error(`Task "${def.id}" node "${id}": no correct option`);
     }
     for (const k of ['react', 'tooMuch', 'tooLittle', 'missReact']) if (step[k]) step[k] = line(step[k]);
     if (step.reacts) step.reacts = Object.fromEntries(Object.entries(step.reacts).map(([k, v]) => [k, line(v)]));
     if (step.note) step.note = line(step.note);
     const wordRefs = [
-      ...(step.type === 'build' ? [...step.target, ...(step.distractors ?? [])] : []),
       ...(step.type === 'menu' ? step.items.map((it) => it.id) : []),
       ...(step.type === 'route' ? step.lines.flatMap((l) => l.stations) : []),
       ...Object.values(step.landmarks ?? {}).map((lm) => lm.word),
@@ -38,6 +43,11 @@ export function parseTask(def, lexicon) {
     ];
     for (const id2 of wordRefs) {
       if (!lexicon.get(id2)) throw new Error(`Task "${def.id}" node "${id}": unknown word "${id2}"`);
+    }
+    if (step.type === 'build') {
+      for (const f of [...step.target, ...(step.distractors ?? [])]) {
+        if (!lexicon.parse(f).length) throw new Error(`Task "${def.id}" node "${id}": tile "${f}" is not a known form`);
+      }
     }
     nodes[id] = {
       id,
@@ -53,8 +63,9 @@ export function parseTask(def, lexicon) {
   return {
     ...def,
     nodes,
-    failLine: line(def.failLine ?? ['没关系，你再来吧！', 'méi guānxi, nǐ zài lái ba!', 'No problem — come back and try again!']),
-    leaveLine: line(def.leaveLine ?? ['好，再见！', 'hǎo, zàijiàn!', 'OK, bye!']),
+    npcName: { zh: def.npcName.la ?? def.npcName.zh, en: def.npcName.en },
+    failLine: line(def.failLine ?? ['Nihil est. Iterum venī!', 'Never mind. Come back and try again!']),
+    leaveLine: line(def.leaveLine ?? ['Bene. Valē!', 'All right. Goodbye!']),
   };
 }
 
@@ -65,7 +76,7 @@ function stepWords(step, lexicon) {
       return lexicon.idsInText(ok.zh);
     }
     case 'build':
-      return [...step.target];
+      return [...new Set(step.target.flatMap((f) => lexicon.idsInText(f)))];
     case 'select':
       return [step.answer];
     case 'route':

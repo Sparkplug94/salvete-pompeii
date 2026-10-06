@@ -1,9 +1,10 @@
-// Lexicon manager: word lookup, greedy Hanzi segmentation, and the word
+// Lexicon manager: word lookup, Latin parsing (lexicon/latin.js), and the word
 // mastery state machine  unknown → Discovered → Practiced → Mastered.
 
 import { TransitionTable } from '../core/stateMachine.js';
 import { MASTERY_CLEAN_RUNS } from '../config.js';
-import { WORDS } from './hskData.js';
+import { WORDS } from './latinData.js';
+import { buildFormIndex, tokenize, formKey, stripMacrons } from './latin.js';
 
 export const STATUS = ['unknown', 'discovered', 'practiced', 'mastered'];
 export const STATUS_LABEL = { unknown: 'Unknown', discovered: 'Discovered', practiced: 'Practiced', mastered: 'Mastered' };
@@ -25,17 +26,14 @@ const WORD_FSM = new TransitionTable(
   'unknown',
 );
 
-export function plainPinyin(s) {
-  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ü/g, 'u').replace(/[^a-z0-9]/gi, '').toLowerCase();
-}
+export const plainLatin = (s) => stripMacrons(s).toLowerCase();
 
 export class Lexicon {
   constructor(game) {
     this.game = game;
     this.words = WORDS;
     this.byId = new Map(WORDS.map((w) => [w.id, w]));
-    this.byHanzi = new Map(WORDS.map((w) => [w.hanzi, w]));
-    this.maxLen = Math.max(...WORDS.map((w) => w.hanzi.length));
+    this.index = buildFormIndex(WORDS);
   }
 
   get store() {
@@ -133,45 +131,19 @@ export class Lexicon {
     return this.known().filter((w) => this.isDue(w.id, now));
   }
 
-  // Greedy longest-match segmentation → [{text, id|null}]
-  segment(text, maxLen = this.maxLen) {
-    const out = [];
-    let i = 0;
-    while (i < text.length) {
-      let match = null;
-      for (let len = Math.min(maxLen, text.length - i); len >= 1; len--) {
-        const w = this.byHanzi.get(text.slice(i, i + len));
-        if (w) {
-          match = w;
-          break;
-        }
-      }
-      if (match) {
-        out.push({ text: match.hanzi, id: match.id });
-        i += match.hanzi.length;
-      } else {
-        const last = out[out.length - 1];
-        if (last && !last.id) last.text += text[i];
-        else out.push({ text: text[i], id: null });
-        i++;
-      }
-    }
-    return out;
+  // Text → [{ text, id|null, hits }]: words with their lemma, everything else plain.
+  segment(text) {
+    return tokenize(text, this.index);
   }
 
-  // Word ids in a text, including the parts of compounds (陆家嘴 ✗, 一张 → 一, 张).
+  // All readings of a single form: [{ id, cell, form }].
+  parse(form) {
+    return this.index.get(formKey(form)) ?? [];
+  }
+
+  // Lemma ids of the words in a text.
   idsInText(text) {
-    const ids = new Set();
-    const walk = (t, maxLen) => {
-      for (const tok of this.segment(t, maxLen)) {
-        if (!tok.id) continue;
-        ids.add(tok.id);
-        const w = this.byId.get(tok.id);
-        if (w.hanzi.length > 1 && w.level > 0) walk(w.hanzi, w.hanzi.length - 1);
-      }
-    };
-    walk(text, this.maxLen);
-    return [...ids];
+    return [...new Set(this.segment(text).filter((t) => t.id).map((t) => t.id))];
   }
 
   discoverText(text) {
@@ -198,13 +170,13 @@ export class Lexicon {
 
   search(query = '', { level = 'all', status = 'all' } = {}) {
     const q = query.trim().toLowerCase();
-    const qp = plainPinyin(q);
+    const qp = plainLatin(q);
     return this.known()
       .filter((w) => level === 'all' || String(w.level) === String(level))
       .filter((w) => status === 'all' || this.status(w.id) === status)
       .filter((w) => {
         if (!q) return true;
-        return w.hanzi.includes(query.trim()) || (qp && plainPinyin(w.pinyin).includes(qp)) || w.en.toLowerCase().includes(q);
+        return plainLatin(w.dict).includes(qp) || this.parse(q).some((r) => r.id === w.id) || w.en.toLowerCase().includes(q);
       })
       .sort((a, b) => (this.record(b.id)?.last ?? 0) - (this.record(a.id)?.last ?? 0));
   }

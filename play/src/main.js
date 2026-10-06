@@ -125,9 +125,9 @@ class Game {
     // The player's look (sprite, portraits) and name (left out of the
     // recorded voice lines).
     applyLook(state);
-    // (Chinese-character names are read out by the browser voice instead.)
+    // The player's name isn't in the recordings: play the line around it.
     const name = state.profile?.name ?? '';
-    this.speech.skipWords = name && !/[\u3400-\u9fff]/.test(name) ? [name] : [];
+    this.speech.skipWords = name ? [name] : [];
     const swap = () => {
       this.world = new WorldScene(this);
       this.router.replace(this.world);
@@ -146,7 +146,7 @@ class Game {
   applySettings() {
     const s = this.state.settings;
     this.audio.setVolumes(s.music, s.sfx);
-    document.body.classList.toggle('hide-py', !s.pinyin);
+    document.body.classList.toggle('no-macrons', s.macrons === false);
     this.renderer.setWorldZoom(s.zoom);
     applyUiScale(s.uiSize);
   }
@@ -163,10 +163,12 @@ class Game {
     this.bus.emit('toast', { icon: '🔍', text: `Zoom ${next}× · ${next < DEFAULT_WORLD_ZOOM ? 'extra small' : next === DEFAULT_WORLD_ZOOM ? 'Pokémon-size (default)' : 'close-up'} (${this.touch.on ? 'pinch' : '− / +'} to change)` });
   }
 
+  // M: show or hide the long-vowel marks (macrons) on all Latin.
   togglePinyin() {
-    this.state.settings.pinyin = !this.state.settings.pinyin;
+    const s = this.state.settings;
+    s.macrons = s.macrons === false;
     this.applySettings();
-    this.bus.emit('toast', { icon: '拼', text: `Pinyin ${this.state.settings.pinyin ? 'shown' : 'hidden'}` });
+    this.bus.emit('toast', { icon: 'ā', text: `Macrons ${s.macrons ? 'shown' : 'hidden'} (from the next line)` });
   }
 }
 

@@ -15,6 +15,11 @@ const cache = new Map();
 export function buildCharacter(spec) {
   const key = JSON.stringify(spec);
   if (cache.has(key)) return cache.get(key);
+  if (spec.kind === 'donkey') {
+    const d = buildDonkey(spec);
+    cache.set(key, d);
+    return d;
+  }
 
   const sheet = makeCanvas(FW * 3, FH * 4);
   const sctx = sheet.getContext('2d');
@@ -69,8 +74,8 @@ function drawFigure(p, s, dir, step) {
 // ------------------------------------------------------------ front/back ---
 
 function drawFront(p, s, c, step, back) {
-  // legs & shoes
-  const shorts = s.bottomStyle === 'shorts';
+  // legs & shoes (a knee-length tunic shows bare legs, like shorts)
+  const shorts = s.bottomStyle === 'shorts' || s.bottomStyle === 'tunic';
   const legColor = shorts ? c.skin : c.bottom;
   p.rect(4, 17, 8, 1, c.bottom);
   const legs = [
@@ -84,6 +89,16 @@ function drawFront(p, s, c, step, back) {
     if (shorts) p.rect(L.x, top, 2, 1, c.bottom);
     p.rect(L.x, shoeY, 2, 2, c.shoes);
     p.px(L.x + (L.x < 8 ? 0 : 1), shoeY, shade(c.shoes, 0.3));
+  }
+
+  if (s.bottomStyle === 'tunic') {
+    p.rect(4, 17, 8, 2, c.bottom);
+    p.hline(4, 11, 18, c.bottomDk);
+  } else if (s.bottomStyle === 'robe') {
+    const sway = step === 1 ? -1 : step === 2 ? 1 : 0;
+    p.rect(4, 17, 8, 4, c.bottom);
+    p.hline(4 + Math.max(0, sway), 11 + Math.min(0, sway), 20, c.bottomDk);
+    p.vline(8, 18, 20, c.bottomDk);
   }
 
   // torso
@@ -137,6 +152,29 @@ function drawFront(p, s, c, step, back) {
 
 function outfitFront(p, s, c, back) {
   switch (s.topStyle) {
+    case 'tunic':
+      if (s.clavus) {
+        p.vline(6, 11, 16, s.clavus);
+        p.vline(9, 11, 16, s.clavus);
+      }
+      p.hline(4, 11, 15, c.accent);
+      if (!back) p.hline(6, 9, 11, c.topDk);
+      break;
+    case 'toga':
+      // a white wool toga: the fold runs from the left shoulder across the chest
+      p.rect(4, 11, 8, 6, c.accent);
+      p.line(4, 11, 10, 16, shade(c.accent, -0.18));
+      p.line(5, 11, 11, 16, shade(c.accent, -0.08));
+      if (s.clavus) p.line(4, 12, 9, 17, s.clavus);
+      if (!back) p.hline(6, 9, 11, c.top);
+      break;
+    case 'priest':
+      // white linen, bare right shoulder
+      p.rect(4, 11, 8, 6, c.top);
+      p.px(11, 11, c.skin);
+      p.px(10, 11, c.skin);
+      p.hline(4, 11, 16, c.topDk);
+      break;
     case 'uniform':
       if (!back) {
         p.px(7, 11, P.red);
@@ -204,6 +242,15 @@ function outfitFront(p, s, c, back) {
 
 function hairFront(p, s, c) {
   const st = s.hairStyle ?? 'short';
+  if (st === 'bald') return;
+  if (st === 'curls') {
+    // a Flavian lady's tower of curls
+    p.rect(3, -2, 10, 7, c.hair);
+    for (let y = -2; y <= 3; y += 2) for (let x = 3 + (y & 2 ? 1 : 0); x <= 12; x += 2) p.px(x, y, c.hairHi);
+    p.vline(3, 2, 7, c.hair);
+    p.vline(12, 2, 7, c.hair);
+    return;
+  }
   if (st === 'perm') {
     p.rect(3, 1, 10, 4, c.hair);
     p.rect(2, 2, 12, 5, c.hair);
@@ -243,6 +290,12 @@ function hairFront(p, s, c) {
 
 function hairBack(p, s, c) {
   const st = s.hairStyle ?? 'short';
+  if (st === 'bald') return;
+  if (st === 'curls') {
+    p.rect(3, -2, 10, 10, c.hair);
+    p.circle(8, 8, 2, c.hairDk);
+    return;
+  }
   if (st === 'perm') {
     p.rect(2, 1, 12, 8, c.hair);
     for (let x = 2; x <= 13; x += 2) p.px(x, 1, c.hairHi);
@@ -309,6 +362,11 @@ function hatFrontBack(p, s, c, back) {
       p.hline(4, 9, 1, shade(c.hat, 0.25));
       if (!back) p.rect(4, 4, 8, 1, c.hatDk);
       break;
+    case 'petasus':
+      p.rect(1, 3, 14, 2, c.hat);
+      p.hline(1, 14, 4, c.hatDk);
+      p.rect(5, 0, 6, 3, shade(c.hat, 0.12));
+      break;
     case 'beret':
       p.rect(3, 1, 10, 3, c.hat);
       p.rect(10, 0, 4, 2, c.hat);
@@ -322,7 +380,7 @@ function hatFrontBack(p, s, c, back) {
 // ------------------------------------------------------------------ side ---
 
 function drawSide(p, s, c, step) {
-  const shorts = s.bottomStyle === 'shorts';
+  const shorts = s.bottomStyle === 'shorts' || s.bottomStyle === 'tunic';
   const legColor = shorts ? c.skin : c.bottom;
   // legs: back leg first (darker), then front leg
   const back = { x: step === 1 ? 9 : step === 2 ? 5 : 8 };
@@ -334,10 +392,20 @@ function drawSide(p, s, c, step) {
     p.rect(L.x - 1, 20, 3, 2, sh);
   }
 
+  if (s.bottomStyle === 'tunic') {
+    p.rect(5, 17, 6, 2, c.bottom);
+    p.hline(5, 10, 18, c.bottomDk);
+  } else if (s.bottomStyle === 'robe') {
+    p.rect(5, 17, 6, 4, c.bottom);
+    p.hline(5, 10, 20, c.bottomDk);
+  }
+
   // torso
   p.rect(5, 11, 6, 6, c.top);
   p.vline(10, 11, 16, c.topDk);
   p.hline(5, 10, 16, c.topDk);
+  if (s.topStyle === 'tunic') { p.hline(5, 10, 15, c.accent); if (s.clavus) p.vline(7, 11, 16, s.clavus); }
+  if (s.topStyle === 'toga') { p.rect(5, 11, 6, 6, c.accent); p.line(5, 11, 10, 16, shade(c.accent, -0.18)); }
   if (s.topStyle === 'apron') p.rect(5, 12, 2, 6, c.accent);
   if (s.topStyle === 'uniform') { p.px(5, 11, P.red); p.px(5, 12, P.redDk); }
   if (s.topStyle === 'suit') { p.px(5, 11, P.white); p.px(5, 12, c.accent); }
@@ -370,6 +438,13 @@ function drawSide(p, s, c, step) {
 
 function hairSide(p, s, c) {
   const st = s.hairStyle ?? 'short';
+  if (st === 'bald') return;
+  if (st === 'curls') {
+    p.rect(3, -2, 9, 6, c.hair);
+    p.rect(9, 3, 3, 6, c.hair);
+    for (let x = 3; x <= 11; x += 2) p.px(x, -2, c.hairHi);
+    return;
+  }
   if (st === 'perm') {
     p.rect(4, 1, 9, 5, c.hair);
     p.rect(8, 5, 5, 4, c.hair);
@@ -423,6 +498,11 @@ function hatSide(p, s, c) {
     case 'flatcap':
       p.rect(4, 1, 8, 3, c.hat);
       p.rect(2, 3, 3, 1, c.hatDk);
+      break;
+    case 'petasus':
+      p.rect(1, 3, 14, 2, c.hat);
+      p.hline(1, 14, 4, c.hatDk);
+      p.rect(5, 0, 6, 3, shade(c.hat, 0.12));
       break;
     case 'beret':
       p.rect(4, 1, 9, 3, c.hat);
@@ -665,3 +745,101 @@ export const CHARACTERS = {
     top: '#d63c3a', topStyle: 'apron', accent: '#3d6fb0', sleeves: '#2f5f9f', bottom: '#4a4a55', shoes: '#2f2a28',
   },
 };
+
+// ------------------------------------------------------------ Pompeii cast ---
+// Tunics belted at the waist (topStyle/bottomStyle 'tunic'), long robes for
+// women ('robe'), togas for citizens on official business, sandals.
+const SANDAL = '#6b4a2b';
+const T = (top, extra = {}) => ({ top, topStyle: 'tunic', accent: '#5a3a24', bottom: top, bottomStyle: 'tunic', shoes: SANDAL, ...extra });
+const R = (top, extra = {}) => ({ top, topStyle: 'tunic', accent: '#e2b84f', bottom: top, bottomStyle: 'robe', shoes: SANDAL, ...extra });
+
+Object.assign(CHARACTERS, {
+  lucius: { skin: P.skin1, hair: '#3a2a1e', hairStyle: 'spiky', ...T('#3f7fb8', { clavus: '#e2b84f' }) },
+  avus: { skin: P.skin2, hair: P.hairGrey, hairStyle: 'short', blush: false, ...T('#8a3b2e', { accent: '#c9a46a' }) },
+  fulvia: { skin: P.skin2, hair: P.hairBrown, hairStyle: 'bun', ...R('#5f8f6b') },
+  aquaria: { skin: P.skin3, hair: P.hairBlack, hairStyle: 'ponytail', ...R('#c08a4a') },
+  milo: { skin: P.skin1, hair: P.hairGrey, hairStyle: 'short', blush: false, ...T('#6e6a58', { accent: '#3a3428' }) },
+  photis: { skin: P.skin2, hair: '#2c2433', hairStyle: 'ponytail', ...R('#c94f4f', { accent: '#f3e6c8' }) },
+  pamphile: { skin: '#e9d4c4', hair: '#2a1f2e', hairStyle: 'curls', ...R('#4a2f5f', { accent: '#c9a46a' }) },
+  baker: { skin: P.skin2, hair: P.hairBlack, hairStyle: 'short', ...T('#e9e1d0', { accent: '#b78b4f' }), topStyle: 'apron' },
+  vigil: { skin: P.skin3, hair: P.hairBlack, hairStyle: 'short', blush: false, ...T('#8a6a3a', { accent: '#3a2a1a' }) },
+  aedilis: { skin: P.skin1, hair: P.hairBrown, hairStyle: 'short', blush: false, top: '#f3efe4', topStyle: 'toga', accent: '#f3efe4', clavus: '#a8232d', bottom: '#f3efe4', bottomStyle: 'robe', shoes: '#8a2b2b' },
+  priest: { skin: P.skin2, hair: P.hairBlack, hairStyle: 'bald', blush: false, top: '#f4f1ea', topStyle: 'priest', bottom: '#f4f1ea', bottomStyle: 'robe', shoes: SANDAL },
+  civis1: { skin: P.skin1, hair: P.hairBrown, hairStyle: 'short', ...T('#7a5a3a') },
+  civis2: { skin: P.skin3, hair: P.hairBlack, hairStyle: 'short', ...T('#4f6f4a') },
+  civis3: { skin: P.skin2, hair: P.hairAuburn, hairStyle: 'bun', ...R('#9a6aa0') },
+  civis4: { skin: P.skin1, hair: P.hairGrey, hairStyle: 'perm', ...R('#6a7fa0') },
+  puer: { skin: P.skin2, hair: P.hairBlack, hairStyle: 'spiky', ...T('#c9773a') },
+  nauta: { skin: P.skin3, hair: P.hairBlack, hairStyle: 'short', ...T('#5a7a9a'), hat: 'petasus', hatColor: '#8a6a3a' },
+  latro: { skin: P.skin3, hair: '#2a2020', hairStyle: 'spiky', blush: false, ...T('#4a4038', { accent: '#2a201a' }) },
+  donkey: { kind: 'donkey' },
+});
+
+// A grey donkey: 24×32 frames (3 walk frames × down/up/left/right), standing
+// in the lower 20 px so he lines up with people. Same sheet layout as people.
+function buildDonkey() {
+  const FWd = 24, FHd = 32;
+  const sheet = makeCanvas(FWd * 3, FHd * 4);
+  const sctx = sheet.getContext('2d');
+  const body = '#8d8579', bodyDk = '#6f6759', belly = '#c9c0b1', mane = '#3a332c', hoof = '#2b241f';
+  const draw = (p, dir, f) => {
+    const lift = (leg) => (f === 0 ? 0 : (leg + f) % 2 ? 1 : 0);
+    if (dir === 'left') {
+      // side view, facing left
+      for (const [lx, i] of [[5, 0], [8, 1], [15, 2], [18, 3]]) {
+        p.rect(lx, 24 - lift(i), 2, 6, i % 2 ? bodyDk : body);
+        p.rect(lx, 29 - lift(i), 2, 1, hoof);
+      }
+      p.rect(4, 17, 17, 8, body);
+      p.hline(5, 20, 24, belly);
+      p.rect(20, 17, 2, 6, bodyDk); // tail
+      p.rect(21, 22, 1, 3, mane);
+      p.rect(1, 12, 6, 7, body); // neck + head
+      p.rect(0, 16, 4, 4, body);
+      p.rect(0, 18, 3, 2, belly); // muzzle
+      p.px(2, 15, P.ink); // eye
+      p.rect(4, 7, 2, 6, body); // ears
+      p.rect(2, 8, 2, 5, bodyDk);
+      p.vline(5, 12, 17, mane);
+      p.vline(6, 13, 18, mane);
+    } else {
+      const backView = dir === 'up';
+      for (const [lx, i] of [[7, 0], [15, 1]]) {
+        p.rect(lx, 24 - lift(i), 2, 6, body);
+        p.rect(lx, 29 - lift(i), 2, 1, hoof);
+      }
+      p.rect(6, 15, 12, 10, body);
+      p.hline(7, 16, 24, belly);
+      if (backView) {
+        p.rect(11, 14, 2, 8, mane);
+        p.rect(11, 23, 2, 4, bodyDk); // tail
+      } else {
+        p.rect(8, 9, 8, 9, body); // head
+        p.rect(9, 15, 6, 4, belly); // muzzle
+        p.px(10, 12, P.ink);
+        p.px(13, 12, P.ink);
+        p.px(11, 17, bodyDk);
+        p.px(13, 17, bodyDk);
+      }
+      p.rect(7, 3, 2, 7, body); // ears
+      p.rect(15, 3, 2, 7, body);
+      p.vline(8, 4, 8, bodyDk);
+      p.vline(15, 4, 8, bodyDk);
+    }
+  };
+  for (let d = 0; d < 3; d++) {
+    for (let f = 0; f < 3; f++) {
+      const p = new Painter(FWd, FHd);
+      draw(p, DIRS[d], f);
+      p.outline(P.outline);
+      sctx.drawImage(p.canvas, f * FWd, d * FHd);
+      if (DIRS[d] === 'left') sctx.drawImage(flipH(p.canvas), f * FWd, 3 * FHd);
+    }
+  }
+  return {
+    sheet, w: FWd, h: FHd,
+    frame(dir, idx) {
+      return { sx: idx * FWd, sy: DIRS.indexOf(dir) * FHd };
+    },
+  };
+}

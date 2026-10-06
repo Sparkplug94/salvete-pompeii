@@ -10,12 +10,9 @@ import { tileDef } from '../assets/tileArt.js';
 import { PROP_DEFS, propSprite, drawDecal } from '../assets/propArt.js';
 import { Painter, makeCanvas } from '../assets/painter.js';
 import { mulberry32, hash2 } from '../core/rng.js';
-import '../assets/cityArt.js'; // registers the newer tiles & props
-import '../assets/homeArt.js'; // neighbourhoods & homes
-import '../assets/shopArt.js'; // boutique, bakery, taxi, wet market
 import '../assets/catArt.js'; // cat basket & the cat pop-up store
 import '../assets/bikeArt.js'; // shared bikes
-import '../assets/maglevArt.js'; // Maglev terminal & the bird's-eye route
+import '../assets/romanArt.js'; // Pompeii: streets, walls, mosaics, mills
 
 const FRAMES = 4;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));

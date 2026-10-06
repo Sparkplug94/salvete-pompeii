@@ -74,7 +74,7 @@ export class WorldScene {
   // Bikes are for outdoor maps (not interiors, stations or trains), and not
   // for pedestrian-only areas (def.bikes === false).
   bikeAllowed() {
-    return this.map.edgeMode === 'clamp' && this.map.def.bikes !== false;
+    return false; // (no bikes in AD 79; Nǐ Hǎo's shared-bike code stays dormant)
   }
 
   // Hop on a shared bike (scan + unlock) or park it (lock). B, the HUD 🚲
@@ -82,7 +82,7 @@ export class WorldScene {
   toggleBike() {
     const s = this.state;
     const g = this.game;
-    if (this.busy || this.player.moving) return;
+    if (this.busy || this.player.moving || !this.bikeAllowed()) return;
     if (s.riding) {
       s.riding = false;
       this.player.riding = false;
@@ -116,11 +116,12 @@ export class WorldScene {
   loadMap(id, x, y, dir) {
     // Old map ids (and unknown ones) fall back to their replacement's spawn.
     if (MAP_ALIASES[id] || !MAPS[id]) {
-      id = MAP_ALIASES[id] ?? 'peoplesSquare';
+      id = MAP_ALIASES[id] ?? 'portus';
       x = y = undefined;
     }
     const def = MAPS[id];
     if (this.map && this.map.def !== def) this.map.def.onLeave?.(this, this.api);
+    if (this.chase) this.endChase(true);
     this.map = new TileMap(def);
     // Cinematic maps (the Maglev from above): no walking controls on screen.
     document.body.classList.toggle('cinematic', Boolean(def.cinematic));
@@ -301,7 +302,7 @@ export class WorldScene {
     const cat = !npc && !this.map.propAt.get(`${tx},${ty}`)?.use && [...this.cats, ...this.homeCats].find((c) => c.at(tx, ty));
     if (cat) return { kind: 'cat', cat, label: `Pet ${cat.cat.name}` };
     // Counters (service desks, checkouts, check-in) — talk across them.
-    if (!npc && 'CKß'.includes(this.map.tile(tx, ty))) npc = this.npcAt(tx + dx, ty + dy);
+    if (!npc && 'CKßκ'.includes(this.map.tile(tx, ty))) npc = this.npcAt(tx + dx, ty + dy);
     if (npc && (npc.def.talk || npc.def.lines)) return { kind: 'npc', npc, label: `Talk to ${npc.def.name ?? '…'}` };
     const prop = this.map.propAt.get(`${tx},${ty}`);
     if (prop?.talkTo) {
@@ -431,6 +432,7 @@ export class WorldScene {
           g.transitions.run('fade', () => {
             g.router.pop();
             if (result.success) this.applyReward(def, result);
+            else if (result.outcome) this.applyOutcome(def, result.outcome);
             g.save();
           }).then(() => resolve(result));
         });
@@ -445,9 +447,84 @@ export class WorldScene {
     if (!r) return;
     const first = !g.state.flags[r.flag];
     g.state.flags[r.flag] = true;
+    if (first && r.item) g.state.items[r.item] = (g.state.items[r.item] ?? 0) + 2;
     if (first && r.toast) g.bus.emit('toast', r.toast);
     else if (!first) g.bus.emit('toast', { icon: '🔁', text: `Practice run complete · ${'★'.repeat(result.stars)}` });
     g.hud.refresh();
+  }
+
+  // A bad idea said in correct Latin (task.outcomes[name]): flags, items,
+  // infamia, a toast, and maybe a chase.
+  applyOutcome(def, name) {
+    const g = this.game;
+    const o = def.outcomes?.[name];
+    if (!o) return;
+    const s = g.state;
+    if (o.flag) s.flags[o.flag] = true;
+    if (o.item) s.items[o.item] = (s.items[o.item] ?? 0) + 2;
+    if (o.infamia) s.infamia = Math.min(100, (s.infamia ?? 0) + o.infamia);
+    if (o.toast) g.bus.emit('toast', o.toast);
+    g.hud.refresh();
+  }
+
+  // ------------------------------------------------------------- chases
+  // A pursuer walks toward you one tile at a time, a little slower than you
+  // can run. Leaving the map (any door) loses them; if they reach you, their
+  // task starts (def.task, e.g. 'excusatio').
+
+  startChase(def) {
+    const npc = new NPC({ ...def, keepFacing: true, lines: [] });
+    npc.chaser = true;
+    this.npcs.push(npc);
+    this.chase = { npc, def, wait: 0.6 };
+    npc.say('!', this.time, 1.5);
+    this.game.sfx.flash();
+  }
+
+  endChase(escaped) {
+    const c = this.chase;
+    if (!c) return;
+    this.chase = null;
+    this.npcs = this.npcs.filter((n) => n !== c.npc);
+    if (escaped && !this.state.flags.paidForLoaves) {
+      this.state.flags.escapedWatch = true;
+      this.game.bus.emit('toast', { icon: '💨', text: 'You lost him. Modestus will remember your face, though.' });
+    }
+  }
+
+  updateChase(dt) {
+    const c = this.chase;
+    if (!c || this.busy) return;
+    const n = c.npc;
+    const p = this.player;
+    if (Math.abs(n.x - p.x) + Math.abs(n.y - p.y) <= 1 && !n.moving) {
+      this.chase = null;
+      n.faceToward(p);
+      this.run(async (api) => {
+        await api.say([{ speaker: c.def.name, zh: 'Cēpī tē!', py: '', en: 'Got you!' }]);
+        const r = await api.encounter(c.def.task, n);
+        if (!r?.success) {
+          // Out of patience (or walked off): a night in the cell by the Forum.
+          await api.card({ title: 'Nox in carcere', sub: 'A night in the cell. Cicerō the magpie will hear about this.' });
+          this.state.infamia = Math.min(100, (this.state.infamia ?? 0) + 5);
+          this.state.flags.nightInCell = true;
+        }
+      }).then(() => { this.npcs = this.npcs.filter((m) => m !== n); });
+      return;
+    }
+    c.wait -= dt;
+    if (n.moving || c.wait > 0) return;
+    const dx = Math.sign(p.x - n.x), dy = Math.sign(p.y - n.y);
+    const tries = Math.abs(p.x - n.x) >= Math.abs(p.y - n.y)
+      ? [[dx, 0], [0, dy || 1], [0, -(dy || 1)]]
+      : [[0, dy], [dx || 1, 0], [-(dx || 1), 0]];
+    for (const [tx, ty] of tries) {
+      if (!tx && !ty) continue;
+      const nx = n.x + tx, ny = n.y + ty;
+      if (tileBlocked(this, nx, ny) || this.npcs.some((m) => m !== n && m.occupies(nx, ny))) continue;
+      n.startMove(tx > 0 ? 'right' : tx < 0 ? 'left' : ty > 0 ? 'down' : 'up', 5.4);
+      break;
+    }
   }
 
   openPhone(tab) {
@@ -508,7 +585,8 @@ export class WorldScene {
     for (const c of this.homeCats) c.update(dt, this);
     tickCats(this, dt);
 
-    for (const n of this.npcs) n.update(dt, this);
+    for (const n of this.npcs) (n.chaser ? n.stepMotion(dt) : n.update(dt, this));
+    this.updateChase(dt);
     for (const c of this.critters) c.update(dt, this);
     this.map.def.update?.(this, this.api, dt);
 

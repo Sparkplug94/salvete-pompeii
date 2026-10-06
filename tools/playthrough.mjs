@@ -16,6 +16,12 @@ await mkdir(OUT, { recursive: true });
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1100, height: 720 } });
+// Silence the game's text-to-speech: macOS speaks through the system voice
+// service, which Chromium's --mute-audio doesn't cover. No voice means speak()
+// resolves at once.
+await page.addInitScript(() => {
+  if (window.speechSynthesis) window.speechSynthesis.getVoices = () => [];
+});
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('404')) errors.push(m.text()); });

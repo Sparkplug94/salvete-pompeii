@@ -16,6 +16,7 @@ import { bubbleSprite } from '../assets/propArt.js';
 import { P } from '../assets/palette.js';
 import { PATIENCE_MAX, PATIENCE_PENALTY, CONFIDENCE_GAIN, MASTERY_CLEAN_RUNS } from '../config.js';
 import { STATUS_LABEL } from '../lexicon/lexicon.js';
+import { rec } from '../core/transcript.js';
 
 const DEFAULT_REACT = line(['Hmm… nōn rēctē.', 'Hmm… that’s not right.']);
 const HZ_RATE = 42; // Latin letters per second (Nǐ Hǎo typed 14 hanzi/s)
@@ -34,6 +35,7 @@ export class EncounterScene {
     const g = this.game;
     this.task = parseTask(this.def, g.lexicon);
     this.npcSpec = CHARACTERS[this.task.npc];
+    rec({ type: 'encounter', phase: 'start', task: this.def.id, npc: this.task.npc, name: this.task.npcName.en });
     this.meSpec = CHARACTERS.player;
     this.time = 0;
     this.alive = true;
@@ -218,6 +220,7 @@ export class EncounterScene {
     this.currentLine = l;
     this.isReact = react;
     this.$speaker.textContent = this.task.npcName.zh;
+    rec({ type: 'say', mode: 'encounter', speaker: this.task.npc, name: this.task.npcName.zh, text: l.zh, en: l.en, react });
     const hidden = !react && !this.revealed;
     this.panel.classList.toggle('is-listen', hidden);
     if (hidden) {
@@ -237,6 +240,7 @@ export class EncounterScene {
   }
 
   showPlayerLine(l) {
+    rec({ type: 'say', mode: 'encounter', speaker: 'you', text: l.zh, en: l.en ?? null });
     this.$me.classList.remove('hidden');
     renderHanzi(this.$me.querySelector('.enc-me-hz'), l.zh, this.game);
     this.$me.querySelector('.enc-me-py').textContent = l.py;
@@ -445,6 +449,7 @@ export class EncounterScene {
   finish(result) {
     if (this.fsm.is('done')) return;
     this.fsm.go('done');
+    rec({ type: 'encounter', phase: 'end', task: this.def.id, npc: this.task.npc, name: this.task.npcName.en, outcome: result.outcome ?? (result.success ? 'success' : result.left ? 'left' : 'fail') });
     this.onEnd?.(result);
   }
 

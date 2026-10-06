@@ -3,9 +3,12 @@
 // tiles and coins. Fails loudly on page errors or a stuck story.
 //
 // Usage: node tools/serve.mjs 4180 &  node tools/playthrough.mjs [url] [--steal]
-// Screenshots go to tools/out/.
+// Screenshots go to tools/out/, and the story transcript (every line, map,
+// NPC set, quest step and flag; see play/src/core/transcript.js) to
+// tools/out/transcript-<normal|steal>.json and .md, for tools/story-check.mjs.
 
-import { mkdir } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { screenplay } from './screenplay.mjs';
 
 const pw = await import(process.env.PLAYWRIGHT_MODULE_PATH ?? '/tmp/fieldnotes-browser/node_modules/playwright/index.js');
 const chromium = pw.chromium ?? pw.default.chromium;
@@ -22,6 +25,21 @@ const page = await browser.newPage({ viewport: { width: 1100, height: 720 } });
 await page.addInitScript(() => {
   if (window.speechSynthesis) window.speechSynthesis.getVoices = () => [];
 });
+// Turn on the story transcript recorder.
+await page.addInitScript(() => {
+  window.__transcript = [];
+});
+const BRANCH = STEAL ? 'steal' : 'normal';
+async function saveTranscript(error = null) {
+  try {
+    const events = await ev(() => window.__transcript ?? []);
+    await writeFile(`${OUT}transcript-${BRANCH}.json`, JSON.stringify({ branch: BRANCH, ok: !error, error, events }, null, 1));
+    await writeFile(`${OUT}transcript-${BRANCH}.md`, screenplay(events, `Stage I playthrough · ${BRANCH}${error ? ' (FAILED)' : ''}`));
+    console.log(`transcript: ${events.length} events → tools/out/transcript-${BRANCH}.json/.md`);
+  } catch (err) {
+    console.error('could not save the transcript:', err.message);
+  }
+}
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('404')) errors.push(m.text()); });
@@ -236,6 +254,8 @@ async function sleepInBed() {
 
 // ------------------------------------------------------------ the play
 
+// (Not indented: the try only exists to save the transcript on failure.)
+try {
 await page.goto(url);
 await wait(1200);
 await page.keyboard.press('Enter');
@@ -369,6 +389,13 @@ await settle();
 await expectFlag('robbed');
 await snap('end');
 
+} catch (err) {
+  await saveTranscript(String(err?.message ?? err));
+  await browser.close();
+  throw err;
+}
+
+await saveTranscript();
 const s = await state();
 console.log(`money ${s.money} · words ${await ev(() => window.game.lexicon.known().length)} · mastered ${await ev(() => window.game.lexicon.counts().mastered)}`);
 check();

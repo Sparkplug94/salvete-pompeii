@@ -5,6 +5,7 @@
 import { currentObjective } from '../core/gameState.js';
 import { roman } from '../lexicon/latin.js';
 import { renderHanzi } from '../dialogue/hanziText.js';
+import { rec, sync } from '../core/transcript.js';
 
 const STAGES = {
   1: {
@@ -75,6 +76,7 @@ export class Hud {
     const s = this.game.state;
     this.$('.hud-money b').textContent = `${roman(s.money) || 0} assēs`;
     this.$('.hud-obj-t').textContent = currentObjective(s);
+    sync();
     this.updateBadge();
   }
 
@@ -112,6 +114,7 @@ export class Hud {
   // Toasts wait while a dialogue, conversation or the tablet covers the
   // screen, so they never sit on top of text you're reading.
   toast(opts) {
+    rec({ type: 'toast', text: opts.text });
     this.pending ??= [];
     this.pending.push(opts);
     if (this.pending.length > 3) this.pending.shift();
@@ -221,6 +224,7 @@ export class Hud {
 
   // the screen is fully covered, so maps can be swapped behind it.
   card({ title, sub = '', stage = '' }, mid) {
+    rec({ type: 'transition', kind: 'card', title, sub });
     return new Promise((resolve) => {
       const el = document.createElement('div');
       el.className = 'day-card';

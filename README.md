@@ -32,6 +32,25 @@ the robbers. About 240 Latin lemmas; every form is generated.
   correct-Latin bad idea (push past Milo, steal the loaves). They lead to
   outcomes such as a chase by the aedile's man.
 
+## Recording voices
+
+The voice studio from roma-victrix is copied into `play/studio/`.
+
+1. `npm run voices:lines` writes the line catalogue (every conversation line,
+   joke reaction, player answer and word: 428 for Stage I).
+2. `npm start`, then open http://localhost:4180/play/studio/ . Pick **Vir** for
+   your lines or **Fēmina** for your wife's; filter by role (Fulvia, Phōtis,
+   Pamphilē and the woman at the fountain are the female roles).
+3. **Sessionem exporta** saves a JSON file with every take.
+4. `npm run voices:import -- path/to/salvete-voices-….json` writes
+   `play/audio/voices/` and its manifest. The game plays a recording whenever
+   one exists, and falls back to an Italian system voice or text otherwise.
+
+Lines with your character's name are recorded with a pause where the name
+goes (shown as “…”). Lines that say “my friend” have a male and a female
+version (`.m` / `.f`). If you edit a line after recording it, the studio marks
+the old take “script review needed” and the import skips it.
+
 ## Checks
 
 ```sh

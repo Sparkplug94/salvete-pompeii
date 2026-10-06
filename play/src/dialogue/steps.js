@@ -55,7 +55,7 @@ function choiceStep(step, ctx) {
     b.innerHTML = `<kbd>${i + 1}</kbd><span class="o-hz">${showLatin(o.zh, game)}</span><span class="o-say" title="Hear it">🔊</span>`;
     b.querySelector('.o-say').addEventListener('click', (e) => {
       e.stopPropagation();
-      game.speech.speak(o.zh, o.py);
+      game.speech.speak(o.zh, '', { speaker: 'Tū' });
     });
     b.addEventListener('click', () => pick(i));
     el.appendChild(b);

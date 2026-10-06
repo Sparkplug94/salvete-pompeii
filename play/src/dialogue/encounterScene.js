@@ -263,7 +263,7 @@ export class EncounterScene {
       }
       if (r.playerLine) {
         this.showPlayerLine(r.playerLine);
-        setTimeout(() => this.alive && g.speech.speak(r.playerLine.zh, r.playerLine.py), 350);
+        setTimeout(() => this.alive && g.speech.speak(r.playerLine.zh, '', { speaker: 'Tū' }), 350);
       }
       this.after(1.7, () => {
         this.locked = false;
@@ -349,7 +349,7 @@ export class EncounterScene {
     const g = this.game;
     g.lexicon.practice(g.lexicon.idsInText(o.zh));
     this.showPlayerLine({ zh: o.zh, py: '', en: o.en });
-    g.speech.speak(o.zh);
+    g.speech.speak(o.zh, '', { speaker: 'Tū' });
     this.setMood('annoyed', 99);
     this.emote('!');
     g.sfx.error();

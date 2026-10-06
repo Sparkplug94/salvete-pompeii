@@ -1,4 +1,4 @@
-DESIGN DOCUMENT · DRAFT 2 · 5 OCTOBER 2026 · WORKING TITLE
+DESIGN DOCUMENT · DRAFT 2.1 · 6 OCTOBER 2026 · WORKING TITLE
 Salvēte · Pompēiī
 A pixel-art Latin adventure in Pompeii, from March to October AD 79. It runs on the engine and learning loop of Nǐ Hǎo, Shanghai, and its plot comes from Apuleius's comic novel, The Golden Ass.
 LVCIVM · ASINVM · O · V · F
@@ -130,7 +130,7 @@ IV · Ultimus diēs
 24–25 October
 Human again
 The boats reach Surrentum
-		5 MARCH Nāvigium Īsidis: Isis's ship is launched to open the sailing season. You arrive. A priest walks past carrying roses. I 25 MARCH Hilaria: a day when anyone may wear any disguise. Pompeii's version of Apuleius's Festival of Laughter. I 9 JUNE Vestālia: the millers' donkeys wear garlands and get the day off (Ovid, Fasti 6.311–318). II 23 JUNE The emperor Vespasian dies. Titus is emperor. II 23 AUGUST Vulcānālia: Pliny starts his winter habit of working by lamplight before dawn (Pliny the Younger, Letters 3.5.8). III SEPT.–OCT. The grape harvest on the slopes of Vesuvius. Wells run dry. Small tremors. III 24 OCTOBER a.d. IX Kal. Nov. The roses at dawn. Boats keep arriving for Isis's autumn festival, due to start on the 28th. The cloud at about the seventh hour. IV
+		5 MARCH Nāvigium Īsidis: Isis's ship is launched to open the sailing season. You arrive. A priest walks past carrying roses. I 25 MARCH Hilaria: a day when anyone may wear any disguise. Pompeii's version of Apuleius's Festival of Laughter. I 9 JUNE Vestālia: the millers' donkeys wear garlands and get the day off (Ovid, Fasti 6.311–318). II 23 JUNE The emperor Vespasian dies at Aquae Cutiliae. Titus is emperor. II 26 JUNE The news reaches Pompeii, and the town crier announces it. II 23 AUGUST Vulcānālia: Pliny starts his winter habit of working by lamplight before dawn (Pliny the Younger, Letters 3.5.8). III SEPT.–OCT. The grape harvest on the slopes of Vesuvius. Wells run dry. Small tremors. III 24 OCTOBER a.d. IX Kal. Nov. The roses at dawn. Boats keep arriving for Isis's autumn festival, due to start on the 28th. The cloud at about the seventh hour. IV
 I · Vēr
 MARCH AD 79 · GRADUS I
 The game opens on the Nāvigium Īsidis. You step off a boat into a crowd watching Isis's ship go out, and a priest walks past with a garland of roses. Lucius says that is a lot of roses for one goddess. He is staying with Milo, who greets guests by asking who will pay for the lamp oil. At the Hilaria, Lucius comes home drunk, stabs three robbers at Milo's door, and is put on trial in the Forum. The robbers were wineskins. Photis had brought Pamphile goat hair from wineskins instead of a young man's hair for a love spell, so the wineskins came to life and tried to get in. The whole town turns the trial into the festival's joke. That night you and Lucius watch Pamphile rub on an ointment and fly off as an owl. Lucius wants to try it. Photis brings the wrong box.
@@ -177,10 +177,10 @@ Asinus!
 	•	Photis brings the box
 	•	Lucius turns into a donkey
 	•	Robbers break in and drive him off with Milo's money
-Optional. Buy bread at the bakery (and maybe steal a second loaf). Help Sextus collect urine pots for the fullery; Vespasian's tax on urine is the story behind pecūnia nōn olet. Paint a spring election notice. Order from Hedone's price list. Start Publius's chain. Latin. Familia Romana I–VIII (Imperium Rōmānum to Taberna Rōmāna): the cases of the first two declensions, third-person verbs, imperatives, prices. You also use sum, es, volō and quaerō as set phrases from the first conversation.
+Optional. Buy bread at the bakery (and maybe steal a second loaf). Paint a spring election notice. Order from Hedone's price list. Start Publius's chain. Latin. Familia Romana I–VIII (Imperium Rōmānum to Taberna Rōmāna): the cases of the first two declensions, third-person verbs, imperatives, prices. You also use sum, es, volō and quaerō as set phrases from the first conversation.
 II · Aestās
 JUNE–JULY AD 79 · GRADUS II
-Avus knows the old paths up Vesuvius, where Spartacus hid in 73 BC, and the robbers use the same caves. You rescue Lucius and a kidnapped bride, Charite, with the help of her fiancé, who joins the gang under a false name. Then Lucius's luck turns. He is “rewarded” with farm work, sold at auction to a band of begging priests, and sold again to a baker whose donkeys turn the mill. On 23 June the town crier announces that Vespasian is dead. You raise the money to buy Lucius back, and you arrive at the mill just as a Greek gardener leads him away.
+Avus knows the old paths up Vesuvius, where Spartacus hid in 73 BC, and the robbers use the same caves. You rescue Lucius and a kidnapped bride, Charite, with the help of her fiancé, who joins the gang under a false name. Then Lucius's luck turns. Charite marries Tlepolemus, with you as a witness. Lucius is “rewarded” with farm work, eats the farm's garden, and is put up for auction. You can outbid the begging priests of the Syrian goddess, but they get him anyway with a “goat miracle”. When their con is exposed, the aedile sells their goods, Lucius included, to Sabinus, a baker whose donkeys turn the mill. On 26 June the town crier announces that Vespasian died three days before. You raise the money to buy Lucius back, with Avus topping it up, and you arrive at the mill just as a Greek gardener leads him away.
 QUEST
 WITH
 TITLE
@@ -196,11 +196,16 @@ Haemus
 	•	Help Tlepolemus join the gang as “Haemus the robber”
 	•	Buy the wine, and something to make them sleep
 	•	Ride out with Charite on Lucius's back
+s2_nuptiae
+Charite
+Nūptiae
+	•	Charite and Tlepolemus marry, and you are a witness
+	•	Lucius is “rewarded” with farm work, and eats the farm's garden
 s2_auctio
 Lucius
 Quis emit asinum?
 	•	Bid at the auction, in sesterces
-	•	Lose to the priests of the Syrian goddess
+	•	Lose to the priests of the Syrian goddess, or outbid them with 25 sesterces, after which they get him anyway with a “goat miracle”
 s2_dea
 Photis
 Dea Syria
@@ -216,14 +221,14 @@ Pistrīnum
 s2_imperator
 All
 Imperātor mortuus est
-	•	Hear the town crier: Vespasian is dead, Titus is emperor
+	•	Hear the town crier on 26 June: Vespasian died on the 23rd, and Titus is emperor
 	•	Hear Vespasian's last joke: Vae, putō deus fīō (“Oh dear, I think I'm becoming a god”)
 s2_hortulanus
 Lucius
 Hortulānus
 	•	Bring the money to the mill
 	•	Find out Lucius was sold to a Greek gardener who speaks no Latin
-Optional. Psyche's four tasks, told by the robbers' housekeeper (section III). Photis's freedom fund. The baths, where your tunic is stolen. Reading the painted notice for the games. Celadus the gladiator. Publius's sparrow and his dinner. Latin. Familia Romana IX–XVI (Pāstor et ovēs to Tempestās): the other declensions, infinitives, first- and second-person verbs, dates by Kalends and Ides, directions, telling the time.
+Optional. The fullery with Sextus (s2_fullonica): collect urine pots for the fullers. Vespasian's tax on urine is the story behind pecūnia nōn olet, and the pay is one way to raise the money for the mill. Psyche's four tasks, told by the robbers' housekeeper (section III). Photis's freedom fund. The baths, where your tunic is stolen. Reading the painted notice for the games. Celadus the gladiator. Publius's sparrow and his dinner. Latin. Familia Romana IX–XVI (Pāstor et ovēs to Tempestās): the other declensions, infinitives, first- and second-person verbs, dates by Kalends and Ides, directions, telling the time.
 III · Autumnus
 SEPTEMBER–OCTOBER AD 79 · GRADUS III
 A marine from the fleet asks the gardener a question in Latin. The gardener does not answer, so the marine starts beating him and takes the donkey. This scene is in the novel, and the game makes it a translation test. To get into the base at Misenum, you and Sextus enlist. Pliny, the admiral, notices a recruit who knows things and hands you a notebook. You win Lucius back from the marine in single combat, but the marine has already sold him to the cooks of a rich man, Thiasus, in Pompeii. Lucius eats their pastries and becomes famous as the donkey who dines at table. Thiasus books him for a show at the amphitheatre on 25 October. Meanwhile the wells run dry and the ground shakes. The only roses in autumn grow at Paestum, where they bloom twice a year. And the priest of Isis will not bless them for free. Dō ut dēs, “I give so that you give”, was the old Roman rule for dealing with gods, and Mithras wants boats.
@@ -432,7 +437,7 @@ I
 Stephanus the fuller
 Collect urine pots; count the coins
 Fulleries used urine; Vespasian taxed it
-I
+II
 A shopkeeper
 Find the stolen bronze pot; claim 65 sesterces
 A real lost-and-found notice REAL

@@ -71,8 +71,9 @@ and a timeout.
   `adv` block that replaces its line, task and step (`forMode` in
   `tasks/index.js`). Lint checks both versions.
 - A conversation with a different person is its own encounter with that NPC's
-  `npc` and `npcName`. Don't narrate a second speaker inside someone else's
-  encounter.
+  `npc` and `npcName`. If a second character holds a real exchange (asking,
+  answering, selling), that's their own encounter. One-line bystander reactions
+  inside an encounter are fine ("Asinus: Ō!", the crowd laughing).
 - Story flags gate NPCs (`when`), quests (`core/gameState.js`) and story days
   (`story/stageOne.js` DAYS). A quest step must never tell the player about an
   event that hasn't happened yet.

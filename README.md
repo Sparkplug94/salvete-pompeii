@@ -8,6 +8,10 @@ Design document: https://claude.ai/artifact/YT9CroETxy6uEYdbDeCizt
 
 ## Play
 
+Double-click **`Play.command`** (macOS). It starts a local server and opens the
+game in your browser. Opening `play/index.html` directly won't work, because
+browsers don't run ES modules from `file://` pages. Or, from a terminal:
+
 ```sh
 npm start            # http://localhost:4180/play/
 ```

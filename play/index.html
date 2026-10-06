@@ -20,6 +20,18 @@
   <canvas id="game" aria-label="Game view"></canvas>
   <div id="ui"></div>
   <noscript>This game needs JavaScript.</noscript>
+  <script>
+    // Browsers block ES modules on file:// pages, so the game can't start from a double-clicked file.
+    if (location.protocol === 'file:') {
+      document.body.innerHTML = '<div style="max-width:32em;margin:15vh auto;padding:0 16px;font:16px/1.5 system-ui,sans-serif;color:#eee">' +
+        '<h1 style="font-size:1.4em">Salvēte! One more step</h1>' +
+        '<p>Browsers won\'t run the game when this page is opened as a file.</p>' +
+        '<p>Go back to the <b>salvete-pompeii</b> folder and double-click <b>Play.command</b>. ' +
+        'It starts the game and opens it here in your browser.</p>' +
+        '<p style="opacity:.7">From a terminal, <code>npm start</code> does the same.</p></div>';
+      document.body.style.background = '#17131d';
+    }
+  </script>
   <script type="module" src="src/main.js"></script>
 </body>
 </html>

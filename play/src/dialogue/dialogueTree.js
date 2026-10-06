@@ -12,7 +12,9 @@ export function line(l) {
   return { ...l };
 }
 
-const STEP_TYPES = new Set(['choice', 'build', 'select', 'pay', 'mappick', 'menu', 'shoot', 'route', 'none']);
+import { writeStepWords } from '../lexicon/latinCheck.js';
+
+const STEP_TYPES = new Set(['choice', 'build', 'select', 'pay', 'mappick', 'menu', 'shoot', 'route', 'write', 'none']);
 
 export function parseTask(def, lexicon) {
   if (!def?.nodes?.[def.start]) throw new Error(`Task "${def?.id}" has no start node`);
@@ -43,6 +45,11 @@ export function parseTask(def, lexicon) {
     ];
     for (const id2 of wordRefs) {
       if (!lexicon.get(id2)) throw new Error(`Task "${def.id}" node "${id}": unknown word "${id2}"`);
+    }
+    if (step.type === 'write') {
+      for (const id2 of step.accept.flat().flatMap((q) => [q.w].flat())) {
+        if (!lexicon.get(id2)) throw new Error(`Task "${def.id}" node "${id}": unknown word "${id2}"`);
+      }
     }
     if (step.type === 'build') {
       for (const f of [...step.target, ...(step.distractors ?? [])]) {
@@ -81,24 +88,9 @@ function stepWords(step, lexicon) {
       return [step.answer];
     case 'route':
       return step.words ?? [step.answer];
+    case 'write':
+      return writeStepWords(step);
     default:
       return step.words ?? [];
   }
-}
-
-// 0‥999 → Chinese numerals; money=true uses 两 for a lone 2 (两块) and
-// for two hundred (两百).
-export function toChineseNumber(n, { money = false } = {}) {
-  const D = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
-  if (n >= 100) {
-    const h = Math.floor(n / 100), rest = n % 100;
-    const head = `${h === 2 && money ? '两' : D[h]}百`;
-    if (!rest) return head;
-    if (rest < 10) return `${head}零${D[rest]}`;
-    return `${head}${D[Math.floor(rest / 10)]}十${rest % 10 ? D[rest % 10] : ''}`;
-  }
-  if (n === 2 && money) return '两';
-  if (n < 10) return D[n];
-  if (n < 20) return `十${n % 10 ? D[n % 10] : ''}`;
-  return `${D[Math.floor(n / 10)]}十${n % 10 ? D[n % 10] : ''}`;
 }

@@ -6,8 +6,10 @@
   "scripts": {
     "start": "node tools/serve.mjs 4180",
     "lint": "node tools/lint.mjs",
-    "test": "node tools/lint.mjs && node tests/morph.test.mjs",
+    "test": "node tools/lint.mjs && node tests/morph.test.mjs && node tests/check.test.mjs",
     "playthrough": "node tools/playthrough.mjs",
-    "playthrough:steal": "node tools/playthrough.mjs --steal"
+    "playthrough:steal": "node tools/playthrough.mjs --steal",
+    "voices:lines": "node tools/voice-lines.mjs",
+    "voices:import": "node tools/import-voices.mjs"
   }
 }

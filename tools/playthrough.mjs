@@ -113,7 +113,13 @@ async function walkTo(tx, ty, { adjacent = false } = {}) {
       const t = await state();
       if (t.map !== s.map || t.busy || t.scene !== 'WorldScene') return t; // warped or a script started
       if (!arrived) {
-        if (process.env.DEBUG) console.log('stuck', JSON.stringify({ from: [s.x, s.y], to: [nx, ny], now: [t.x, t.y], map: t.map, dialog: t.dialog, busy: t.busy }));
+        if (process.env.DEBUG) {
+          const blocker = await ev(([x, y]) => {
+            const w = window.game.world;
+            return { npcs: w.npcs.filter((n) => n.occupies(x, y)).map((n) => n.id), tile: w.map.tile(x, y), prop: w.map.propAt.has(`${x},${y}`) };
+          }, [nx, ny]);
+          console.log('stuck', JSON.stringify({ from: [s.x, s.y], to: [nx, ny], now: [t.x, t.y], map: t.map, dialog: t.dialog, busy: t.busy, blocker }));
+        }
         ok = false;
         break;
       }

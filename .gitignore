@@ -1,4 +1,7 @@
 node_modules/
 *.log
 tools/out/
-.worktrees/
+play/audio/voices/
+.DS_Store
+.claude/worktrees/
+.claude/settings.local.json

@@ -1,11 +1,10 @@
 // Grid-walking actors (player + NPCs) with smooth tile-to-tile motion and
 // 4-direction walk cycles, plus ambient pigeons.
 
-import { TILE, TURN_DELAY, WALK_SPEED, RUN_SPEED, BIKE_SPEED } from '../config.js';
+import { TILE, TURN_DELAY, WALK_SPEED, RUN_SPEED } from '../config.js';
 import { StateMachine } from '../core/stateMachine.js';
 import { buildCharacter, CHARACTERS } from '../assets/spriteGen.js';
 import { bubbleSprite, characterShadow, pigeonSprites } from '../assets/propArt.js';
-import { bikeSprite } from '../assets/bikeArt.js';
 import { isBlocked } from './collision.js';
 
 export const DELTA = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
@@ -84,17 +83,9 @@ export class Actor {
     const y = Math.round(this.py - camY);
     ctx.drawImage(characterShadow(), x + 1, y + 12);
     const f = this.sprite.frame(this.dir, this.frameIndex);
-    if (this.riding) {
-      // sitting on a shared bike: the rider a little higher, legs hidden by the bike
-      const k = Math.floor((this.px + this.py) / 5) % 2;
-      const fr = this.sprite.frame(this.dir, 0);
-      ctx.drawImage(this.sprite.sheet, fr.sx, fr.sy, 16, 25, x, y - 19 + (this.moving ? k : 0), 16, 25);
-      const b = bikeSprite(this.dir, this.moving ? k : 0);
-      ctx.drawImage(b.canvas, x + b.dx, y + b.dy);
-    } else {
-      const { w, h } = this.sprite; // people are 16×32; the donkey is 24×32
-      ctx.drawImage(this.sprite.sheet, f.sx, f.sy, w, h, x - (w - 16) / 2, y + 16 - h, w, h);
-    }
+
+    const { w, h } = this.sprite; // people are 16×32; the donkey is 24×32
+    ctx.drawImage(this.sprite.sheet, f.sx, f.sy, w, h, x - (w - 16) / 2, y + 16 - h, w, h);
     if (this.bubble && time < this.bubbleUntil) {
       const bob = Math.round(Math.sin(time * 8));
       ctx.drawImage(bubbleSprite(this.bubble), x + 2, y - 30 + bob);
@@ -149,7 +140,7 @@ export class Player extends Actor {
       }
       return;
     }
-    this.startMove(dir, this.riding ? BIKE_SPEED : input.isDown('run') ? RUN_SPEED : WALK_SPEED);
+    this.startMove(dir, input.isDown('run') ? RUN_SPEED : WALK_SPEED);
     this.wasMoving = true;
   }
 

@@ -8,6 +8,7 @@ import { renderHanzi, showLatin } from './hanziText.js';
 import { roman, numberWord } from '../lexicon/latin.js';
 import { mappickStep, menuStep, shootStep } from './stageTwoSteps.js';
 import { routeStep } from './stageThreeSteps.js';
+import { writeStep } from './writeStep.js';
 
 export function createStep(step, ctx) {
   switch (step.type) {
@@ -19,6 +20,7 @@ export function createStep(step, ctx) {
     case 'menu': return menuStep(step, ctx);
     case 'shoot': return shootStep(step, ctx);
     case 'route': return routeStep(step, ctx);
+    case 'write': return writeStep(step, ctx);
     default: return noneStep(step, ctx);
   }
 }
@@ -55,7 +57,7 @@ function choiceStep(step, ctx) {
     b.innerHTML = `<kbd>${i + 1}</kbd><span class="o-hz">${showLatin(o.zh, game)}</span><span class="o-say" title="Hear it">🔊</span>`;
     b.querySelector('.o-say').addEventListener('click', (e) => {
       e.stopPropagation();
-      game.speech.speak(o.zh, o.py);
+      game.speech.speak(o.zh, '', { speaker: 'Tū' });
     });
     b.addEventListener('click', () => pick(i));
     el.appendChild(b);

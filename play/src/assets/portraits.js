@@ -34,12 +34,80 @@ function pal(s) {
   };
 }
 
+// The shoulders' outline, so drapery and collars stay on the body.
+const onBody = (x, y) => y < 64 && (((x - 31) / 26) ** 2 + ((y - 59) / 10) ** 2 <= 1 || (y >= 59 && x >= 5 && x < 59));
+
+function paintBody(p, fn) {
+  for (let y = 44; y < 64; y++) for (let x = 4; x < 60; x++) {
+    if (!onBody(x, y)) continue;
+    const col = fn(x, y);
+    if (col) p.px(x, y, col);
+  }
+}
+
+// A cloak over the left shoulder (toga, himation, palla), its edge running
+// from the neck down to the right hip, with two folds.
+function drape(p, s, c) {
+  const col = c.accent;
+  const dk = shade(col, -0.18);
+  const edge = (y) => 33 + (y - 48) * 1.6;
+  paintBody(p, (x, y) => {
+    const e = edge(y);
+    if (x > e) return null;
+    if (x > e - 2) return dk;
+    if (Math.abs(x - (e - 12)) < 1 && y > 52) return dk;
+    if (Math.abs(x - (e - 22)) < 1 && y > 56) return dk;
+    if (s.clavus && Math.abs(x - (e - 5)) < 1.5) return s.clavus;
+    return col;
+  });
+}
+
+// An Egyptian broad collar: rings of faience and gold beads.
+function broadCollar(p, s) {
+  const rings = [s.collar, P.gold, s.collar, P.goldDk, s.collar];
+  paintBody(p, (x, y) => {
+    const d = Math.hypot((x - 32) / 1.7, y - 46);
+    const i = Math.floor((d - 5) / 2);
+    if (i < 0 || i >= rings.length) return null;
+    return i === rings.length - 1 && (x + y) % 2 ? P.gold : rings[i];
+  });
+}
+
 function torso(p, s, c) {
   p.ellipse(32, 60, 27, 11, c.topDk);
   p.ellipse(31, 59, 26, 10, c.top);
   p.rect(5, 59, 54, 5, c.top);
   p.rect(27, 42, 10, 9, c.skinS);
   switch (s.topStyle) {
+    case 'toga':
+    case 'chiton':
+      p.ellipse(32, 50, 7, 3, c.skinS);
+      drape(p, s, c);
+      break;
+    case 'bare':
+      paintBody(p, (x, y) => (x > 50 || y > 61 ? c.skinS : c.skin));
+      p.line(22, 56, 30, 57, c.skinS);
+      p.line(34, 57, 42, 56, c.skinS);
+      p.hline(5, 58, 63, c.bottom);
+      break;
+    case 'priest':
+      paintBody(p, (x, y) => (x - 40 > (y - 48) * 1.2 ? c.skin : null));
+      p.line(40, 48, 52, 58, c.topDk);
+      break;
+    case 'peplos':
+      p.ellipse(32, 50, 9, 3, c.skinS);
+      paintBody(p, (x, y) => (y === 57 || y === 58 ? c.accent : y === 59 ? shade(c.accent, -0.2) : null));
+      p.circle(17, 53, 2, P.gold);
+      p.circle(46, 53, 2, P.gold);
+      p.px(17, 52, P.white);
+      p.px(46, 52, P.white);
+      break;
+    case 'tunic':
+      p.rect(27, 49, 10, 3, c.skinS);
+      if (s.clavus) {
+        paintBody(p, (x) => (x === 22 || x === 23 || x === 40 || x === 41 ? s.clavus : null));
+      }
+      break;
     case 'uniform':
       p.line(26, 50, 32, 56, P.red);
       p.line(38, 50, 32, 56, P.red);
@@ -85,6 +153,7 @@ function torso(p, s, c) {
     default:
       p.rect(27, 49, 10, 3, c.skinS);
   }
+  if (s.collar) broadCollar(p, s);
 }
 
 function drawFace(p, s, expr, talking) {
@@ -98,6 +167,13 @@ function drawFace(p, s, expr, talking) {
     p.rect(43, 20, 8, 26, c.hair);
   }
   if (st === 'bun' && s.hat !== 'attendant') p.circle(32, 7, 7, c.hair);
+  if (st === 'wig') {
+    p.rect(11, 18, 9, 30, c.hair);
+    p.rect(44, 18, 9, 30, c.hair);
+    for (const x of [13, 16, 46, 49]) p.vline(x, 24, 47, c.hairDk);
+    p.hline(11, 19, 47, c.hairDk);
+    p.hline(44, 52, 47, c.hairDk);
+  }
 
   torso(p, s, c);
 
@@ -107,8 +183,21 @@ function drawFace(p, s, expr, talking) {
   p.ellipse(33, 29, 16, 17, c.skinS);
   p.ellipse(31, 27, 15, 16, c.skin);
 
+  if (s.beard) {
+    p.rect(15, 24, 4, 13, c.hair);
+    p.rect(45, 24, 4, 13, c.hair);
+    p.ellipse(32, 42, 15, 5, c.hair);
+    p.ellipse(32, 45, 10, 3, c.hair);
+    for (let x = 20; x < 45; x += 3) p.px(x, 44 + (x % 2), c.hairHi);
+    p.ellipse(32, 39, 7, 2, c.skin);
+  }
   hair(p, s, c, st);
   face(p, s, c, expr, talking);
+  if (s.beard) {
+    p.hline(26, 38, 36, c.hair);
+    p.hline(25, 28, 37, c.hair);
+    p.hline(36, 39, 37, c.hair);
+  }
   hat(p, s, c);
 
   if (expr === 'confused') {
@@ -130,6 +219,38 @@ function drawFace(p, s, expr, talking) {
 }
 
 function hair(p, s, c, st) {
+  if (st === 'bald') {
+    // a shaved head: a little shine and stubble at the temples
+    p.hline(24, 32, 13, shade(s.skin, 0.12));
+    p.hline(22, 27, 14, shade(s.skin, 0.12));
+    p.rect(16, 22, 3, 7, c.skinS);
+    p.rect(45, 22, 3, 7, c.skinS);
+    return;
+  }
+  if (st === 'wig') {
+    p.ellipse(32, 16, 19, 9, c.hair);
+    p.rect(13, 16, 38, 7, c.hair);
+    for (let x = 17; x < 48; x += 4) p.vline(x, 12, 22, c.hairDk);
+    p.hline(22, 34, 9, c.hairHi);
+    p.hline(19, 26, 10, c.hairHi);
+    return;
+  }
+  if (st === 'curls' || st === 'curly') {
+    // Greek curls, or (curls) a Roman lady's tower of them over the brow
+    const tall = st === 'curls';
+    p.ellipse(32, 17, 17, 8, c.hair);
+    p.rect(15, 16, 5, tall ? 18 : 12, c.hair);
+    p.rect(44, 16, 5, tall ? 18 : 12, c.hair);
+    const rows = tall ? [[20, 4, 15, 47], [13, 5, 17, 45], [6, 5, 20, 42], [0, 4, 24, 38]] : [[20, 3, 18, 44], [13, 4, 16, 47], [8, 4, 21, 42]];
+    for (const [y, r, x0, x1] of rows) {
+      for (let x = x0; x <= x1; x += r + 2) {
+        p.circle(x, y, r, c.hair);
+        p.px(x - 1, y - 1, c.hairHi);
+        p.px(x + 1, y + r - 1, c.hairDk);
+      }
+    }
+    return;
+  }
   if (st === 'perm') {
     for (let i = 0; i <= 12; i++) {
       const a = Math.PI + (i / 12) * Math.PI;
@@ -191,6 +312,13 @@ function face(p, s, c, expr, talking) {
       p.rect(22, 25, 7, 2, brow);
       p.rect(36, 25, 7, 2, brow);
     }
+  }
+  if (s.kohl) {
+    // Egyptian kohl: a line over each eye, winged outwards
+    p.hline(23, 27, 27, ink);
+    p.hline(37, 41, 27, ink);
+    p.px(22, 28, ink); p.px(21, 28, ink); p.px(20, 27, ink);
+    p.px(42, 28, ink); p.px(43, 28, ink); p.px(44, 27, ink);
   }
   if (s.glasses) {
     for (const x of [21, 35]) {
@@ -275,6 +403,13 @@ function hat(p, s, c) {
       p.hline(16, 30, 9, shade(c.hat, 0.25));
       p.hline(12, 46, 17, c.hatDk);
       break;
+    case 'petasus':
+      // a traveller's wide-brimmed hat
+      p.ellipse(32, 15, 30, 5, c.hatDk);
+      p.ellipse(32, 14, 29, 4, c.hat);
+      p.ellipse(32, 8, 12, 7, shade(c.hat, 0.1));
+      p.hline(22, 30, 5, shade(c.hat, 0.3));
+      break;
     case 'straw':
       p.ellipse(32, 16, 30, 5, '#d9b56a');
       p.ellipse(32, 15, 29, 4, '#e3c27a');
@@ -304,6 +439,11 @@ function drawBack(p, s) {
   p.ellipse(16, 30, 3, 4, c.skin);
   p.ellipse(48, 30, 3, 4, c.skinS);
   p.rect(27, 40, 10, 8, c.skinS);
+  if (s.hairStyle === 'bald') {
+    p.ellipse(32, 27, 16, 17, c.skinS);
+    p.ellipse(30, 22, 10, 8, c.skin);
+    return;
+  }
   p.ellipse(32, 27, 16, 17, c.hair);
   p.ellipse(30, 22, 10, 8, shade(c.hair, 0.08));
   p.hline(22, 32, 12, c.hairHi);

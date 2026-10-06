@@ -5,6 +5,8 @@
 // W(id, lemma, dictionary entry, paradigm, English, level, category, extra?)
 // extra: { stem, perf, imp, forms, extra, gl (Latin gloss shown before English), ex: [la, en] }
 
+import { DRESSING_ROWS } from './dressingWords.js';
+
 const W = (id, lemma, dict, par, en, level, cat, x = {}) => ({ id, lemma, dict, par, en, level, cat, ...x });
 const F = (...pairs) => pairs; // explicit [form, cell] pairs
 
@@ -78,13 +80,13 @@ const ROWS = [
   W('tuus', 'tuus', 'tuus, -a, -um', 'a12', 'your', 1, 'pronoun'),
   W('totus', 'tōtus', 'tōtus, -a, -um', 'a12', 'whole, all', 1, 'adjective'),
   // verbs
-  W('sum', 'sum', 'sum, esse, fuī', 'forms', 'be', 1, 'verb', { forms: F(['sum', 'v.pres.1sg'], ['es', 'v.pres.2sg'], ['est', 'v.pres.3sg'], ['sumus', 'v.pres.1pl'], ['estis', 'v.pres.2pl'], ['sunt', 'v.pres.3pl'], ['esse', 'v.inf'], ['erat', 'v.impf.3sg'], ['erit', 'v.fut.3sg'], ['fuit', 'v.perf.3sg'], ['estō', 'v.imp.fut'], ['erō', 'v.fut.1sg'], ['eris', 'v.fut.2sg'], ['erimus', 'v.fut.1pl'], ['erunt', 'v.fut.3pl']) }),
-  W('volo', 'volō', 'volō, velle, voluī', 'forms', 'want', 1, 'verb', { forms: F(['volō', 'v.pres.1sg'], ['vīs', 'v.pres.2sg'], ['vult', 'v.pres.3sg'], ['volumus', 'v.pres.1pl'], ['vultis', 'v.pres.2pl'], ['volunt', 'v.pres.3pl'], ['velle', 'v.inf']) }),
-  W('eo', 'eō', 'eō, īre, iī', 'forms', 'go', 1, 'verb', { forms: F(['eō', 'v.pres.1sg'], ['īs', 'v.pres.2sg'], ['it', 'v.pres.3sg'], ['īmus', 'v.pres.1pl'], ['eunt', 'v.pres.3pl'], ['ī', 'v.imp.sg'], ['īte', 'v.imp.pl'], ['īre', 'v.inf'], ['eāmus', 'v.subj.1pl']) }),
-  W('abeo', 'abeō', 'abeō, abīre, abiī', 'forms', 'go away', 1, 'verb', { forms: F(['abeō', 'v.pres.1sg'], ['abīs', 'v.pres.2sg'], ['abit', 'v.pres.3sg'], ['abī', 'v.imp.sg'], ['abīre', 'v.inf']), gl: 'abīre ↔ venīre' }),
-  W('edo', 'edō', 'edō, edere/ēsse, ēdī', 'forms', 'eat', 1, 'verb', { forms: F(['edō', 'v.pres.1sg'], ['edis', 'v.pres.2sg'], ['edit', 'v.pres.3sg'], ['edunt', 'v.pres.3pl'], ['ede', 'v.imp.sg'], ['edere', 'v.inf'], ['edam', 'v.fut.1sg']) }),
-  W('sequor', 'sequor', 'sequor, sequī, secūtus', 'forms', 'follow', 1, 'verb', { forms: F(['sequor', 'v.pres.1sg'], ['sequitur', 'v.pres.3sg'], ['sequimur', 'v.pres.1pl'], ['sequuntur', 'v.pres.3pl'], ['sequere', 'v.imp.sg']) }),
-  W('venio', 'veniō', 'veniō, venīre, vēnī, ventum', 'v4', 'come', 1, 'verb', { stem: 'venī', perf: 'vēn', gl: 'venīre ↔ abīre' }),
+  W('sum', 'sum', 'sum, esse, fuī', 'irr', 'be', 1, 'verb', { irr: 'sum' }),
+  W('volo', 'volō', 'volō, velle, voluī', 'irr', 'want', 1, 'verb', { irr: 'volo' }),
+  W('eo', 'eō', 'eō, īre, iī', 'irr', 'go', 1, 'verb', { irr: 'eo' }),
+  W('abeo', 'abeō', 'abeō, abīre, abiī', 'irr', 'go away', 1, 'verb', { irr: 'eo', pre: 'ab', gl: 'abīre ↔ venīre' }),
+  W('edo', 'edō', 'edō, edere/ēsse, ēdī, ēsum', 'v3', 'eat', 1, 'verb', { stem: 'ed', perf: 'ēd', sup: 'ēs', extra: [['ēst', 'v.pres.3sg'], ['ēsse', 'v.inf']] }),
+  W('sequor', 'sequor', 'sequor, sequī, secūtus', 'v3', 'follow', 1, 'verb', { stem: 'sequ', sup: 'secūt', dep: true }),
+  W('venio', 'veniō', 'veniō, venīre, vēnī, ventum', 'v4', 'come', 1, 'verb', { stem: 'venī', perf: 'vēn', sup: 'vent', gl: 'venīre ↔ abīre' }),
   W('audio', 'audiō', 'audiō, audīre, audīvī', 'v4', 'hear, listen', 1, 'verb', { stem: 'audī', perf: 'audīv' }),
   W('dormio', 'dormiō', 'dormiō, dormīre, dormīvī', 'v4', 'sleep', 1, 'verb', { stem: 'dormī', perf: 'dormīv' }),
   W('nescio', 'nesciō', 'nesciō, nescīre', 'v4', 'not know', 1, 'verb', { stem: 'nescī', gl: 'nesciō ↔ sciō' }),
@@ -102,23 +104,23 @@ const ROWS = [
   W('servo', 'servō', 'servō, -āre, -āvī', 'v1', 'save, keep', 1, 'verb', { stem: 'servā', perf: 'servāv' }),
   W('voco', 'vocō', 'vocō, -āre, -āvī', 'v1', 'call', 1, 'verb', { stem: 'vocā', perf: 'vocāv' }),
   W('volo_fly', 'volō', 'volō, -āre, -āvī', 'v1', 'fly', 1, 'verb', { stem: 'volā', perf: 'volāv' }),
-  W('habeo', 'habeō', 'habeō, -ēre, habuī', 'v2', 'have', 1, 'verb', { stem: 'habē', perf: 'habu' }),
-  W('video', 'videō', 'videō, -ēre, vīdī', 'v2', 'see', 1, 'verb', { stem: 'vidē', perf: 'vīd' }),
-  W('valeo', 'valeō', 'valeō, -ēre, valuī', 'v2', 'be well', 1, 'verb', { stem: 'valē', perf: 'valu', gl: 'Bene valeō = sānus sum.' }),
-  W('rideo', 'rīdeō', 'rīdeō, -ēre, rīsī', 'v2', 'laugh', 1, 'verb', { stem: 'rīdē', perf: 'rīs' }),
-  W('taceo', 'taceō', 'taceō, -ēre, tacuī', 'v2', 'be quiet', 1, 'verb', { stem: 'tacē', perf: 'tacu' }),
-  W('debeo', 'dēbeō', 'dēbeō, -ēre, dēbuī', 'v2', 'must; owe', 1, 'verb', { stem: 'dēbē', perf: 'dēbu' }),
-  W('quaero', 'quaerō', 'quaerō, -ere, quaesīvī', 'v3', 'look for; ask', 1, 'verb', { stem: 'quaer', perf: 'quaesīv' }),
-  W('bibo', 'bibō', 'bibō, -ere, bibī', 'v3', 'drink', 1, 'verb', { stem: 'bib', perf: 'bib' }),
-  W('dico', 'dīcō', 'dīcō, -ere, dīxī', 'v3', 'say', 1, 'verb', { stem: 'dīc', perf: 'dīx', imp: 'dīc' }),
-  W('duco', 'dūcō', 'dūcō, -ere, dūxī', 'v3', 'lead, take', 1, 'verb', { stem: 'dūc', perf: 'dūx', imp: 'dūc' }),
-  W('lego', 'legō', 'legō, -ere, lēgī', 'v3', 'read', 1, 'verb', { stem: 'leg', perf: 'lēg' }),
-  W('credo', 'crēdō', 'crēdō, -ere, crēdidī', 'v3', 'believe', 1, 'verb', { stem: 'crēd', perf: 'crēdid' }),
-  W('vendo', 'vēndō', 'vēndō, -ere, vēndidī', 'v3', 'sell', 1, 'verb', { stem: 'vēnd', perf: 'vēndid', gl: 'vēndere ↔ emere' }),
-  W('solvo', 'solvō', 'solvō, -ere, solvī', 'v3', 'pay', 1, 'verb', { stem: 'solv', perf: 'solv' }),
-  W('capio', 'capiō', 'capiō, -ere, cēpī', 'v3io', 'take, grab', 1, 'verb', { stem: 'capi', perf: 'cēp' }),
-  W('facio', 'faciō', 'faciō, -ere, fēcī', 'v3io', 'do, make', 1, 'verb', { stem: 'faci', perf: 'fēc' }),
-  W('fugio', 'fugiō', 'fugiō, -ere, fūgī', 'v3io', 'run away', 1, 'verb', { stem: 'fugi', perf: 'fūg' }),
+  W('habeo', 'habeō', 'habeō, -ēre, habuī', 'v2', 'have', 1, 'verb', { stem: 'habē', perf: 'habu', sup: 'habit' }),
+  W('video', 'videō', 'videō, -ēre, vīdī', 'v2', 'see', 1, 'verb', { stem: 'vidē', perf: 'vīd', sup: 'vīs' }),
+  W('valeo', 'valeō', 'valeō, -ēre, valuī', 'v2', 'be well', 1, 'verb', { stem: 'valē', perf: 'valu', sup: 'valit', gl: 'Bene valeō = sānus sum.' }),
+  W('rideo', 'rīdeō', 'rīdeō, -ēre, rīsī', 'v2', 'laugh', 1, 'verb', { stem: 'rīdē', perf: 'rīs', sup: 'rīs' }),
+  W('taceo', 'taceō', 'taceō, -ēre, tacuī', 'v2', 'be quiet', 1, 'verb', { stem: 'tacē', perf: 'tacu', sup: 'tacit' }),
+  W('debeo', 'dēbeō', 'dēbeō, -ēre, dēbuī', 'v2', 'must; owe', 1, 'verb', { stem: 'dēbē', perf: 'dēbu', sup: 'dēbit' }),
+  W('quaero', 'quaerō', 'quaerō, -ere, quaesīvī', 'v3', 'look for; ask', 1, 'verb', { stem: 'quaer', perf: 'quaesīv', sup: 'quaesīt' }),
+  W('bibo', 'bibō', 'bibō, -ere, bibī', 'v3', 'drink', 1, 'verb', { stem: 'bib', perf: 'bib', sup: 'pōt' }),
+  W('dico', 'dīcō', 'dīcō, -ere, dīxī', 'v3', 'say', 1, 'verb', { stem: 'dīc', perf: 'dīx', sup: 'dict', imp: 'dīc' }),
+  W('duco', 'dūcō', 'dūcō, -ere, dūxī', 'v3', 'lead, take', 1, 'verb', { stem: 'dūc', perf: 'dūx', sup: 'duct', imp: 'dūc' }),
+  W('lego', 'legō', 'legō, -ere, lēgī', 'v3', 'read', 1, 'verb', { stem: 'leg', perf: 'lēg', sup: 'lect' }),
+  W('credo', 'crēdō', 'crēdō, -ere, crēdidī', 'v3', 'believe', 1, 'verb', { stem: 'crēd', perf: 'crēdid', sup: 'crēdit' }),
+  W('vendo', 'vēndō', 'vēndō, -ere, vēndidī', 'v3', 'sell', 1, 'verb', { stem: 'vēnd', perf: 'vēndid', sup: 'vēndit', gl: 'vēndere ↔ emere' }),
+  W('solvo', 'solvō', 'solvō, -ere, solvī', 'v3', 'pay', 1, 'verb', { stem: 'solv', perf: 'solv', sup: 'solūt' }),
+  W('capio', 'capiō', 'capiō, -ere, cēpī', 'v3io', 'take, grab', 1, 'verb', { stem: 'capi', perf: 'cēp', sup: 'capt' }),
+  W('facio', 'faciō', 'faciō, -ere, fēcī', 'v3io', 'do, make', 1, 'verb', { stem: 'faci', perf: 'fēc', sup: 'fact' }),
+  W('fugio', 'fugiō', 'fugiō, -ere, fūgī', 'v3io', 'run away', 1, 'verb', { stem: 'fugi', perf: 'fūg', sup: 'fugit' }),
   W('mox', 'mox', 'mox', 'inv', 'soon', 1, 'time'),
   W('tum', 'tum', 'tum', 'inv', 'then', 1, 'time'),
   W('vesperi', 'vesperī', 'vesperī', 'inv', 'in the evening', 1, 'time', { gl: 'māne… vesperī' }),
@@ -128,12 +130,12 @@ const ROWS = [
   W('noli', 'nōlī', 'nōlī, nōlīte + inf.', 'forms', 'don’t…! (a command)', 1, 'verb', { forms: F(['nōlī', 'v.imp.sg'], ['nōlīte', 'v.imp.pl']) }),
   W('timeo', 'timeō', 'timeō, -ēre, timuī', 'v2', 'be afraid, fear', 1, 'verb', { stem: 'timē', perf: 'timu' }),
   W('pugno', 'pugnō', 'pugnō, -āre, -āvī', 'v1', 'fight', 1, 'verb', { stem: 'pugnā', perf: 'pugnāv' }),
-  W('iuvo', 'iuvō', 'iuvō, -āre, iūvī', 'v1', 'help', 1, 'verb', { stem: 'iuvā', perf: 'iūv' }),
-  W('ascendo', 'ascendō', 'ascendō, -ere, ascendī', 'v3', 'climb, go up', 1, 'verb', { stem: 'ascend', perf: 'ascend' }),
-  W('accendo', 'accendō', 'accendō, -ere, accendī', 'v3', 'light (a lamp, a fire)', 1, 'verb', { stem: 'accend', perf: 'accend' }),
-  W('consumo', 'cōnsūmō', 'cōnsūmō, -ere, cōnsūmpsī', 'v3', 'use up', 1, 'verb', { stem: 'cōnsūm', perf: 'cōnsūmps' }),
-  W('surgo', 'surgō', 'surgō, -ere, surrēxī', 'v3', 'get up', 1, 'verb', { stem: 'surg', perf: 'surrēx' }),
-  W('reficio', 'reficiō', 'reficiō, -ere, refēcī, refectum', 'v3io', 'repair, rebuild', 1, 'verb', { stem: 'refici', perf: 'refēc', extra: [['refectum', 'v.ppp'], ['refectus', 'v.ppp']] }),
+  W('iuvo', 'iuvō', 'iuvō, -āre, iūvī', 'v1', 'help', 1, 'verb', { stem: 'iuvā', perf: 'iūv', sup: 'iūt' }),
+  W('ascendo', 'ascendō', 'ascendō, -ere, ascendī', 'v3', 'climb, go up', 1, 'verb', { stem: 'ascend', perf: 'ascend', sup: 'ascēns' }),
+  W('accendo', 'accendō', 'accendō, -ere, accendī', 'v3', 'light (a lamp, a fire)', 1, 'verb', { stem: 'accend', perf: 'accend', sup: 'accēns' }),
+  W('consumo', 'cōnsūmō', 'cōnsūmō, -ere, cōnsūmpsī', 'v3', 'use up', 1, 'verb', { stem: 'cōnsūm', perf: 'cōnsūmps', sup: 'cōnsūmpt' }),
+  W('surgo', 'surgō', 'surgō, -ere, surrēxī', 'v3', 'get up', 1, 'verb', { stem: 'surg', perf: 'surrēx', sup: 'surrēct' }),
+  W('reficio', 'reficiō', 'reficiō, -ere, refēcī, refectum', 'v3io', 'repair, rebuild', 1, 'verb', { stem: 'refici', perf: 'refēc', sup: 'refect' }),
   W('latro', 'latrō', 'latrō, -ōnis m.', 'n3', 'robber', 1, 'people', { stem: 'latrōn' }),
   W('sacerdos', 'sacerdōs', 'sacerdōs, -ōtis m./f.', 'n3', 'priest, priestess', 1, 'people', { stem: 'sacerdōt' }),
   W('legatus', 'lēgātus', 'lēgātus, -ī m.', 'n2', 'general (commander of a legion)', 1, 'people'),
@@ -227,6 +229,33 @@ const ROWS = [
   W('pluralis', 'plūrālis', 'plūrālis, -e', 'a3', 'plural', 1, 'grammar'),
   W('martius', 'Mārtius', 'Mārtius, -a, -um', 'a12', 'March (the month)', 1, 'time'),
 
+  // ------------------------------------------------------------ advanced mode (Gradus II–IV)
+  // Words the Prōvectus versions of the tasks add: clause words for reported
+  // speech, purpose and time, and the verbs that introduce them.
+  W('ut', 'ut', 'ut + subj.', 'inv', 'that, so that; (+ indic.) as, when', 2, 'word', { gl: 'Ōrō ut veniās = Volō tē venīre.' }),
+  W('ne_conj', 'nē', 'nē + subj.', 'inv', 'that… not, so that… not; lest', 2, 'word', { gl: 'nē = ut nōn' }),
+  W('cum_conj', 'cum', 'cum + subj.', 'inv', 'when, since, although', 2, 'word', { gl: 'Cum Mārtius sit, rosae nōn sunt.' }),
+  W('si', 'sī', 'sī', 'inv', 'if', 2, 'word', { gl: 'nisi = sī nōn' }),
+  W('dum', 'dum', 'dum', 'inv', 'while', 2, 'word'),
+  W('priusquam', 'priusquam', 'priusquam', 'inv', 'before', 2, 'word', { gl: 'priusquam ↔ postquam' }),
+  W('statim', 'statim', 'statim', 'inv', 'at once', 2, 'word'),
+  W('nusquam', 'nusquam', 'nusquam', 'inv', 'nowhere', 2, 'word', { gl: 'nusquam = nūllō locō' }),
+  W('se', 'sē', 'sē, sibi (suī)', 'forms', 'himself, herself, themselves', 2, 'pronoun', { forms: F(['sē', 'n.acc.sg'], ['sē', 'n.abl.sg'], ['sēsē', 'n.acc.sg'], ['sibi', 'n.dat.sg'], ['sēcum', 'n.abl.sg']), gl: 'Lūcius dīcit sē hominem esse: Lūcius dē Lūciō loquitur.' }),
+  W('qui', 'quī', 'quī, quae, quod', 'forms', 'who, which, that (relative)', 2, 'pronoun', { forms: F(['quī', 'm.nom.sg'], ['quae', 'f.nom.sg'], ['quod', 'nt.nom.sg'], ['quem', 'm.acc.sg'], ['quam', 'f.acc.sg'], ['quod', 'nt.acc.sg'], ['cuius', 'gen.sg'], ['cui', 'dat.sg'], ['quō', 'abl.sg'], ['quā', 'f.abl.sg'], ['quī', 'm.nom.pl'], ['quae', 'f.nom.pl'], ['quōs', 'm.acc.pl'], ['quās', 'f.acc.pl'], ['quōrum', 'gen.pl'], ['quibus', 'abl.pl']) }),
+  W('possum', 'possum', 'possum, posse, potuī', 'irr', 'can, be able', 2, 'verb', { irr: 'possum' }),
+  W('redeo', 'redeō', 'redeō, redīre, rediī', 'irr', 'go back, return', 2, 'verb', { irr: 'eo', pre: 'red' }),
+  W('cupio', 'cupiō', 'cupiō, -ere, cupīvī, cupītum', 'v3io', 'want, long for', 2, 'verb', { stem: 'cupi', perf: 'cupīv', sup: 'cupīt', gl: 'cupere = valdē velle' }),
+  W('invenio', 'inveniō', 'inveniō, -īre, invēnī, inventum', 'v4', 'find', 2, 'verb', { stem: 'invenī', perf: 'invēn', sup: 'invent', gl: 'Quaerō… quaerō… tandem inveniō!' }),
+  W('muto', 'mūtō', 'mūtō, -āre, -āvī, -ātum', 'v1', 'change', 2, 'verb', { stem: 'mūtā', perf: 'mūtāv' }),
+  W('rogo', 'rogō', 'rogō, -āre, -āvī, -ātum', 'v1', 'ask', 2, 'verb', { stem: 'rogā', perf: 'rogāv' }),
+  W('oro', 'ōrō', 'ōrō, -āre, -āvī, -ātum', 'v1', 'beg, pray', 2, 'verb', { stem: 'ōrā', perf: 'ōrāv' }),
+  W('iubeo', 'iubeō', 'iubeō, -ēre, iussī, iussum', 'v2', 'order, tell (someone to do something)', 2, 'verb', { stem: 'iubē', perf: 'iuss', sup: 'iuss' }),
+  W('intellego', 'intellegō', 'intellegō, -ere, intellēxī, intellēctum', 'v3', 'understand', 2, 'verb', { stem: 'intelleg', perf: 'intellēx', sup: 'intellēct' }),
+  W('puto', 'putō', 'putō, -āre, -āvī, -ātum', 'v1', 'think', 2, 'verb', { stem: 'putā', perf: 'putāv' }),
+  W('imitor', 'imitor', 'imitor, -ārī, imitātus', 'v1', 'imitate, copy', 2, 'verb', { stem: 'imitā', dep: true }),
+  W('domina', 'domina', 'domina, -ae f.', 'n1', 'mistress (of a household)', 2, 'person', { gl: 'Pamphilē est domina Phōtidis.' }),
+  W('fenum', 'fēnum', 'fēnum, -ī n.', 'n2n', 'hay', 2, 'food', { gl: 'Asinī fēnum edunt.' }),
+
   // ------------------------------------------------------------ names & places (level 0)
   W('pompeii', 'Pompēiī', 'Pompēiī, -ōrum m. pl.', 'forms', 'Pompeii', 0, 'place', { forms: F(['Pompēiī', 'n.nom.pl'], ['Pompēiōs', 'n.acc.pl'], ['Pompēiīs', 'n.abl.pl']) }),
   W('italia', 'Ītalia', 'Ītalia, -ae f.', 'n1', 'Italy', 0, 'place'),
@@ -268,7 +297,7 @@ const ROWS = [
   W('sericus', 'Sēricus', 'Sēricus, -a, -um', 'a12', 'Seric, from the Land of Silk', 0, 'place'),
 ];
 
-export const WORDS = ROWS.map((w) => ({
+export const WORDS = [...ROWS, ...DRESSING_ROWS].map((w) => ({
   ...w,
   // The UI was written for Chinese: `hanzi` is the headword, `pinyin` the dictionary entry.
   hanzi: w.lemma,

@@ -17,7 +17,7 @@ import { Hud } from './ui/hud.js';
 import { TitleScene } from './ui/titleScene.js';
 import { TouchControls } from './ui/touchControls.js';
 import { WORLD_ZOOMS, DEFAULT_WORLD_ZOOM } from './config.js';
-import { applyLook } from './story/profile.js';
+import { applyLook, genderOf } from './story/profile.js';
 import { applyUiScale } from './ui/uiScale.js';
 
 class Game {
@@ -128,6 +128,7 @@ class Game {
     // The player's name isn't in the recordings: play the line around it.
     const name = state.profile?.name ?? '';
     this.speech.skipWords = name ? [name] : [];
+    this.speech.playerVoice = genderOf(state) === 'f' ? 'female' : 'male';
     const swap = () => {
       this.world = new WorldScene(this);
       this.router.replace(this.world);

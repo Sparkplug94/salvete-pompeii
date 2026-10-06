@@ -3,8 +3,7 @@
 // (The file keeps Nǐ Hǎo's name: it was a smartphone there.)
 
 import { UI_SIZES } from '../ui/uiScale.js';
-import { hasCats, isGrown, coatOf, catPortrait, feedCats, petCat, shopItem, GROW_MINUTES } from '../story/cats.js';
-import { LEVEL_LABEL } from './hskData.js';
+import { LEVEL_LABEL } from './latinData.js';
 import { STATUS, STATUS_LABEL } from './lexicon.js';
 import { QUESTS, WHO, LEVELS, questOpen, questDone, questActive, currentStage, nextStageReady } from '../core/gameState.js';
 import { startNextStage } from '../story/chapter.js';
@@ -12,8 +11,6 @@ import { TASK_LABELS } from '../dialogue/tasks/index.js';
 import { renderHanzi, hideWordPopover } from '../dialogue/hanziText.js';
 import { MASTERY_CLEAN_RUNS, WORLD_ZOOMS, DEFAULT_WORLD_ZOOM } from '../config.js';
 import { Trainer } from './trainer.js';
-import { networkSvg } from '../metro/metroMapUI.js';
-import { tripGuidance } from '../metro/metroState.js';
 
 const TABS = [
   { id: 'lexicon', icon: 'V', label: 'Verba' },
@@ -78,7 +75,7 @@ export class PhoneScene {
       <div class="phone">
         <div class="phone-status"><span class="ph-time"></span><span class="ph-notch"></span><span>Tabella</span></div>
         <div class="phone-body"></div>
-        <nav class="phone-tabs">${TABS.filter((t) => t.id !== 'cats' || hasCats(g.state)).map((t) => `<button data-tab="${t.id}"><span class="zh">${t.icon}</span>${t.label}${t.id === 'trainer' ? '<i class="tab-badge hidden"></i>' : ''}</button>`).join('')}</nav>
+        <nav class="phone-tabs">${TABS.map((t) => `<button data-tab="${t.id}"><span class="zh">${t.icon}</span>${t.label}${t.id === 'trainer' ? '<i class="tab-badge hidden"></i>' : ''}</button>`).join('')}</nav>
         <div class="phone-home" title="Close (Esc / Tab)"></div>
       </div>`;
     g.ui.appendChild(wrap);
@@ -96,7 +93,7 @@ export class PhoneScene {
     });
     this.trainer = new Trainer(g, this.body);
     this.keyOff = g.input.onRawKey((e) => {
-      // An overlay opened from the phone (the metro map) owns the keys.
+      // An overlay opened from the tablet owns the keys.
       if (g.router.top !== this) return false;
       // The trainer handles its own keys (answers, flip, Esc = back to its menu).
       if (this.tab === 'trainer' && e.target.tagName !== 'INPUT' && e.key !== 'Tab' && e.key.toLowerCase() !== 'm') {
@@ -151,8 +148,6 @@ export class PhoneScene {
     if (this.tab === 'trainer') this.trainer.render();
     if (this.tab === 'messages') this.renderMessages();
     if (this.tab === 'quests') this.renderQuests();
-    if (this.tab === 'cats') this.renderCats();
-    if (this.tab === 'metro') this.renderMetro();
     if (this.tab === 'settings') this.renderSettings();
   }
 
@@ -342,114 +337,6 @@ export class PhoneScene {
       <div class="quest-stats">${Object.entries(s.stats.tasks).map(([id, t]) => `<div>${TASK_LABELS[id] ?? id} · best ${'★'.repeat(t.best)}${'☆'.repeat(3 - t.best)} · ${t.wins}/${t.runs} cleared</div>`).join('')}</div>`;
   }
 
-  // --------------------------------------------------------------- metro
-
-  renderMetro() {
-    const g = this.game;
-    const s = g.state;
-    const here = g.world?.map?.def.station ?? null;
-    const guide = tripGuidance(s, here);
-    this.body.innerHTML = `
-      <div class="metro-app">
-        <div class="app-head"><h3><span class="zh">地铁</span> Metro</h3></div>
-        ${s.flags.transitCard && s.card
-          ? `<div class="ma-card"><div><small>上海公共交通卡 · Transit card</small><b>¥${s.card.balance}</b></div><span class="ma-chip">💳</span></div>`
-          : '<div class="ma-card"><div><small>No transit card yet</small><b>单程票</b></div><span class="ma-chip">🎫</span></div>'}
-        ${s.flags.bikePass ? `<div class="ma-card bike"><div><small>骑行卡 · Shared-bike pass</small><b>${s.riding ? '骑行中 · riding' : '随便骑 · unlimited'}</b></div><span class="ma-chip">🚲</span></div>` : ''}
-        <div class="ma-map">${networkSvg({ here, trip: s.trip?.dest })}</div>
-        <div class="ma-trip">${guide
-          ? `🚇 <span class="zh">${guide.zh}</span><br><small>${guide.en}</small>`
-          : 'No trip planned. Plan one here, or at any station’s ticket machines.'}</div>
-        <div class="ma-actions">
-          <button class="btn primary" data-act="plan">🗺️ Plan a trip</button>
-          ${s.trip ? '<button class="btn ghost" data-act="clear">Clear trip</button>' : ''}
-        </div>
-        <p class="ma-tip">Tip: 🚶 walk & ride for the full metro experience — tap in at the gates, follow the coloured floor lines, check the direction (往…方向) and listen for your stop. At any ticket machine you can also take a ⏩ quick trip.</p>
-      </div>`;
-    this.body.querySelector('[data-act="plan"]').addEventListener('click', () => {
-      g.sfx.menu();
-      g.world?.openMetroMap({ here, mode: 'phone' }).then(() => {
-        if (g.router.top === this) this.show();
-      });
-    });
-    this.body.querySelector('[data-act="clear"]')?.addEventListener('click', () => {
-      s.trip = null;
-      g.hud.refresh();
-      this.show();
-    });
-  }
-
-  // ------------------------------------------------------------ cats
-
-  renderCats() {
-    const g = this.game;
-    const C = g.state.cats;
-    if (!C) {
-      this.tab = 'lexicon';
-      return this.show();
-    }
-    const withYou = C.where === 'you';
-    const bar = (label, zh, v, cls) => `<div class="cat-bar ${cls}"><span><b lang="zh">${zh}</b> ${label}</span><i><em style="width:${Math.round(v)}%"></em></i><small>${Math.round(v)}</small></div>`;
-    const card = (cat, i) => {
-      const grown = isGrown(cat);
-      const coat = coatOf(cat);
-      const hats = ['', ...C.hats];
-      return `
-        <div class="cat-card">
-          <canvas width="48" height="44" data-portrait="${i}"></canvas>
-          <div class="cat-info">
-            <div class="cat-name"><b>${cat.name}</b><span lang="zh">${coat.zh}</span> · ${grown ? '大猫 grown-up' : `小猫 kitten · grows up in ${Math.max(1, Math.ceil(GROW_MINUTES - cat.age))} min of play`}</div>
-            ${bar('Health', '健康', cat.health, cat.health < 30 ? 'low' : 'ok')}
-            ${bar('Happiness', '开心', cat.happy, cat.happy < 30 ? 'low' : 'ok')}
-            ${bar('Fullness', '饱', cat.full, cat.full < 25 ? 'low' : 'ok')}
-            <div class="cat-row">
-              <button class="chip" data-pet="${i}" ${withYou ? '' : 'disabled'}>🤚 摸摸 Pet</button>
-              ${C.hats.length ? `<span class="cat-hats">${hats.map((h) => `<button class="chip ${cat.hat === (h || null) ? 'on' : ''}" data-hat="${h}" data-i="${i}">${h ? `${shopItem(h).icon} ${shopItem(h).en}` : 'No hat'}</button>`).join('')}</span>` : ''}
-            </div>
-          </div>
-        </div>`;
-    };
-    this.body.innerHTML = `
-      <div class="app-head"><h3><span class="zh">小猫</span> Your cats</h3><span class="cat-where">${withYou ? '🐾 跟着你 · with you' : '🏠 在爷爷家 · at 爷爷’s'}</span></div>
-      <div class="cat-list">${C.list.map(card).join('')}</div>
-      <div class="cat-feed">
-        <button class="btn primary" data-act="feed" ${withYou ? '' : 'disabled'}>🍚 喂猫粮 Feed them</button>
-        <span>猫粮 cat food: <b>${C.food}</b> meal${C.food === 1 ? '' : 's'} left${C.food <= 2 ? ' · more at the cat pop-up store' : ''}</span>
-      </div>
-      <p class="set-note">${withYou
-        ? 'They follow you everywhere. Feed them when they’re hungry and pet them (here, or walk up to them and press A) to keep them happy. Busy day? Leave them in 爷爷’s cat basket (老西门, 108弄 5号).'
-        : '爷爷 feeds them while they stay with him — but they miss you. Pick them up at his cat basket (老西门, 108弄 5号).'}</p>`;
-    this.body.querySelectorAll('[data-portrait]').forEach((cv) => {
-      const cat = C.list[cv.dataset.portrait];
-      cv.getContext('2d').drawImage(catPortrait(cat.coat, isGrown(cat), cat.hat), 0, 0);
-    });
-    const say = (icon, text) => g.bus.emit('toast', { icon, text });
-    this.body.querySelector('[data-act="feed"]').addEventListener('click', () => {
-      const r = feedCats(g.state);
-      if (r === 'nofood') say('🍚', 'No cat food left — buy a bag at the cat pop-up store (交通大学).');
-      else if (r === 'ok') {
-        g.sfx.coin();
-        g.speech.speak('喵～', 'miāo');
-        say('🐱', `${C.list.map((c) => c.name).join(' & ')}: 吃饱了！`);
-      }
-      this.renderCats();
-    });
-    this.body.querySelectorAll('[data-pet]').forEach((b) => b.addEventListener('click', () => {
-      const cat = C.list[b.dataset.pet];
-      if (petCat(g.state, cat)) {
-        g.sfx.coin();
-        g.speech.speak('喵～', 'miāo');
-        say('♥', `${cat.name} purrs — 好开心！`);
-      } else say('💤', `${cat.name} wants a little nap first.`);
-      this.renderCats();
-    }));
-    this.body.querySelectorAll('[data-hat]').forEach((b) => b.addEventListener('click', () => {
-      C.list[b.dataset.i].hat = b.dataset.hat || null;
-      g.sfx.menu();
-      this.renderCats();
-    }));
-  }
-
   // ------------------------------------------------------------ settings
 
   renderSettings() {
@@ -457,6 +344,7 @@ export class PhoneScene {
     const s = g.state.settings;
     this.body.innerHTML = `
       <div class="app-head"><h3><span class="zh">Optiōnēs</span> Settings</h3></div>
+      <label class="set-row"><span>Advanced mode <i lang="la">Prōvectus</i> <small>longer Latin with the subjunctive and reported speech, and some answers you type yourself · from the next conversation</small></span><input type="checkbox" data-set="advanced" ${s.advanced ? 'checked' : ''}></label>
       <label class="set-row"><span>Show macrons (long-vowel marks: ā ē ī ō ū)</span><input type="checkbox" data-set="macrons" ${s.macrons !== false ? 'checked' : ''}></label>
       <label class="set-row"><span>Speak word tiles when tapped</span><input type="checkbox" data-set="speakTiles" ${s.speakTiles ? 'checked' : ''}></label>
       <label class="set-row col"><span>Music <small>${Math.round(s.music * 100)}%</small></span><input type="range" min="0" max="1" step="0.05" data-set="music" value="${s.music}"></label>
@@ -480,6 +368,8 @@ export class PhoneScene {
         const key = el.dataset.set;
         s[key] = el.type === 'checkbox' ? el.checked : Number(el.value);
         g.applySettings();
+        if (key === 'advanced') g.bus.emit('toast', { icon: s.advanced ? '🏛️' : '🌱', text: s.advanced ? 'Prōvectus: advanced Latin from the next conversation' : 'Tīrō: beginner Latin from the next conversation' });
+        if (el.type === 'checkbox') return;
         const small = el.closest('.set-row')?.querySelector('small');
         if (small) small.textContent = key === 'voiceRate' ? `${s[key].toFixed(2)}×` : `${Math.round(s[key] * 100)}%`;
         if (el.type === 'range' && key === 'sfx') g.sfx.menu();

@@ -10,8 +10,6 @@ import { tileDef } from '../assets/tileArt.js';
 import { PROP_DEFS, propSprite, drawDecal } from '../assets/propArt.js';
 import { Painter, makeCanvas } from '../assets/painter.js';
 import { mulberry32, hash2 } from '../core/rng.js';
-import '../assets/catArt.js'; // cat basket & the cat pop-up store
-import '../assets/bikeArt.js'; // shared bikes
 import '../assets/romanArt.js'; // Pompeii: streets, walls, mosaics, mills
 
 const FRAMES = 4;

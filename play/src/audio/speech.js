@@ -13,7 +13,9 @@ const STRIP = new RegExp(`^[${PUNCT}]+|[${PUNCT}]+$`, 'g');
 const SENTENCES = /[.!?;]/;
 const CLIP_DIR = 'audio/voices/';
 
-const norm = (t) => stripMacrons(String(t)).replace(STRIP, '');
+// The key a recorded clip is filed under (tools/import-voices.mjs uses it too).
+export const clipKey = (t) => stripMacrons(String(t)).replace(/\s+/g, ' ').replace(STRIP, '');
+const norm = clipKey;
 
 // Italian spelling that a TTS voice reads close to classical Latin.
 export function classicalRespell(text) {
@@ -63,14 +65,14 @@ export class Speech {
     return this.voice ? `${this.voice.name} (${this.voice.lang}), reading Latin` : 'No voice: install an Italian system voice, or record lines in the studio';
   }
 
-  // Which recorded voice a speaker uses (mirrors tools/build_voices.py).
+  // Which recorded voice a speaker uses (cast rules come from tools/import-voices.mjs).
   castVoice(speaker) {
     const cast = this.clips.cast;
+    // The player's own lines use the voice that matches their character.
+    if (speaker === 'Tū') return this.playerVoice ?? cast.default;
     if (!speaker) return cast.default;
     for (const [pattern, voice] of cast.rules) if (new RegExp(pattern).test(speaker)) return voice;
-    let sum = 0;
-    for (const ch of speaker) sum += ch.codePointAt(0);
-    return cast.pool[sum % cast.pool.length];
+    return cast.default;
   }
 
   clip(text, voice) {

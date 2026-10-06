@@ -4,6 +4,7 @@
 
 import { Painter, makeCanvas, flipH } from './painter.js';
 import { P, shade } from './palette.js';
+import { drawGear, CREATURES } from './romanGear.js';
 
 export const DIRS = ['down', 'up', 'left', 'right'];
 const FW = 16;
@@ -15,6 +16,11 @@ const cache = new Map();
 export function buildCharacter(spec) {
   const key = JSON.stringify(spec);
   if (cache.has(key)) return cache.get(key);
+  if (CREATURES[spec.kind]) {
+    const d = CREATURES[spec.kind](spec);
+    cache.set(key, d);
+    return d;
+  }
   if (spec.kind === 'donkey') {
     const d = buildDonkey(spec);
     cache.set(key, d);
@@ -106,9 +112,17 @@ function drawFront(p, s, c, step, back) {
   p.vline(11, 11, 16, c.topDk);
   p.hline(4, 11, 16, c.topDk);
   outfitFront(p, s, c, back);
+  if (s.collar) {
+    // an Egyptian broad collar
+    p.hline(4, 11, 11, s.collar);
+    if (!back) {
+      p.hline(5, 10, 12, P.gold);
+      p.hline(6, 9, 13, s.collar);
+    }
+  }
 
   // arms (swing opposite to legs)
-  const tank = s.topStyle === 'tank';
+  const tank = s.topStyle === 'tank' || s.topStyle === 'bare';
   for (const [x, swing] of [[3, step === 1 ? 1 : step === 2 ? -1 : 0], [12, step === 2 ? 1 : step === 1 ? -1 : 0]]) {
     const sleeve = s.sleeves ?? (tank ? c.skin : c.top);
     p.rect(x, 11, 1, 3 + Math.max(0, swing), sleeve);
@@ -145,9 +159,21 @@ function drawFront(p, s, c, step, back) {
       p.px(7, 8, c.skin);
       p.px(8, 8, c.skin);
     }
+    if (s.kohl) {
+      p.px(5, 7, P.ink);
+      p.px(10, 7, P.ink);
+    }
+    if (s.beard) {
+      p.vline(4, 6, 9, c.hair);
+      p.vline(11, 6, 9, c.hair);
+      p.rect(4, 9, 8, 1, c.hair);
+      p.rect(5, 10, 6, 1, c.hair);
+      p.hline(7, 8, 9, c.hairDk);
+    }
     hairFront(p, s, c);
   }
   hatFrontBack(p, s, c, back);
+  drawGear(p, s, c, back ? 'back' : 'front', step);
 }
 
 function outfitFront(p, s, c, back) {
@@ -174,6 +200,27 @@ function outfitFront(p, s, c, back) {
       p.px(11, 11, c.skin);
       p.px(10, 11, c.skin);
       p.hline(4, 11, 16, c.topDk);
+      break;
+    case 'bare':
+      // bare chest above a linen kilt (the kilt is the bottom colour)
+      p.rect(4, 11, 8, 5, c.skin);
+      p.vline(11, 11, 15, c.skinS);
+      p.hline(4, 11, 16, c.bottom);
+      break;
+    case 'chiton':
+      // a Greek chiton with the himation (accent) over the left shoulder
+      for (let y = 11; y <= 16; y++) p.hline(4, 6 + (y - 11), y, c.accent);
+      p.line(6, 11, 11, 16, shade(c.accent, -0.2));
+      if (!back) p.hline(7, 9, 11, c.topDk);
+      break;
+    case 'peplos':
+      // a peplos: the overfold ends in a band, pinned at both shoulders
+      p.hline(4, 11, 14, c.accent);
+      if (!back) {
+        p.hline(6, 9, 11, c.skin);
+        p.px(4, 11, P.gold);
+        p.px(11, 11, P.gold);
+      }
       break;
     case 'uniform':
       if (!back) {
@@ -251,6 +298,29 @@ function hairFront(p, s, c) {
     p.vline(12, 2, 7, c.hair);
     return;
   }
+  if (st === 'wig') {
+    // an Egyptian wig: straight fringe, falling to the shoulders
+    p.rect(3, 1, 10, 4, c.hair);
+    p.rect(4, 4, 8, 2, c.hair);
+    p.rect(2, 2, 2, 10, c.hair);
+    p.rect(12, 2, 2, 10, c.hair);
+    p.hline(5, 10, 2, c.hairHi);
+    p.hline(2, 3, 11, c.hairDk);
+    p.hline(12, 13, 11, c.hairDk);
+    return;
+  }
+  if (st === 'curly') {
+    // short Greek curls
+    p.rect(4, 1, 8, 4, c.hair);
+    p.rect(3, 2, 10, 3, c.hair);
+    p.vline(3, 2, 6, c.hair);
+    p.vline(12, 2, 6, c.hair);
+    p.hline(5, 10, 0, c.hair);
+    for (let x = 4; x <= 11; x += 2) p.px(x, 5, c.hair);
+    for (let x = 5; x <= 11; x += 2) p.px(x, 2, c.hairHi);
+    for (let x = 4; x <= 11; x += 2) p.px(x, 3, c.hairDk);
+    return;
+  }
   if (st === 'perm') {
     p.rect(3, 1, 10, 4, c.hair);
     p.rect(2, 2, 12, 5, c.hair);
@@ -290,10 +360,29 @@ function hairFront(p, s, c) {
 
 function hairBack(p, s, c) {
   const st = s.hairStyle ?? 'short';
-  if (st === 'bald') return;
+  if (st === 'bald') {
+    p.rect(4, 4, 8, 6, c.skin);
+    p.rect(5, 3, 6, 1, c.skin);
+    p.hline(5, 7, 4, shade(c.skin, 0.12));
+    p.vline(11, 4, 9, c.skinS);
+    return;
+  }
   if (st === 'curls') {
     p.rect(3, -2, 10, 10, c.hair);
     p.circle(8, 8, 2, c.hairDk);
+    return;
+  }
+  if (st === 'wig') {
+    p.rect(3, 1, 10, 11, c.hair);
+    p.rect(2, 2, 12, 10, c.hair);
+    p.hline(5, 10, 2, c.hairHi);
+    for (let x = 3; x <= 12; x += 3) p.vline(x, 5, 11, c.hairDk);
+    return;
+  }
+  if (st === 'curly') {
+    p.rect(4, 1, 8, 9, c.hair);
+    p.rect(3, 2, 10, 7, c.hair);
+    for (let y = 2; y <= 8; y += 2) for (let x = 4 + (y & 2 ? 1 : 0); x <= 11; x += 2) p.px(x, y, c.hairHi);
     return;
   }
   if (st === 'perm') {
@@ -411,13 +500,17 @@ function drawSide(p, s, c, step) {
   if (s.topStyle === 'suit') { p.px(5, 11, P.white); p.px(5, 12, c.accent); }
   if (s.topStyle === 'tang') { p.px(5, 12, P.gold); p.px(5, 14, P.gold); }
   if (s.topStyle === 'tank') p.px(5, 13, c.accent);
+  if (s.topStyle === 'bare') { p.rect(5, 11, 6, 5, c.skin); p.vline(10, 11, 15, c.skinS); p.hline(5, 10, 16, c.bottom); }
+  if (s.topStyle === 'chiton') { for (let y = 11; y <= 16; y++) p.hline(5, 5 + (y - 11), y, c.accent); }
+  if (s.topStyle === 'peplos') { p.hline(5, 10, 14, c.accent); p.px(7, 11, P.gold); }
+  if (s.collar) { p.hline(5, 10, 11, s.collar); p.hline(5, 7, 12, P.gold); }
   if (s.backpack) {
     p.rect(10, 12, 2, 5, s.backpack);
     p.vline(11, 12, 16, shade(s.backpack, -0.18));
   }
 
   // arm
-  const tank = s.topStyle === 'tank';
+  const tank = s.topStyle === 'tank' || s.topStyle === 'bare';
   const sleeve = s.sleeves ?? (tank ? c.skin : c.top);
   const ax = step === 1 ? 6 : step === 2 ? 8 : 7;
   p.rect(ax, 11, 2, 3, sleeve);
@@ -432,8 +525,15 @@ function drawSide(p, s, c, step) {
   if (s.glasses) {
     p.hline(3, 7, 7, P.ink);
   }
+  if (s.kohl) p.px(4, 7, P.ink);
+  if (s.beard) {
+    p.rect(4, 9, 6, 1, c.hair);
+    p.rect(5, 10, 5, 1, c.hair);
+    p.vline(8, 6, 9, c.hair);
+  }
   hairSide(p, s, c);
   hatSide(p, s, c);
+  drawGear(p, s, c, 'side', step);
 }
 
 function hairSide(p, s, c) {
@@ -443,6 +543,22 @@ function hairSide(p, s, c) {
     p.rect(3, -2, 9, 6, c.hair);
     p.rect(9, 3, 3, 6, c.hair);
     for (let x = 3; x <= 11; x += 2) p.px(x, -2, c.hairHi);
+    return;
+  }
+  if (st === 'wig') {
+    p.rect(4, 1, 8, 3, c.hair);
+    p.rect(3, 2, 3, 3, c.hair);
+    p.rect(8, 3, 5, 9, c.hair);
+    p.hline(5, 9, 1, c.hairHi);
+    p.vline(10, 5, 11, c.hairDk);
+    return;
+  }
+  if (st === 'curly') {
+    p.rect(4, 1, 8, 3, c.hair);
+    p.rect(3, 2, 2, 2, c.hair);
+    p.rect(9, 3, 3, 5, c.hair);
+    p.hline(5, 10, 0, c.hair);
+    for (let x = 5; x <= 11; x += 2) p.px(x, 2, c.hairHi);
     return;
   }
   if (st === 'perm') {

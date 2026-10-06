@@ -33,27 +33,29 @@ export const COUNTRIES = [
 
 const BY_ID = Object.fromEntries(COUNTRIES.map((c) => [c.id, c]));
 
-// Three young men and three young women in travelling clothes. Specs use the
-// same parametric figure as every other character (spriteGen.js).
+// A Roman, an Egyptian and a Greek of each gender, dressed the way the wall
+// paintings show them. Specs use the same parametric figure as every other
+// character (spriteGen.js). The look is only clothing: patria is picked separately.
+const SANDAL = '#6b4a2b';
 export const LOOKS = [
-  { id: 'b1', gender: 'm', name: 'Traveller', spec: {
-    skin: P.skin1, hair: P.hairBrown, hairStyle: 'short', hat: 'petasus', hatColor: '#b78b4f',
-    top: '#b9543c', topStyle: 'tunic', accent: '#6b4a2b', bottom: '#b9543c', bottomStyle: 'tunic', shoes: '#6b4a2b', backpack: '#c9a46a' } },
-  { id: 'b2', gender: 'm', name: 'Sailor', spec: {
-    skin: P.skin2, hair: P.hairBlack, hairStyle: 'spiky',
-    top: '#3f6f9a', topStyle: 'tunic', accent: '#6b4a2b', bottom: '#3f6f9a', bottomStyle: 'tunic', shoes: '#6b4a2b', backpack: '#a36a3b' } },
-  { id: 'b3', gender: 'm', name: 'Scholar', spec: {
-    skin: P.skin3, hair: P.hairBlack, hairStyle: 'short',
-    top: '#d8cfb8', topStyle: 'tunic', accent: '#7c3d2a', bottom: '#d8cfb8', bottomStyle: 'tunic', shoes: '#6b4a2b', backpack: '#7c3d2a' } },
-  { id: 'g1', gender: 'f', name: 'Traveller', spec: {
-    skin: P.skin1, hair: P.hairAuburn, hairStyle: 'ponytail',
-    top: '#6d8f5b', topStyle: 'tunic', accent: '#e2b84f', bottom: '#6d8f5b', bottomStyle: 'robe', shoes: '#6b4a2b', backpack: '#c9a46a' } },
-  { id: 'g2', gender: 'f', name: 'Merchant', spec: {
-    skin: P.skin2, hair: P.hairBlack, hairStyle: 'bun',
-    top: '#c9773a', topStyle: 'tunic', accent: '#6b4a2b', bottom: '#c9773a', bottomStyle: 'robe', shoes: '#6b4a2b', backpack: '#3f6f9a' } },
-  { id: 'g3', gender: 'f', name: 'Scholar', spec: {
-    skin: P.skin3, hair: P.hairBlack, hairStyle: 'bob',
-    top: '#7d5aa6', topStyle: 'tunic', accent: '#e2b84f', bottom: '#7d5aa6', bottomStyle: 'robe', shoes: '#6b4a2b', backpack: '#a36a3b' } },
+  { id: 'b1', gender: 'm', name: 'Roman', spec: {
+    skin: P.skin1, hair: P.hairBrown, hairStyle: 'short', blush: false,
+    top: '#e2dac8', topStyle: 'toga', accent: '#f4efe2', bottom: '#f4efe2', bottomStyle: 'robe', shoes: SANDAL } },
+  { id: 'b2', gender: 'm', name: 'Egyptian', spec: {
+    skin: P.skin3, hair: P.hairBlack, hairStyle: 'bald', kohl: true, blush: false, collar: '#2f8f9a',
+    top: '#f4f1ea', topStyle: 'bare', bottom: '#f4f1ea', bottomStyle: 'tunic', shoes: '#c9a46a' } },
+  { id: 'b3', gender: 'm', name: 'Greek', spec: {
+    skin: P.skin2, hair: P.hairBlack, hairStyle: 'curly', beard: true, blush: false,
+    top: '#ece4d2', topStyle: 'chiton', accent: '#3f6f9a', bottom: '#ece4d2', bottomStyle: 'tunic', shoes: SANDAL } },
+  { id: 'g1', gender: 'f', name: 'Roman', spec: {
+    skin: P.skin1, hair: P.hairAuburn, hairStyle: 'curls',
+    top: '#8a3b5c', topStyle: 'toga', accent: '#d9b56a', bottom: '#8a3b5c', bottomStyle: 'robe', shoes: SANDAL } },
+  { id: 'g2', gender: 'f', name: 'Egyptian', spec: {
+    skin: P.skin3, hair: P.hairBlack, hairStyle: 'wig', kohl: true, hat: 'headband', hatColor: P.gold, collar: '#2f8f9a',
+    top: '#f4f1ea', topStyle: 'tunic', bottom: '#f4f1ea', bottomStyle: 'robe', shoes: '#c9a46a' } },
+  { id: 'g3', gender: 'f', name: 'Greek', spec: {
+    skin: P.skin2, hair: P.hairBrown, hairStyle: 'bun', hat: 'headband', hatColor: '#3f6f9a',
+    top: '#d9a441', topStyle: 'peplos', accent: '#3f6f9a', bottom: '#d9a441', bottomStyle: 'robe', shoes: SANDAL } },
 ];
 
 export const lookOf = (id) => LOOKS.find((l) => l.id === id) ?? LOOKS[0];

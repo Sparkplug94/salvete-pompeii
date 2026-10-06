@@ -2,10 +2,10 @@
 
 import { SAVE_VERSION, START_MONEY, DEFAULT_WORLD_ZOOM } from '../config.js';
 
-// profile: { name, country, look } from the character screen. The game
-// starts on the quay of Pompeii's river harbour (maps/portus.js).
+// profile: { name, country, look, advanced } from the character screen. The
+// game starts on the quay of Pompeii's river harbour (maps/portus.js).
 export function newGameState(profile = null) {
-  return {
+  const state = {
     version: SAVE_VERSION,
     profile: profile ?? { name: '', country: 'hispania', look: 'b1' },
     mapId: 'portus',
@@ -22,6 +22,7 @@ export function newGameState(profile = null) {
     settings: {
       pinyin: true, // (unused: Latin has no pinyin line)
       macrons: true,
+      advanced: false, // Prōvectus: harder Latin in every task (switchable any time)
       music: 0.5,
       sfx: 0.8,
       voiceRate: 0.8,
@@ -33,6 +34,8 @@ export function newGameState(profile = null) {
     stats: { playTime: 0, tasks: {} },
     createdAt: new Date().toISOString(),
   };
+  if (profile?.advanced) state.settings.advanced = true;
+  return state;
 }
 
 // Fill in any keys added after a save was written.

@@ -14,11 +14,7 @@ import { EncounterScene } from '../dialogue/encounterScene.js';
 import { TASKS } from '../dialogue/tasks/index.js';
 import { personalize } from '../story/profile.js';
 import { PhoneScene } from '../lexicon/phoneUI.js';
-import { MetroMapScene } from '../metro/metroMapUI.js';
-import { gatesOpen } from '../metro/metroState.js';
 import { companionOf, Follower, placeBehind } from './companion.js';
-import { CatWalker, CatIdler } from './catWalkers.js';
-import { catsWithYou, tickCats, petCat } from '../story/cats.js';
 import { bubbleSprite } from '../assets/propArt.js';
 import { tileBlocked } from './collision.js';
 import { pendingChapter } from '../core/gameState.js';
@@ -36,8 +32,6 @@ export class WorldScene {
     this.dialog = new DialogueBox(game, game.ui);
     this.dyn = { time: 0 };
     this.queue = [];
-    this.cats = [];
-    this.homeCats = [];
     this.api = this.makeApi();
   }
 
@@ -69,48 +63,6 @@ export class WorldScene {
     this.game.renderer.setWorldFit(null);
   }
 
-  // ------------------------------------------------------------ shared bikes
-
-  // Bikes are for outdoor maps (not interiors, stations or trains), and not
-  // for pedestrian-only areas (def.bikes === false).
-  bikeAllowed() {
-    return false; // (no bikes in AD 79; Nǐ Hǎo's shared-bike code stays dormant)
-  }
-
-  // Hop on a shared bike (scan + unlock) or park it (lock). B, the HUD 🚲
-  // button or a bike rack.
-  toggleBike() {
-    const s = this.state;
-    const g = this.game;
-    if (this.busy || this.player.moving || !this.bikeAllowed()) return;
-    if (s.riding) {
-      s.riding = false;
-      this.player.riding = false;
-      g.sfx.bikeLock();
-      g.bus.emit('toast', { icon: '🔒', text: '停车 · 锁车 — bike parked.' });
-      g.hud.refresh();
-      return;
-    }
-    if (!s.flags.bikePass) {
-      g.sfx.gateDenied();
-      g.bus.emit('toast', { icon: '🚲', text: 'You need a 骑行卡 (bike pass) — ask the bike worker by the metro exit at 人民广场.' });
-      return;
-    }
-    if (!this.bikeAllowed()) {
-      g.sfx.gateDenied();
-      g.bus.emit('toast', { icon: '🚫', text: this.map.edgeMode === 'clamp' ? '这里不能骑车 — no cycling here (pedestrians only).' : 'Bikes stay outside — go out to ride.' });
-      return;
-    }
-    s.riding = true;
-    this.player.riding = true;
-    g.sfx.bikeBell();
-    if (!s.flags.rodeBike) {
-      s.flags.rodeBike = true;
-      g.bus.emit('toast', { icon: '🚲', text: '扫码开锁 — unlocked! Press B (or 🚲) again to park.' });
-    }
-    g.hud.refresh();
-  }
-
   // ------------------------------------------------------------ map mgmt
 
   loadMap(id, x, y, dir) {
@@ -137,17 +89,7 @@ export class WorldScene {
     if (!this.player) this.player = new Player({ x: px, y: py, dir: dir ?? spawn.dir });
     else this.player.place(px, py, dir ?? spawn.dir);
     this.npcs = (def.npcs ?? []).filter((n) => !n.when || n.when(this.state)).map((n) => new NPC(n));
-    // Shared bikes stay outside: park before going indoors or into a station.
-    if (this.state.riding && !this.bikeAllowed()) {
-      this.state.riding = false;
-      this.game.sfx.bikeLock();
-      this.game.bus.emit('toast', { icon: '🔒', text: '停车 — you parked the bike outside.' });
-    }
-    this.player.riding = Boolean(this.state.riding);
     this.syncFollower(true);
-    this.cats = [];
-    this.homeCats = [];
-    this.syncCats();
     this.critters = (def.pigeons ?? []).map(([cx, cy]) => new Pigeon(cx, cy));
     this.mapState = {};
     this.dyn = { time: this.time };
@@ -195,7 +137,6 @@ export class WorldScene {
     for (const d of defs) if (!keep.some((n) => n.def === d)) keep.push(new NPC(d));
     this.npcs = keep;
     this.syncFollower(false);
-    this.syncCats();
   }
 
   // The friend walking behind you (see companion.js), if any.
@@ -213,47 +154,6 @@ export class WorldScene {
     }
   }
 
-  // Your kittens trotting behind you, and cats living on this map
-  // (def.cats(state) → [{ cat, x, y, radius }]) — see story/cats.js.
-  syncCats() {
-    const s = this.state;
-    const list = catsWithYou(s) && !this.map.def.cinematic ? s.cats.list : [];
-    const same = this.cats?.length === list.length && this.cats.every((w, i) => w.cat === list[i]);
-    if (!same) {
-      this.cats = list.map((cat) => new CatWalker(cat, this.player.x, this.player.y));
-      this.placeCats();
-    }
-    const homes = this.map.def.cats?.(s) ?? [];
-    const keep = (this.homeCats ?? []).filter((c) => homes.some((h) => h.cat === c.cat));
-    for (const h of homes) if (!keep.some((c) => c.cat === h.cat)) keep.push(new CatIdler(h.cat, h.x, h.y, h.radius ?? 2));
-    this.homeCats = keep;
-  }
-
-  // Free tiles right behind the player (and friend) for the kittens.
-  placeCats() {
-    if (!this.cats.length) return;
-    const p = this.player;
-    const taken = (x, y) => (p.x === x && p.y === y) || this.follower?.occupies(x, y) || this.npcs.some((n) => n.occupies(x, y));
-    const seen = new Set([`${p.x},${p.y}`]);
-    const queue = [[p.x, p.y]];
-    const free = [];
-    while (queue.length && free.length < this.cats.length && seen.size < 200) {
-      const [x, y] = queue.shift();
-      for (const [dx, dy] of Object.values(DELTA)) {
-        const nx = x + dx, ny = y + dy;
-        if (seen.has(`${nx},${ny}`) || tileBlocked(this, nx, ny)) continue;
-        seen.add(`${nx},${ny}`);
-        queue.push([nx, ny]);
-        if (!taken(nx, ny)) free.push([nx, ny]);
-      }
-    }
-    this.cats.forEach((c, i) => {
-      const [x, y] = free[i] ?? [p.x, p.y];
-      c.place(x, y);
-      c.leadId = null;
-    });
-  }
-
   syncPosition() {
     if (!this.player) return;
     const s = this.state;
@@ -265,7 +165,7 @@ export class WorldScene {
   // Called when the player finishes a step. Returns true if it warped.
   onStep(actor) {
     const ch = this.map.tile(actor.x, actor.y);
-    if (!actor.riding) this.game.sfx.step(tileDef(ch).surface);
+    this.game.sfx.step(tileDef(ch).surface);
     if (ch === 'G') this.game.sfx.gate();
     this.syncPosition();
     const w = (this.map.def.warps ?? []).find((wp) => wp.x === actor.x && wp.y === actor.y && (!wp.when || wp.when(this)));
@@ -298,9 +198,6 @@ export class WorldScene {
     const [dx, dy] = DELTA[p.dir];
     const tx = p.x + dx, ty = p.y + dy;
     let npc = this.npcAt(tx, ty);
-    // (a cat curled up in a basket you can use: the basket wins)
-    const cat = !npc && !this.map.propAt.get(`${tx},${ty}`)?.use && [...this.cats, ...this.homeCats].find((c) => c.at(tx, ty));
-    if (cat) return { kind: 'cat', cat, label: `Pet ${cat.cat.name}` };
     // Counters (service desks, checkouts, check-in) — talk across them.
     if (!npc && 'CKßκ'.includes(this.map.tile(tx, ty))) npc = this.npcAt(tx + dx, ty + dy);
     if (npc && (npc.def.talk || npc.def.lines)) return { kind: 'npc', npc, label: `Talk to ${npc.def.name ?? '…'}` };
@@ -324,10 +221,6 @@ export class WorldScene {
       t.fn(this);
       return;
     }
-    if (t.kind === 'cat') {
-      this.petCat(t.cat);
-      return;
-    }
     if (t.kind === 'npc') {
       const npc = t.npc;
       npc.faceToward(this.player);
@@ -343,19 +236,6 @@ export class WorldScene {
       const s = t.script;
       this.run(async (api) => (typeof s === 'function' ? s(api, this) : api.say(s)));
     }
-  }
-
-  // Press A on a cat: it purrs (yours also get happier — once every 20 s).
-  petCat(walker) {
-    const own = this.state.cats?.list?.includes(walker.cat);
-    const happy = !own || petCat(this.state, walker.cat);
-    walker.say(happy ? '♥' : '…', this.time);
-    walker.left = walker.x > this.player.x ? true : walker.x < this.player.x ? false : walker.left;
-    walker.sitting = true;
-    if (happy) this.game.sfx.coin?.();
-    this.run((api) => api.say([happy
-      ? { speaker: walker.cat.name, zh: '喵～', py: 'miāo～', en: '(purrs happily)' }
-      : { speaker: walker.cat.name, zh: '喵？', py: 'miāo?', en: '(it would rather have a nap now)' }]));
   }
 
   // Run an async script with the player frozen. Scripts started while another
@@ -409,7 +289,6 @@ export class WorldScene {
       openPhone: (tab) => world.openPhone(tab),
       stageComplete: (stage = 1) => g.hud.stageComplete(stage),
       // Route planner / network map. Resolves { dest, action } or null.
-      metroMap: (opts) => world.openMetroMap(opts),
       warp: (w) => world.warp(w),
       // Full-screen "next day" title card; `mid` runs while the screen is covered.
       card: (opts, mid) => g.hud.card(opts, mid),
@@ -533,13 +412,6 @@ export class WorldScene {
     g.router.push(new PhoneScene(g, tab));
   }
 
-  openMetroMap(opts = {}) {
-    const g = this.game;
-    return new Promise((resolve) => {
-      g.router.push(new MetroMapScene(g, { ...opts, onClose: resolve }));
-    });
-  }
-
   // ------------------------------------------------------------- update
 
   update(dt) {
@@ -547,7 +419,6 @@ export class WorldScene {
     const input = g.input;
     this.time += dt;
     this.dyn.time = this.time;
-    this.dyn.gatesOpen = (this.map.def.gatesOpen ?? gatesOpen)(this.state);
 
     // Cinematic maps play by themselves: no walking or talking (the phone still works).
     const cine = Boolean(this.map.def.cinematic);
@@ -560,7 +431,6 @@ export class WorldScene {
         return;
       }
       if (input.pressed('pinyin')) g.togglePinyin();
-      if (input.pressed('bike') && !this.player.moving && !cine) this.toggleBike();
       if (input.pressed('zoomIn')) g.stepZoom(1);
       if (input.pressed('zoomOut')) g.stepZoom(-1);
       if (input.pressed('confirm') && !this.player.moving && !cine) {
@@ -570,21 +440,8 @@ export class WorldScene {
     const moveId = this.player.moveId;
     if (!frozen && !this.busy && !cine) this.player.update(dt, this, input);
     else if (this.player.moving && this.player.stepMotion(dt)) this.onStep(this.player);
-    if (this.follower) this.follower.riding = this.player.riding;
     if (this.follower && this.player.moveId !== moveId) this.follower.follow(this.player.fromX, this.player.fromY, this.player.speed);
     this.follower?.update(dt, this);
-    // Kittens: each steps into the tile the one ahead of it just left.
-    this.cats.forEach((c, i) => {
-      const lead = i ? this.cats[i - 1] : this.follower ?? this.player;
-      if (lead.moveId !== c.leadId) {
-        if (c.leadId != null && lead.fromX != null) c.follow(lead.fromX, lead.fromY, lead.speed);
-        c.leadId = lead.moveId;
-      }
-      c.update(dt);
-    });
-    for (const c of this.homeCats) c.update(dt, this);
-    tickCats(this, dt);
-
     for (const n of this.npcs) (n.chaser ? n.stepMotion(dt) : n.update(dt, this));
     this.updateChase(dt);
     for (const c of this.critters) c.update(dt, this);
@@ -639,7 +496,6 @@ export class WorldScene {
     const hide = this.map.def.cinematic;
     if (this.follower && !hide) items.push({ sortY: this.follower.sortY + 0.25, draw: () => this.follower.draw(tctx, cam.x, cam.y, this.time) });
     for (const c of this.critters) items.push({ sortY: c.sortY, draw: () => c.draw(tctx, cam.x, cam.y, this.time) });
-    for (const c of [...(hide ? [] : this.cats), ...this.homeCats]) items.push({ sortY: c.sortY, draw: () => c.draw(tctx, cam.x, cam.y, this.time, bubbleSprite) });
     if (!hide) items.push({ sortY: this.player.sortY + 0.5, draw: () => this.player.draw(tctx, cam.x, cam.y, this.time) });
     items.sort((a, b) => a.sortY - b.sortY);
     for (const it of items) it.draw();

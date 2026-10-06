@@ -85,20 +85,3 @@ function stepWords(step, lexicon) {
       return step.words ?? [];
   }
 }
-
-// 0‥999 → Chinese numerals; money=true uses 两 for a lone 2 (两块) and
-// for two hundred (两百).
-export function toChineseNumber(n, { money = false } = {}) {
-  const D = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
-  if (n >= 100) {
-    const h = Math.floor(n / 100), rest = n % 100;
-    const head = `${h === 2 && money ? '两' : D[h]}百`;
-    if (!rest) return head;
-    if (rest < 10) return `${head}零${D[rest]}`;
-    return `${head}${D[Math.floor(rest / 10)]}十${rest % 10 ? D[rest % 10] : ''}`;
-  }
-  if (n === 2 && money) return '两';
-  if (n < 10) return D[n];
-  if (n < 20) return `十${n % 10 ? D[n % 10] : ''}`;
-  return `${D[Math.floor(n / 10)]}十${n % 10 ? D[n % 10] : ''}`;
-}

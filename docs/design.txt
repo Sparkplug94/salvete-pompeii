@@ -1,0 +1,1263 @@
+DESIGN DOCUMENT · DRAFT 2 · 5 OCTOBER 2026 · WORKING TITLE
+Salvēte · Pompēiī
+A pixel-art Latin adventure in Pompeii, from March to October AD 79. It runs on the engine and learning loop of Nǐ Hǎo, Shanghai, and its plot comes from Apuleius's comic novel, The Golden Ass.
+LVCIVM · ASINVM · O · V · F
+“I ask you to make Lucius a donkey.” Pompeii's election notices end in O·V·F, ōrō vōs faciātis, “I ask you to elect him.”
+ABOUT 600 LATIN WORDS
+4 STAGES
+ABOUT 60 QUESTS
+1 DONKEY
+1 ACCIDENTAL FLEET
+1 VOLCANO
+MACRONS ON
+VULGĀRIA OFF
+These two switches work like the game's settings. Macrons changes the Latin on this page; Vulgāria shows the explicit graffiti in section VIII.
+
+CONTENTS
+		I The pitch
+		II The story
+		III Side lines
+		IV Mischief
+		V The learning loop
+		VI Latin systems
+		VII The world
+		VIII The donkey and collections
+		IX The last day
+		X Engine
+		XI Voice and sound
+		XII Art
+		XIII Content rules
+		XIV Build plan
+		XV Open questions
+		· Sources
+I
+The pitch
+Salvēte, Pompēiī is Nǐ Hǎo, Shanghai moved to Pompeii in AD 79. It keeps that game's engine and its learning loop. You learn words by using them to get things done. Hints are unlimited, but only hint-free runs build Mastery.
+You arrive in March to live with your grandfather, a retired centurion. Your best friend Lucius is lodging with a miser whose wife is a witch. By the end of the month Lucius has rubbed on the wrong ointment and turned into a donkey, and robbers have driven him off. Eating roses will cure him. For seven months you chase him around the Bay of Naples as he is sold from owner to owner, and you do all of it in Latin. You get him his roses at dawn on 24 October. At about one in the afternoon Vesuvius erupts, and the harbour happens to be full of boats. That is your fault. Now you have a few hours to shout the town into them, in Latin.
+The game is lighthearted, a bit vulgar, and relaxing to play. Nobody dies on screen. Most of Pompeii's people really did get away, and in this game they got away because of you.
+DECIDED SO FAR
+SETTING
+Pompeii and the Bay of Naples, March to October AD 79, ending with the eruption.
+TONE
+Lighthearted and fun, a bit vulgar, pleasant and relaxing. Apuleius's dark episodes become comedy.
+MAIN PLOT
+Apuleius, Metamorphoses (The Golden Ass): your best friend is a donkey, and you have to get him back and get him roses.
+FINALE
+You warn the town in Latin and get people into boats. The boats are there because of earlier quests that seemed to have nothing to do with it.
+SIDE LINE
+A lovesick poet who follows Catullus's poems like instructions. His “Lesbia” is Rectina, the woman whose letter sent Pliny into the eruption, and his grand gesture puts boats under her villa.
+ENGINE
+Nǐ Hǎo, Shanghai's code, which its author says we may reuse, with the changes marked CHANGE below.
+CURRICULUM
+The grammar order of Ørberg's Familia Romana. Classes using the Cambridge Latin Course can play it too.
+VOICE
+Text first. You record the men's lines and your wife the women's, in your voice studio from ~/roma-victrix.
+KEPT FROM NǏ HǍO
+	•	A Pokémon-style overworld with 16 px tiles and 16×32 characters. Art, music and sound are all made in code.
+	•	Conversations as “encounters”: the other person's Patience meter, your Confidence meter, a line where every word can be tapped, and one interaction step at a time.
+	•	Hint and Translate as often as you like. Any use means the run is not clean.
+	•	Word states Unknown → Discovered → Practiced → Mastered. Two clean task runs master a word.
+	•	A trainer with spaced repetition: 1 min, 10 min, 1 day, 3, 7 and 16 days.
+	•	Quests computed from story flags, four stages, side quests, followers, and local saves with JSON export.
+CHANGED FOR LATIN AND ROME
+	•	Latin inflects, so the lexicon tracks lemmas and endings, and sentence building checks endings rather than only word order.
+	•	Wrong choices said in correct Latin can send the story somewhere else: theft, chases, getting thrown out.
+	•	The phone becomes a wax tablet. The metro becomes roads and boats around the Bay, drawn like the Tabula Peutingeriana.
+	•	The kittens become a donkey, and the donkey is your best friend.
+	•	The game ends with a rescue instead of a flight home: you get the town into boats.
+SCALE
+
+NǏ HǍO, SHANGHAI (COUNTED IN ITS CODE)
+SALVĒTE, POMPĒIĪ (TARGET)
+Words
+592 rows: 502 HSK words, 90 places and names
+About 600 lemmas, about 150 endings, about 100 names and places
+Story quests
+37 quests, 38 task files
+About 30
+Side quests
+30, one person each
+About 30, plus the poet's chain
+Places
+74 metro stations, each with a street
+12 hand-made places, about 25 generated city blocks, 14 places around the Bay
+Stages
+4 (HSK 1–4)
+4 (Gradus I–IV) and an epilogue
+II
+The story
+The tone is HBO's Rome at street level and Plautus on stage: bawdy, quick and fond of its people, but also pleasant and relaxing to play. Apuleius's darker episodes become comedy (section XIII). Even the last day is a rescue, not a tragedy.
+Main cast
+WHO
+WHAT THEY ARE
+IN PLAY
+NǏ HǍO ROLE
+Lūcius
+Your best friend. A curious young Greek from Corinth with money and no sense.
+A donkey from the end of Stage I. Follows you when you have him. Understands Latin and can say only “Ō!”, as in the novel, where he tries to shout “O Caesar” and gets out only the O.
+小李, the friend you walk home
+Phōtis
+The maid in Milo's house. Enslaved, quick, funny. She handed Lucius the wrong box.
+Your guide to the magic. Reads the witch's recipe tablets. Saves her pecūlium to buy her freedom.
+丽丽, whose problems drive the middle of the game
+Avus
+Your grandfather. A retired centurion of the Second Legion who served under Vespasian in Britain in AD 43. Keeps a talking magpie named Cicerō.
+Home base. Stories of Spartacus on Vesuvius, the riot of AD 59 and the earthquake of 62. Writes the letter that gets you into the fleet.
+爷爷
+Plīnius Maior
+Admiral of the fleet at Misenum, author of the Natural History, 56 years old.
+The Professor Oak role. Gives you a notebook and wants every fact you find. Has books read to him at dinner and thinks walking wastes time.
+None
+Supporting cast. Names come from the novel where they fit. Milō is Lucius's host, a moneylender who charges guests for lamp oil. Pamphilē is his wife, a witch from Thessaly who is an owl by night. Sextus is a fuller's apprentice who wants to be a soldier. Plīnius Minor is Pliny's 17-year-old nephew, who would rather read Livy. Pūblius and Rectīna belong to the poet's side line. Thrasō is a boastful marine, named after Terence's braggart soldier. Charitē and Tlēpolemus are a kidnapped bride and her fiancé. The rest are the robbers and their old housekeeper; Philēbus and the begging priests of the Syrian goddess; a baker; a Greek gardener; two brothers who cook for the rich Thiasus; Mithrās, the priest of Isis; and Gāvius, the harbour master, who counts boats and cannot work out why there are so many.
+Stages at a glance
+STAGE
+WHEN
+WHERE LUCIUS IS
+ENDS WHEN
+I · Vēr
+5–31 March
+At Milo's, then a donkey
+Robbers drive him off
+II · Aestās
+June–July
+With robbers, then priests, then a baker
+He is sold to a gardener
+III · Autumnus
+September–October
+With a marine, then a rich man's cooks
+You have the roses
+IV · Ultimus diēs
+24–25 October
+Human again
+The boats reach Surrentum
+		5 MARCH Nāvigium Īsidis: Isis's ship is launched to open the sailing season. You arrive. A priest walks past carrying roses. I 25 MARCH Hilaria: a day when anyone may wear any disguise. Pompeii's version of Apuleius's Festival of Laughter. I 9 JUNE Vestālia: the millers' donkeys wear garlands and get the day off (Ovid, Fasti 6.311–318). II 23 JUNE The emperor Vespasian dies. Titus is emperor. II 23 AUGUST Vulcānālia: Pliny starts his winter habit of working by lamplight before dawn (Pliny the Younger, Letters 3.5.8). III SEPT.–OCT. The grape harvest on the slopes of Vesuvius. Wells run dry. Small tremors. III 24 OCTOBER a.d. IX Kal. Nov. The roses at dawn. Boats keep arriving for Isis's autumn festival, due to start on the 28th. The cloud at about the seventh hour. IV
+I · Vēr
+MARCH AD 79 · GRADUS I
+The game opens on the Nāvigium Īsidis. You step off a boat into a crowd watching Isis's ship go out, and a priest walks past with a garland of roses. Lucius says that is a lot of roses for one goddess. He is staying with Milo, who greets guests by asking who will pay for the lamp oil. At the Hilaria, Lucius comes home drunk, stabs three robbers at Milo's door, and is put on trial in the Forum. The robbers were wineskins. Photis had brought Pamphile goat hair from wineskins instead of a young man's hair for a love spell, so the wineskins came to life and tried to get in. The whole town turns the trial into the festival's joke. That night you and Lucius watch Pamphile rub on an ointment and fly off as an owl. Lucius wants to try it. Photis brings the wrong box.
+QUEST
+WITH
+TITLE
+STEPS (EACH IS A STORY FLAG)
+s1_salve
+You
+Salvē!
+	•	Find Avus's neighbour, who holds up a wax tablet with your name
+	•	Tell her who you are and where you come from
+s1_avus
+Avus
+Ad Avum
+	•	Ask the way to Avus's house
+	•	Meet Cicerō the magpie
+	•	Drink Avus's posca, the soldier's vinegar and water
+s1_isis
+Lucius
+Nāvigium Īsidis
+	•	Find Lucius in the procession crowd
+	•	Buy him a lamp for the procession
+s1_milo
+Lucius
+Domus Milōnis
+	•	Get past Milo at the door
+	•	Pay him for lamp oil
+	•	Meet Photis
+s1_hilaria
+Lucius
+Hilaria
+	•	Defend Lucius in the Forum
+	•	Find out the dead robbers are wineskins
+	•	Watch the town vote him a statue
+s1_noctua
+Photis
+Noctua
+	•	Watch Pamphile turn into an owl through a crack in the door
+	•	Try to read the label on her box (you can't yet)
+s1_asinus
+Lucius
+Asinus!
+	•	Photis brings the box
+	•	Lucius turns into a donkey
+	•	Robbers break in and drive him off with Milo's money
+Optional. Buy bread at the bakery (and maybe steal a second loaf). Help Sextus collect urine pots for the fullery; Vespasian's tax on urine is the story behind pecūnia nōn olet. Paint a spring election notice. Order from Hedone's price list. Start Publius's chain. Latin. Familia Romana I–VIII (Imperium Rōmānum to Taberna Rōmāna): the cases of the first two declensions, third-person verbs, imperatives, prices. You also use sum, es, volō and quaerō as set phrases from the first conversation.
+II · Aestās
+JUNE–JULY AD 79 · GRADUS II
+Avus knows the old paths up Vesuvius, where Spartacus hid in 73 BC, and the robbers use the same caves. You rescue Lucius and a kidnapped bride, Charite, with the help of her fiancé, who joins the gang under a false name. Then Lucius's luck turns. He is “rewarded” with farm work, sold at auction to a band of begging priests, and sold again to a baker whose donkeys turn the mill. On 23 June the town crier announces that Vespasian is dead. You raise the money to buy Lucius back, and you arrive at the mill just as a Greek gardener leads him away.
+QUEST
+WITH
+TITLE
+STEPS
+s2_vesuvius
+Avus
+Via Spartacī
+	•	Hear how Spartacus's men climbed down the cliffs on ladders of wild vine
+	•	Find the robbers' cave from Avus's directions
+s2_haemus
+Lucius
+Haemus
+	•	Help Tlepolemus join the gang as “Haemus the robber”
+	•	Buy the wine, and something to make them sleep
+	•	Ride out with Charite on Lucius's back
+s2_auctio
+Lucius
+Quis emit asinum?
+	•	Bid at the auction, in sesterces
+	•	Lose to the priests of the Syrian goddess
+s2_dea
+Photis
+Dea Syria
+	•	Follow the priests' cart
+	•	Hear their one oracle, which fits every question
+	•	Catch them with a golden cup stolen from a temple
+s2_pistrinum
+Lucius
+Pistrīnum
+	•	Find Lucius turning a millstone
+	•	Vestālia: he gets a garland and a day off
+	•	Agree a price with the baker
+s2_imperator
+All
+Imperātor mortuus est
+	•	Hear the town crier: Vespasian is dead, Titus is emperor
+	•	Hear Vespasian's last joke: Vae, putō deus fīō (“Oh dear, I think I'm becoming a god”)
+s2_hortulanus
+Lucius
+Hortulānus
+	•	Bring the money to the mill
+	•	Find out Lucius was sold to a Greek gardener who speaks no Latin
+Optional. Psyche's four tasks, told by the robbers' housekeeper (section III). Photis's freedom fund. The baths, where your tunic is stolen. Reading the painted notice for the games. Celadus the gladiator. Publius's sparrow and his dinner. Latin. Familia Romana IX–XVI (Pāstor et ovēs to Tempestās): the other declensions, infinitives, first- and second-person verbs, dates by Kalends and Ides, directions, telling the time.
+III · Autumnus
+SEPTEMBER–OCTOBER AD 79 · GRADUS III
+A marine from the fleet asks the gardener a question in Latin. The gardener does not answer, so the marine starts beating him and takes the donkey. This scene is in the novel, and the game makes it a translation test. To get into the base at Misenum, you and Sextus enlist. Pliny, the admiral, notices a recruit who knows things and hands you a notebook. You win Lucius back from the marine in single combat, but the marine has already sold him to the cooks of a rich man, Thiasus, in Pompeii. Lucius eats their pastries and becomes famous as the donkey who dines at table. Thiasus books him for a show at the amphitheatre on 25 October. Meanwhile the wells run dry and the ground shakes. The only roses in autumn grow at Paestum, where they bloom twice a year. And the priest of Isis will not bless them for free. Dō ut dēs, “I give so that you give”, was the old Roman rule for dealing with gods, and Mithras wants boats.
+QUEST
+WITH
+TITLE
+STEPS
+s3_miles
+Lucius
+Mīles
+	•	Translate for the gardener, or don't
+	•	The marine takes Lucius to Misenum
+s3_sacramentum
+Sextus
+Sacrāmentum
+	•	Enlist with Sextus in the fleet, which takes non-citizens for 26 years and makes them citizens at the end
+	•	Pass the medical
+	•	Hand over Avus's letter
+	•	Swear the oath
+s3_exercitatio
+Sextus
+Exercitātiō
+	•	Drill to Latin commands
+	•	Throw the pilum
+	•	Swim
+s3_plinius
+Pliny
+Plīnius
+	•	Meet the admiral while a slave reads to him at dinner
+	•	Get the notebook
+	•	Walk instead of taking a litter, and hear Poterās hās hōrās nōn perdere (“You could have not wasted those hours”, Letters 3.5.16)
+s3_certamen
+Lucius
+Certāmen singulāre
+	•	Challenge Thraso for the donkey
+	•	Win the duel
+	•	Sextus claims the spolia opīma. Pliny explains that only three Romans ever earned them, and none of them won a donkey
+s3_coqui
+Lucius
+Coquī
+	•	Learn that Thraso already sold Lucius
+	•	Find him at Thiasus's house, eating the pastries
+	•	Thiasus refuses to sell his star
+s3_rosae
+Photis
+Rosae Paestānae
+	•	Travel to Paestum and buy roses from the second bloom
+	•	On the way back, keep the donkey away from the oleander
+s3_do_ut_des
+Photis
+Dō ut dēs
+	•	Bring the roses to Mithras, the priest of Isis
+	•	He wants a favour first: boats for the ship procession at Isis's autumn festival
+	•	Sign up boat owners around the Bay, one argument at a time
+	•	Mithras dreams of dawn on a.d. IX Kal. Nov.
+Optional. Several optional quests quietly add boats to the harbour (section IX). Brinno the Batavian marine. The grape harvest and a climb to the summit. Avus's earthquake relief, then and now. The stolen bronze pot. The lupanar. Dice at Salvius's tavern. The end of Publius's affair. A letter for a veiled queen at Puteoli. A broke poet named Martial. Latin. Familia Romana XVII–XXV (Numerī difficilēs to Thēseus et Mīnōtaurus): big numbers, the past and future tenses, participles.
+IV · Ultimus diēs
+24–25 OCTOBER AD 79 · GRADUS IV
+Before dawn you take Lucius out of Thiasus's stable. It is the one theft the game requires. At the Temple of Isis the priest holds out the roses. Lucius eats them and stands up human and naked, and the priest gives him a linen robe. Over breakfast at Avus's house, Lucius says that as a donkey he could hear the mountain growling for weeks. The harbour master stops by to complain that boats keep arriving and nobody will tell him why. At about the seventh hour a cloud rises over Vesuvius, shaped like an umbrella pine, and you understand the boats. Section IX describes the rescue.
+QUEST
+WITH
+TITLE
+STEPS
+s4_ante_lucem
+Photis
+Ante lūcem
+	•	Get Lucius out of the stable without waking the cooks
+s4_rosae
+Lucius
+Rosae
+	•	Bring the roses to the priest of Isis at dawn
+	•	Lucius eats them
+	•	Find him something to wear
+s4_ientaculum
+Avus
+Ientāculum
+	•	Breakfast with Avus, Lucius and Photis
+	•	Lucius has heard the mountain growling
+	•	The harbour master counts boats and complains
+s4_nubes
+All
+Nūbēs
+	•	The cloud, at the seventh hour
+s4_fugite
+You
+Fugite!
+	•	Warn the town street by street, before the pumice gets deep
+	•	Cicerō picks up your shout and spreads it
+	•	Hand out pillows, as Pliny's party did
+s4_pertinaces
+You
+Pertinācēs
+	•	Talk the stubborn ones into leaving: Milo and his money, Modestus and his loaves, Thiasus and his star, Avus and his house
+	•	Milo, running, frees Photis: Lībera estō!
+s4_naves
+All
+Ad nāvēs!
+	•	Load the boats
+	•	Wave to Pliny's warships offshore
+	•	Sail for Surrentum
+Epilogue. Dawn on the beach at Surrentum: a party, and the count of everyone who got out. Then Misenum, months later: you bring Pliny's notebook to his nephew, and the last screen is the nephew's letter about that day. Latin. Familia Romana XXVI–XXXIV (Daedalus et Īcarus to Dē arte poēticā): the subjunctive, which you need to persuade anyone of anything, and enough of everything else to read Pliny.
+III
+Side lines
+Pūblius and “Lesbia”
+Publius is a young poet who treats Catullus's poems as instructions. He loves a married noblewoman he calls “Lesbia”, because Catullus did. You run the errands that each poem needs. In Stage III you learn that “Lesbia” is Rectina, the wife of Tascius, whose villa lies at the foot of Vesuvius. On 24 October her note asking for rescue sends Pliny across the bay.
+History records only her name, her villa and her note, so the game keeps the affair one-sided. Publius adores her. She is amused, kind and busy. Her note to Pliny says she can escape only by ship, and her real fate is unknown. In this game, Publius has filled the water under her villa with hired boats for a serenade, so she gets out. On the beach at Surrentum he reads her a short poem in his own words, not Catullus's.
+STAGE
+POEM
+ERRAND
+LATIN
+I
+5, Vīvāmus, mea Lesbia
+Deliver the poem. Count out the kisses: a thousand, a hundred, another thousand, a second hundred, another thousand, a hundred. That is 3,300. Then scramble the count, so no one can cast the evil eye on them.
+Numbers, imperatives
+II
+2 and 3, the sparrow
+Find the sparrow Lesbia keeps. Later, bury it while Publius recites Lūgēte, ō Venerēs.
+Vocative, perfect
+II
+13, Cēnābis bene
+He invites you to a fine dinner, as long as you bring the dinner.
+Shopping, accusative
+III
+12, the napkin
+Get back the napkin Asinius stole at that dinner.
+Genitive
+III
+42, Adeste, hendecasyllabī
+A woman has his writing tablets. You and his friends surround her and chant Redde cōdicillōs!
+Imperatives, a chant step
+III
+8 and 85, Ōdī et amō
+The breakup. He wants it painted on a wall.
+Present and perfect, inscription step
+III
+11, Pauca nūntiāte
+He sends you to her with “a few not-nice words”. She sends back a kind note, and he decides on a grand gesture.
+Indirect statement
+III–IV
+4, Phasēlus ille
+Catullus's poem about a little boat that boasts it was the fastest ship afloat. You help Publius hire every pleasure boat on the Bay for a serenade under her villa on the evening of 24 October.
+Numbers, subjunctive
+Sextus and the fleet
+Sextus has the energy of Pullo in Rome. His motto is Fortēs fortūna iuvat, which he shouts at every drill. He wants the spolia opīma, the spoils a Roman commander earns by killing the enemy commander himself; only Romulus, Cossus and Marcellus ever did it. He enlists with you in Stage III and fights beside you as a follower. He also bets the Nucerians a boat race on the Sarno, and the two of you “borrow” two warships from Misenum to win it. His friend Brinno, a Batavian marine, is the “barbarian” of the single-combat quest, and is much nicer than Sextus expected.
+Photis's freedom
+Photis is saving her pecūlium, the money an enslaved person may hold, to buy her freedom from Milo. Small jobs add to it. Milo raises the price every stage. In Stage IV he frees her with a shout as he runs: Lībera estō!
+Psyche's tasks
+In Stage II the robbers' old housekeeper tells Charite the story of Cupid and Psyche. Each of Venus's four tasks becomes a short side quest.
+	•	The grain. Sort a mixed heap of wheat, barley, millet, poppy seed, chickpeas, lentils and beans before dark. The ants help if you ask the right way. A sorting step that teaches the words.
+	•	The golden wool. A reed tells you how to gather the fleece without facing the sheep. Listening only.
+	•	The water of the Styx. Fill a jar at Lake Avernus, the Romans' way down to the underworld.
+	•	Proserpina's box. Bring two coins for Charon and two cakes for Cerberus, and do not open the box. If you open it, you sleep through a day.
+Ēventa: you caused that
+The Forrest Gump quests. Each is a small favour or a careless remark with real people of AD 79. The result appears as a card in the end credits.
+CARD
+WHAT YOU DO
+WHAT HISTORY DOES WITH IT
+Asinus aureus
+Years later, Lucius's grandson tells the family story to a student from Africa.
+Apuleius, born about AD 124 at Madauros, writes the Metamorphoses.
+Plīniānus
+You tell 17-year-old Pliny to write everything down someday.
+His two letters to Tacitus (Letters 6.16 and 6.20). Volcanologists still call this kind of eruption “Plinian”.
+Fortēs fortūna iuvat
+Sextus shouts his motto at drill while the admiral is watching.
+Pliny says it to his helmsman off Stabiae (Letters 6.16.11). The proverb is older; Terence has it in the Phormio.
+Epigramma
+You tell a broke poet from Bilbilis in Spain that his poems are too long and should end on a joke.
+Martial publishes a book of short poems for the Colosseum's opening in AD 80, and later writes about Vesuvius (4.44).
+Rotās opera
+You scratch the SATOR word square into a column at the palaestra to amuse a bored guard.
+Later readers find PATER NOSTER hidden in it. The end card blames you for Constantine's chi-rho in AD 312.
+Hordeāriī
+You tell Celadus, a Thracian gladiator, about Spartacus, another Thracian.
+The gladiators strike for better barley, and win a holiday on Capri. Pliny says gladiators were nicknamed “barley men” (Natural History 18.72).
+Octōgintā ūnus
+On the last day you talk Modestus out of his bakery before his bread is done.
+Archaeologists find 81 loaves still in his oven.
+Servātī
+You fill the harbour with boats and the streets with shouting.
+Most of Pompeii's people get away. Historians have traced their family names to Neapolis, Puteoli and other towns.
+Invītus invītam
+At Puteoli you carry a sealed letter to a veiled queen who is leaving Italy.
+Titus sends Berenice away, “he unwilling, she unwilling” (Suetonius, Titus 7).
+Ītalia pulchra est
+You tell Brinno how lovely Italy is in the autumn.
+End card, AD 410: a great many people take you at your word.
+Town side quests
+Like the 30 in Nǐ Hǎo's story/sideQuests.js: one person on a street, one short conversation. Many come straight from real wall texts (section VIII).
+WHO
+QUEST
+BASED ON
+GRADUS
+Hedone
+Order wine by price: one as, two, or four for Falernian. Later, order her a barge of it for the festival.
+Her price list, written on a wall by her bar REAL
+I
+Modestus the baker
+Buy bread; say goodbye with the vocative
+The bakery that held 81 loaves when excavated
+I
+The barmaids at Asellina's
+Paint an election notice for their candidate
+Notices signed by Asellina's barmaids REAL
+I
+Stephanus the fuller
+Collect urine pots; count the coins
+Fulleries used urine; Vespasian taxed it
+I
+A shopkeeper
+Find the stolen bronze pot; claim 65 sesterces
+A real lost-and-found notice REAL
+II
+Primus
+Read a rental notice and rent a room
+The notice for the Arriana Polliana block, which names Primus as the agent REAL
+II
+Successus the weaver
+Carry messages in a love triangle
+The Successus and Severus graffiti REAL
+II
+The bath attendant
+Find the thief who took your tunic
+Bath theft was common enough to curse
+II
+Scaurus's shop
+Buy the “flower of mackerel garum”. Later, write the contracts for his mackerel run.
+Labelled garum jars in the mosaic floor of Scaurus's house REAL
+II
+The sundial keeper
+Tell the time in Roman hours
+Sundials in the Forum and the baths
+II
+Salvius
+Dice, and the fight that follows
+The painted dice fight in his tavern REAL
+III
+The dyer
+Buy purple for Rectina, at a terrible price
+Pliny on the price of Tyrian purple
+III
+IV
+Mischief
+Bad ideas need good grammar. Every bad idea is a choice written in correct Latin. If you get the Latin right, the bad thing happens. If you get it wrong, it counts as an ordinary mistake and costs Patience. Mischief rewards skill, and it still counts as using the words.
+How it works
+	•	Outcomes. A task can end in success, in failure (Patience runs out), or in a named outcome such as thrownOut or stoleLoaf. An outcome sets flags and runs a world script.
+	•	Bad-idea buttons. Any step can carry extra options in a separate row (alt in the data), so mischief is always visible next to the honest answer.
+	•	Fāma and Īnfāmia. Two meters from 0 to 100. Infamy fades over time, or faster if you pay fines, make an offering, or do good deeds.
+	•	Chases. The aedile's men spot you the way Pokémon trainers do, with a “!”, and follow. You can hide in crowds, baths and temples, or touch the emperor's statue for a short sanctuary. If they catch you, you start an Excūsātiō encounter and talk your way out. Fail it, and you pay a fine or spend a night in the cell by the Forum.
+	•	Memory. People remember. The baker greets a known loaf thief differently for the rest of the stage.
+	•	No permanent failure. Every consequence is funny and can be undone.
+	•	Some bad ideas pay off. The two warships you “borrow” for Sextus's boat race are still in the harbour on 24 October.
+BAD IDEA
+LATIN YOU MUST GET RIGHT
+WHAT HAPPENS
+Push past Milo without paying
+Nōn solvō. Intrō!
+He shouts for the watch, and charges you double ever after.
+Steal a second loaf
+Alterum pānem capiō. Valē!
+A chase down the street.
+Take a horse from the cart drivers at the Herculaneum Gate
+Hunc equum capiō!
+The town's men chase you to Herculaneum. If caught: Equus mē rapuit! (“The horse kidnapped me!”)
+Visit the lupanar with one as
+Quantī? and the numbers
+Thrown out: Sine aere nihil!
+Sit in the councillors' seats at the theatre
+Ordinal numbers for the rows
+The usher drags you out in the middle of the play.
+Wear a magistrate's purple-bordered toga
+Colours and clothes
+People bow, until a real magistrate fines you. You are not even a citizen.
+Borrow two warships for Sextus's boat race
+Hās nāvēs mūtuās sūmimus!
+Marines chase you around the harbour at Misenum. You keep the ships, and they matter later.
+Paint a joke election notice
+Accusative + O·V·F
+The candidate's supporters come looking for you. Real Pompeians did this; see the Vatia notices in section VIII.
+Cheat at dice in Salvius's tavern
+Numbers; Exsī! (“I'm out!”)
+A brawl, then the landlord: Ītis forās, rixātis!
+Relieve yourself under a painted snake and cacātor, cavē malum
+Negative imperatives
+A day of bad luck.
+Let the marine beat the gardener
+Say nothing in s3_miles
+You get Lucius back sooner. The gardener remembers. Infamy +10.
+Insult a gladiator
+Vocative insults
+He challenges you. Lose, and you wake up at the doctor's.
+V
+The learning loop
+This is the part to copy most closely. Every rule below was checked in Nǐ Hǎo's code, mainly dialogue/encounterScene.js and lexicon/lexicon.js.
+Milō
+Lucius's host
+PATIENTIA
+
+80
+Tū
+{NAME} · Domus Milōnis
+FIDŪCIA
+
+0
+MILŌ
+Quis es? Quid vīs?
+Tell him who you are.
+1
+{NAME} sum.
+2
+Asinus sum.
+3
+Milō sum.
+MILŌ
+Nōndum.
+“Not yet.”
+H HINT
+T TRANSLATE
+L LISTEN AGAIN
+M MACRONS
+ESC LEAVE
+The player chose “I am a donkey”. Milo loses 20 Patience and answers “Not yet.” Underlines show each word's state: ochre is Discovered, blue is Practiced, red is Mastered.
+How Nǐ Hǎo does it KEPT
+		Unknown
+		seen, heard or tapped
+		Discovered
+		used right in a task, or 2 right trainer answers
+		Practiced
+		used in 2 tasks finished with no hints
+		Mastered
+	•	A task is a graph of nodes. Each node has one line from the other person and one step for you. A right answer marks that node's words Practiced and adds them to the task's “used” list.
+	•	A wrong answer costs 20 Patience out of 100 and shows that option's own reaction. At 0 the task fails, and you can retry.
+	•	A right answer adds 16 Confidence.
+	•	H Hint, T Translate, and revealing the text of a listen-only line each add 1 to the hint count. Tapping a word to see its meaning does not.
+	•	The run is clean when the task succeeds with 0 hints. A clean run adds 1 to every used word's clean count, and at 2 the word is Mastered (MASTERY_CLEAN_RUNS = 2).
+	•	Stars: 3 with no hints and no mistakes, 2 with at most 2 of them together, otherwise 1. Finished tasks can be replayed for practice.
+	•	The trainer can make a word Practiced (2 right answers) but never Mastered.
+Changes
+CHANGE First-try credit. In Nǐ Hǎo, mistakes do not spoil a clean run, so a player who guesses through a three-option choice still earns Mastery for its words. Here, a node gives clean credit only if it was answered right on the first try. Mistakes stay cheap, but guessing stops paying.
+CHANGE Latin first, and a lookup costs that word only. Tapping a word shows a Latin explanation first, the way the margins of Ørberg's Familia Romana do: a picture, an opposite, or a simpler word (magnus ↔ parvus). That costs nothing. A second tap shows the English, and then that word gets no clean credit for the rest of the task. The other words still do.
+CHANGE Endings are items too. Each ending is tracked like a word, with the same four states, for example “second declension, accusative singular, -um”. Saying asinum correctly practises the lemma asinus and that ending. The tablet shows paradigm tables that fill in as you master the cells.
+TO TEST Space the second clean run. In Nǐ Hǎo you can master a task's words by replaying it twice in a row. Count a second clean run only if it comes from a different task or on a later day.
+KEPT, MADE A RULE Every wrong answer is a joke. Every choice has two or three wrong options, and each has its own reaction. Nǐ Hǎo does this well: say “My name is Auntie” to Xiao Li's mother and she says “I'm the auntie here!” Latin makes this easy, because a wrong ending changes who does what. At least one wrong option per choice should be a wrong ending with a funny literal meaning.
+QUESTION
+WRONG ANSWER
+WHAT IT SAYS
+REPLY
+Quis es?
+Asinus sum.
+I am a donkey.
+Nōndum. Not yet.
+Quid vīs?
+Pānis sum.
+I am bread.
+Ita? Tē edam. Really? Then I'll eat you.
+Quid accidit?
+Canem mordeō.
+I am biting the dog. (Right: Canis mē mordet.)
+Tū canem mordēs? Miser canis! You bite the dog? Poor dog!
+Valē!
+Valē, Modestus!
+Nominative where a vocative belongs
+Modeste! Vocātīvus, amīce.
+Quid vīs? (at the auction)
+Asinus emō.
+I, a donkey, am buying.
+Asinus emit? Ostende pecūniam, asine! Show me your money, donkey!
+VI
+Latin systems
+The word list
+About 600 lemmas in four levels, called Gradus I–IV in place of HSK 1–4. The grammar comes in the order of Ørberg's Familia Romana, whose method is close to this game's: you learn from context, and English is a last resort. The words come from the Dickinson College Commentaries Latin Core Vocabulary, about 1,000 of the most common words, released under CC BY-SA. To it we add the words this town needs: garum, thermopōlium, fullōnica, pistrīnum, lapillī, asinus, rosa. Level 0 holds names and places, as in Nǐ Hǎo. Each row gives the dictionary entry, so the game can build every form.
+GRADUS
+STAGE
+FAMILIA ROMANA
+CHAPTERS WHOSE SUBJECT THE STAGE SHARES
+I
+Vēr
+I–VIII
+Dominus et servī, Taberna Rōmāna
+II
+Aestās
+IX–XVI
+Mīles Rōmānus, Annus et mēnsēs, Tempestās
+III
+Autumnus
+XVII–XXV
+Cavē canem, Puer aegrōtus
+IV
+Ultimus diēs
+XXVI–XXXIV
+Perīcula maris, Nāvigāre necesse est, Classis Rōmāna, Dē arte poēticā
+Familia Romana starts in the third person and brings in “I” and “you” later. The game needs them in the first conversation, so in Stage I the player uses sum, es, volō and quaerō as set phrases, the way Nǐ Hǎo treats 听不懂 (“can't understand”) as one item. The ending items for the first and second person open in Stage II. When building the word list, check the grammar of each chapter range against the book.
+The Cambridge Latin Course is also set in Pompeii in AD 79, so classes using it already know the town. We don't borrow its characters. One wall says Caecilius est in hortō.
+Forms and parsing CHANGE
+Chinese words do not change, so Nǐ Hǎo finds them in a line by greedy longest match against the word list. Latin needs a parser instead.
+	•	Generator. From each row, build the full paradigm: five declensions, four conjugations and the mixed -iō verbs, the irregulars (sum, possum, eō, volō, nōlō, mālō, ferō, edō, fīō) and the pronouns.
+	•	Form index. Map each form, without macrons, to every lemma and cell it could be.
+	•	Tokenizer. Split on spaces and punctuation, then split off -que, -ne, -ve, but only when the whole token is not already a word. Otherwise bene, pāne, itaque and quoque would break.
+	•	Ambiguity. volō is “I want” or “I fly”; est is “is” or “eats”; puellae can be genitive, dative, nominative or vocative. When an ambiguous word matters for credit, the node names the reading it means.
+	•	Lint. Nǐ Hǎo's parseTask throws on an unknown word id. Ours also fails the build on any word it cannot parse, any untagged ambiguity in a credited line, and any wrong option without its own reaction.
+Macrons, the new pinyin
+Lines are stored with macrons. A setting hides them, the way Nǐ Hǎo hides pinyin; the switch at the top of this page does the same thing. The trainer's tone drill becomes a vowel-length drill, which matters because length can change meaning: mālum is an apple and malum is trouble, and līber is free while liber is a book.
+Building sentences when word order is free CHANGE
+Nǐ Hǎo's sentence builder compares your tiles to one target order (plus an accept list). Latin needs different rules:
+	•	order: 'free' is the default. It checks that you used the right forms, in any order.
+	•	order: 'fixed' is for set phrases.
+	•	pairs keeps a preposition directly before its noun, as in in viā.
+	•	The distractor tiles are other forms of the same words: Lūcius, Lūcium, Lūciō. This is where case gets learned.
+	•	The first hint removes a wrong-ending tile. The next one makes the next tile you need pulse.
+Steps
+All of Nǐ Hǎo's steps stay: choice, build, select, pay, mappick, menu, shoot, route and none. Some change content: pay uses Roman coins and making change; mappick gives directions by street fountains; menu reads a painted price list; select picks a stop on the travel map; shoot becomes throwing the pilum or playing harpastum. These are new:
+STEP
+WHAT YOU DO
+USED FOR
+HINT
+inflect
+Pick the ending a word needs in its sentence: Dā mihi pān__ → -em, -is, -ī, -e
+Endings practice inside the story
+Removes one wrong ending
+command
+Hear an order and do it: Cōnsiste! Ad dextram! Sedē!
+Fleet drill, steering the donkey, the escape
+Replays slower, then shows the text
+duel
+Your opponent speaks or moves; pick the reply that answers it. Each right pick lands a blow
+Thraso, gladiators, insult battles
+Removes one wrong reply
+dice
+Throw the knucklebones, read the throw, bet
+Salvius's tavern
+None; misses are soft
+inscribe
+Build an inscription from tiles: a “was here”, an election notice, an epitaph, a poem
+Graffiti, notices, Publius
+Pulses the next tile
+sort
+Drag items into named groups
+Psyche's grain, the market
+Places one item
+The trainer
+Same engine as Nǐ Hǎo's lexicon/trainer.js: decks for a smart mix, due words, weak words and each level; 10 cards a session; Leitner boxes; a daily streak.
+MODE
+CARD
+NǏ HǍO MODE
+Chartae
+Flashcards: recall, flip, grade yourself
+flash
+Sēnsus
+Latin → pick the English
+meaning
+Conversiō
+English → pick the Latin
+reverse
+Audītus
+Hear it → pick the Latin, no text
+listen
+Quantitās
+Pick the spelling with the right long vowels
+tones
+Fōrmae
+Pick the right form: “the donkey, as object” → asinum
+new
+Reading real Latin
+Every real text in the game, whether a graffito, a notice or Pliny's letter, has a reading meter: how many of its words you have Discovered, Practiced and Mastered. The last screen of the game is Pliny's letter with that meter.
+The player in Latin grammar
+	•	Gender. The character screen asks for grammatical gender, because adjectives agree: Hispānus sum or Hispāna sum.
+	•	Names. Choose a Roman name from a list, which has a full declension, so people can say Salvē, Marce! Or type your own. A typed name is treated as indeclinable, and lines that need a vocative use amīce or amīca instead.
+	•	Origin. Nǐ Hǎo's country list becomes provinces and lands: Hispānia, Gallia, Britannia, Germānia, Āfrica, Aegyptus, Syria, Achaea, Dācia, Arabia, India and Sērica, the land of silk. Placeholders carry case: {PATRIA.abl} gives ex Hispāniā, and {GENS} gives Hispānus or Hispāna.
+Pronunciation and street Latin
+The voice uses restored classical pronunciation: c is always k, v is w, ae is “eye”, and long vowels are held. Dialogue is written in classical Latin. Real wall texts keep their own spelling (quattus, pereit, rixsatis), and tapping one shows a standard reading and a translation. This is the rule roma-victrix already uses: never invent broken Latin to sound authentic.
+VII
+The world
+Pompeii
+Pompeii was a walled town of about 66 hectares and perhaps 10,000 people. Its streets are paved with Vesuvian lava, with high kerbs, stepping stones and cart ruts. A public fountain stands on many corners. In-game street names are Latin descriptions marked as invented, because most ancient street names are lost.
+PLACE
+WHAT IS THERE
+USED IN
+Sea Gate and river harbour
+The steep ramp up from the boats on the Sarno
+Arrival; boats around the Bay
+Forum
+The basilica and its graffiti; the Temple of Apollo; the Temple of Jupiter, still under repair after the earthquake of 62; the meat and fish market; the official measures table; the town crier
+The Hilaria trial, the auction, the news
+The main street
+Shops, the fullery, taverns, election notices
+Sextus, Hedone, Asellina
+Stabian Baths and the Holconius crossroads
+Baths; the lane of the lupanar
+The stolen tunic; the lupanar
+Theatre quarter
+Large theatre, small covered theatre, gladiators' barracks, Temple of Isis
+The roses, Celadus, the theatre seats
+Amphitheatre and Great Palaestra
+Games, a swimming pool, plane trees, the SATOR square
+Thiasus's show, ball games
+Quarter of the big houses
+The House of the Faun (“HAVE” at the door), the Vettii, the Tragic Poet (“CAVE CANEM”)
+Thiasus's house INVENTED, built from these
+Bakeries
+Donkey mills and ovens
+s2_pistrinum
+Herculaneum Gate and the road of tombs
+Tombs along the road, inns, carts for hire
+Travel north; the horse
+Avus's house INVENTED
+A small atrium house; a shrine with an earthquake relief; the magpie
+Home base
+Milo's house INVENTED
+A moneylender's house; Pamphile's upstairs workroom
+Stage I
+Generated city blocks replace Nǐ Hǎo's generated station streets (world/maps/streetGen.js). Each block has a row of shops with upper rooms, a fountain, one election notice, one graffito, and one local who tells you something true.
+The Bay, in place of the metro
+Nǐ Hǎo's metro has real station sequences, a route planner, fares, and a ride that catches you going the wrong way. The Bay of Naples has roads, carts and boats, and the Romans already drew it like a metro map: the Tabula Peutingeriana is a long schematic strip of roads, drawn in red, with towns and distances. The travel map uses that style. Fares are in asses. Get on the wrong boat and you land on Capri.
+A schematic strip in the style of the Tabula Peutingeriana. The coast road runs from Misenum through Baiae, Puteoli, Neapolis, Herculaneum, Oplontis, Pompeii and Stabiae to Surrentum. A branch goes from Baiae to Lake Avernus and Cumae. An inland road goes from Pompeii to Nuceria, Salernum and Paestum. Vesuvius stands above Herculaneum and Pompeii. Boat lanes run from Pompeii's harbour to Misenum, Puteoli, Neapolis, Surrentum and Capreae.
+Mīsēnum
+Baiae
+Puteolī
+Neāpolis
+Herculāneum
+Oplontis
+Pompēiī
+Stabiae
+Surrentum
+Lacus Avernus
+the way down
+Cūmae
+the Sibyl
+Vesuvius
+Nūceria
+Salernum
+Paestum
+roses, twice a year
+Capreae
+Sinus Cūmānus
+the Bay of Naples
+road
+boat
+Schematic, not to scale. Mileages come from the Tabula Peutingeriana where it gives them, and from modern measurement otherwise.
+Time and the date
+Daylight is divided into twelve hōrae, so an hour is longer in June than in October. The clock shows hōra I–XII by day and the four watches by night. Dates use Kalends, Nones and Ides.
+WHICH 24TH?
+The manuscripts of Pliny's letter give the ninth day before the Kalends of September, 24 August. A charcoal inscription found at Pompeii in 2018 is dated the sixteenth day before the Kalends of November, 17 October, and the autumn fruit and lit braziers in the ruins agree with an autumn date. The game uses a.d. IX Kal. Nov., 24 October. Both dates are “the ninth day before the Kalends”, and only the month differs. One constant switches it.
+Money
+Prices are stored as whole asses. The purse shows coins.
+COIN
+METAL
+VALUE IN ASSES
+FOR EXAMPLE
+as
+copper
+1
+A cup of Hedone's house wine
+dupondius
+brass
+2
+Her better wine
+sēstertius
+brass
+4
+Her Falernian; prices on notices, written HS
+dēnārius
+silver
+16
+Larger purchases
+aureus
+gold
+400
+Rent; Thiasus's price for his star donkey
+VIII
+The donkey and collections
+Lucius the donkey
+Nǐ Hǎo's kittens (story/cats.js) have food, happiness and health that change with play time, and the grandfather looks after them when you are away. The donkey uses the same model, with these differences:
+	•	He follows you through streets, gates and boats with the follower code in world/companion.js.
+	•	He hates hay, loves pastries, and carries your things.
+	•	He understands Latin. You steer him with command steps, and a wrong command makes him do the wrong thing, usually in public.
+	•	He answers yes or no with a nod or a shake. Otherwise he says only “Ō!”
+	•	He cannot eat roses early. In the novel Lucius is afraid of being burned as a sorcerer if he turns human in public. Whenever he gets close to roses, Photis stops him: Nōn hīc! Tē necābunt! (“Not here! They'll kill you!”)
+	•	When an owner has him, he waits at that owner's map. The tablet's donkey app shows his last known place.
+Pliny's notebook
+The Pokédex. Pliny gives it to you in Stage III and wants entries on animals, plants and stones, including his own odd claims, which he would like you to check. Each entry has a line of the Natural History in simplified Latin, the original, and where you saw the thing.
+ENTRY
+WHAT PLINY SAYS
+WHERE YOU FIND IT
+asinus
+Poppaea bathed in the milk of 500 she-asses (11.238)
+Lucius. “He's male.”
+pīca
+Magpies love words, and can die if they fail to learn a hard one (10.118)
+Cicerō
+rhododaphnē
+Oleander is poison to donkeys, goats and sheep (24.90)
+The road back from Paestum
+delphīnus
+A dolphin in the Lucrine lake carried a boy to school from Baiae to Puteoli (9.25)
+Baiae
+purpura
+Double-dyed Tyrian purple once cost 1,000 denarii a pound (9.137)
+The dyer
+cochlea
+The first snail farms (9.173)
+The market
+garum
+Almost no liquid costs more except perfume (31.93)
+Scaurus's shop
+sulpur
+Sulphur from the hills near Puteoli (35.174)
+Puteoli
+elephantus
+Elephants worship the moon (8.1)
+Pliny would like you to check
+basiliscus
+It kills with its breath; a weasel can kill it (8.78–79)
+Pliny would like you to try
+pūmex
+Pumice, used for smoothing (36.154)
+24 October
+Parietēs: the walls
+Real wall texts, collected as you read them. Each has its original spelling, a standard reading, a translation, a location and a source. CIL IV numbers here are from memory, except the two that roma-victrix already checked against the Ancient Graffiti Project. Check every one before it ships.
+TEXT
+TRANSLATION
+SOURCE
+Admiror, o paries, te non cecidisse ruinis, qui tot scriptorum taedia sustineas.
+I'm amazed, wall, that you haven't fallen down, holding up the boring words of so many writers.
+CIL IV 1904, found in several places
+Hedone dicit: assibus hic bibitur; dipundium si dederis, meliora bibes; quattus si dederis, vina Falerna bibes.
+Hedone says: you can drink here for an as. Pay two and you'll drink better. Pay four and you'll drink Falernian.
+CIL IV 1679
+Insula Arriana Polliana Cn. Allei Nigidi Mai locantur ex k. Iulis primis tabernae cum pergulis suis et cenacula equestria et domus. Conductor convenito Primum Cn. Allei Nigidi Mai ser.
+For rent from 1 July in the Arriana Polliana block of Gnaeus Alleius Nigidius Maius: shops with their upper rooms, fine flats and a house. Renters, see Primus, his slave.
+CIL IV 138
+Urna aenia pereit de taberna. Seiquis rettulerit, dabuntur HS LXV.
+A bronze pot has gone missing from the shop. Whoever brings it back gets 65 sesterces.
+CIL IV 64
+M. Cerrinium Vatiam aed. o. v. f. seribibi universi rogant.
+All the late drinkers ask you to elect Marcus Cerrinius Vatia aedile. (Another notice has the petty thieves backing him.)
+CIL IV 581, 576
+Fullones ululamque cano, non arma virumq.
+I sing of fullers and an owl, not arms and the man.
+CIL IV 9131, at a fullery
+Quisquis amat valeat, pereat qui nescit amare; bis tanti pereat quisquis amare vetat.
+Good luck to lovers. Death to anyone who can't love, and double death to anyone who forbids it.
+CIL IV 4091
+Amantis ut apis vita mellita exigunt. / Velle.
+Lovers live sweetly, like bees. / If only!
+CIL IV 8408a–b, AGP-EDR175601 CHECKED
+Suspirium puellarum Celadus thraex.
+Celadus the Thracian, who makes the girls sigh.
+CIL IV 4342
+Miximus in lecto. Fateor, peccavimus, hospes. Si dices quare: nulla matella fuit.
+We wet the bed. I admit it, host, we did wrong. If you ask why: there was no chamber pot.
+CIL IV 4957, at an inn
+Successus textor amat coponiaes ancilla nomine Hiredem, quae quidem illum non curat.
+Successus the weaver loves the innkeeper's maid, Iris, who doesn't care about him at all. (A rival answers on the same wall.)
+CIL IV 8258–8259
+C. Pumidius Dipilus heic fuit a.d. V nonas Octobreis M. Lepid. Q. Catul. cos.
+Gaius Pumidius Dipilus was here, 3 October 78 BC.
+CIL IV 1842
+SATOR AREPO TENET OPERA ROTAS
+A word square that reads the same four ways. Nobody knows what Arepo means.
+CIL IV 8623
+Itis foras rixsatis.
+Get out if you're going to fight! (The landlord, in a painted dice fight.)
+CIL IV 3494, the tavern of Salvius
+Apollinaris, medicus Titi imp., hic cacavit bene.
+Apollinaris, doctor to the emperor Titus, had a good crap here.
+CIL IV 10619, Herculaneum, AGP-EDR073355 CHECKED
+Cave canem. / Salve lucru.
+Beware of the dog. / Welcome, profit!
+Doorway mosaics, House of the Tragic Poet and House of Siricus
+Three explicit rows are hidden. Turn on Vulgāria at the top of the page to show them.
+Ēventa
+The Forrest Gump cards from section III, collected for the end credits.
+IX
+The last day
+Most of Pompeii's people seem to have got away. About 1,150 victims have been found in the excavated two-thirds of the town, out of perhaps 10,000 people, and historians have traced Pompeian family names to Neapolis, Puteoli and other towns after 79. In this game, the reason so many got out is you. Nǐ Hǎo ends with a gate change announced only in Mandarin. This game ends with a rescue run in Latin.
+The accidental fleet
+All through Stages II and III, quests that seem to have nothing to do with each other bring boats to Pompeii's harbour for 24 October. Nobody connects them until the harbour master, Gāvius, complains at breakfast: Nāvēs, nāvēs, nāvēs! Ubi meam pōnam? (“Boats, boats, boats! Where do I put mine?”). The first quest is required, so every player has a fleet. Each optional one makes it bigger.
+QUEST
+WHY ITS BOATS ARE IN POMPEII ON THE 24TH
+ADDS
+Dō ut dēs
+Stage III, required
+Mithras's price for blessing the roses: boats for the ship procession at Isis's autumn festival. They come early for the rehearsal.
+30 boats
+Phasēlus ille
+Publius
+Publius has hired every pleasure boat he can find for a serenade under Rectina's villa that evening.
+12 boats, and Rectina
+Scombrī
+Scaurus
+You wrote the contracts that book every fishing boat for Scaurus's great mackerel run.
+20 fishing boats
+Rēgāta
+Sextus, mischief
+Sextus bet the Nucerians a boat race on the Sarno, and you “borrowed” two warships from Misenum for it.
+2 warships
+Spectātōrēs
+Thiasus
+Boats bring the audience from Puteoli and Neapolis for the donkey show on the 25th.
+15 boats
+Falernum
+Hedone
+A barge of Falernian for the festival.
+1 barge
+Fēriae
+Celadus
+The striking gladiators won a holiday on Capri, and their boats are waiting.
+3 boats, and rowers
+The warning run
+	•	It starts when the cloud goes up. Before that, nobody believes you. Try it in Stage III: Mōns ārdēbit! (“The mountain will burn!”) Et ego sum Iuppiter. (“And I'm Jupiter.”) A few people listen anyway, and they count.
+	•	The town is split into streets. Each Roman hour the pumice gets deeper, some streets close, and the sky gets darker, so you choose your route.
+	•	Number matters. Shout Fugite! to a crowd and the crowd runs. Shout Fuge! and one man runs while everyone else watches him go.
+	•	The destination matters. Ad nāvēs! sends people to the harbour, the fastest way out while there are boats. Ad portam Nūcerīnam! sends them out by road, which also counts.
+	•	Cicerō the magpie picks up your shout and spreads it to the next streets. Pliny says magpies love words, and this one has finally found one.
+	•	Everyone ties a pillow to their head with a cloth, as Pliny's party did at Stabiae. It is the funniest detail in Pliny's letter, and it is real.
+The stubborn ones
+Short encounters where the right Latin, usually a subjunctive, gets someone moving.
+WHO
+THE PROBLEM
+WHAT WORKS
+Milo
+He will not leave without his money chest. At the boat, the boatman says Aut tū aut arca! (“You or the chest!”)
+Pecūnia nōn natat. Money does not swim.
+Modestus the baker
+His bread is still in the oven.
+Pānēs manēbunt; tū venī! (“The loaves stay; you come!”) He leaves 81 loaves behind, the ones archaeologists found.
+Thiasus
+He will not go without his star donkey.
+Explain that the donkey is now a man. He brings Lucius anyway.
+The fullers
+They insist on bringing their urine pots.
+Let them. Pecūnia nōn olet.
+Pamphile
+She refuses to be seen running.
+She doesn't run. She turns into an owl and flies to Surrentum.
+Avus
+An old soldier does not run.
+Ōrō tē ut veniās. It works after you listen to his three best stories.
+The sea and the count
+The boats leave from the Sarno harbour in the first hours, before pumice fills the shore, and sail south for Surrentum. Offshore you pass Pliny's warships going the other way to help. He waves, still dictating to his secretary, and sails on toward Stabiae. Night falls early. The boats light lamps, and Publius finally sings.
+At dawn on the beach at Surrentum, Gāvius counts everyone off the boats and paints the total in Roman numerals: servātī, the saved. Every ending is happy. A bigger count means a bigger party on the beach and more familiar faces in the epilogue. The main cast always gets out.
+What really happened
+WHEN
+WHAT HAPPENED (PLINY THE YOUNGER, LETTERS 6.16)
+IN THE GAME
+24 Oct., about the seventh hour
+A cloud like an umbrella pine rises from the mountain. At Misenum, Pliny's sister points it out (6.16.4–5).
+s4_nubes
+Afternoon
+Rectina's note reaches Pliny. He turns his trip into a rescue and launches the quadriremes (6.16.8–9).
+You pass his ships at sea
+Afternoon to night
+Pumice falls on Pompeii, nearly three metres in all. Roofs give way under it.
+The warning run; streets close as it deepens
+Evening
+Pliny lands at Stabiae, bathes, dines and sleeps at Pomponianus's villa (6.16.12–13).
+Offscreen
+Night
+The first surges reach Herculaneum.
+You are at sea, heading south
+25 Oct., around dawn
+The surges reach Pompeii. On the shore at Stabiae, Pliny dies (6.16.18–20).
+The count on the beach at Surrentum
+Two days later
+His body is found, looking “more like a man asleep than dead” (6.16.20).
+The epilogue
+Tone
+	•	Nobody dies on screen, and there are no body casts.
+	•	The jokes stay, but they are about the people, never about the disaster.
+	•	Pliny's death happens offscreen. In the epilogue his nephew tells it gently: his uncle went to help people, and that night he slept so soundly that the household could hear him snoring (6.16.13).
+The last reading
+In the epilogue at Misenum, you give Pliny's notebook to his nephew, who stayed home reading Livy while the ground shook (6.20.5). Then the game shows a passage of the letter, every word tappable, with the reading meter:
+Cervīcālia capitibus imposita linteīs cōnstringunt; id mūnīmentum adversus incidentia fuit. Iam diēs alibī, illīc nox omnibus noctibus nigrior dēnsiorque; quam tamen facēs multae variaque lūmina solvēbant.
+They put pillows on their heads and tied them on with cloths, as protection against falling stones. It was day elsewhere by now. There it was night, blacker and thicker than any night, though many torches and lamps of every kind relieved it. (Letters 6.16.16–17)
+X
+Engine
+Nǐ Hǎo is plain ES modules on a 2D canvas, with no build step and no libraries. Its own comments are clear and its data formats are simple, so following its architecture is the fastest path. This section maps every system, from its source as served on 5 October 2026.
+REUSING ITS CODE
+The author has said code reuse is fine, in your Reddit conversation in October 2026. Ask them to put that in writing, ideally as a license file in their code, and credit them in the game. With that, the plan is to fork their code rather than rewrite it.
+SYSTEM
+HOW NǏ HǍO DOES IT
+SALVĒTE, POMPĒIĪ
+Boot and loop
+main.js wires the event bus, input, scene router, renderer, saves, audio, speech, lexicon, transitions, world, HUD and touch controls. The frame time is capped at 0.05 s. It autosaves every 15 s and when the tab is hidden.
+Same.
+Scenes
+core/sceneRouter.js: a stack. The top scene updates. Drawing starts from the highest opaque scene, so the phone sits over a frozen world.
+Same.
+State
+core/gameState.js: one JSON object with profile, position, flags, items, money, transit card, trip, ride, lexicon, settings and stats. migrateState fills in new keys. Saved in localStorage, with JSON export and import.
+Same. The card, trip and ride become one journey. Add the donkey, fame, infamy, endings, notebook, walls, cards and the Roman date.
+Quests
+Q(level, id, who, title, steps, {stage, unlock, optional}). Each step is a flag test, so quests store nothing. A stage ends when all its required quests are done.
+Same, plus quests that can finish by more than one route.
+Tasks
+dialogue/tasks/*.js: a graph of nodes {say, mood, listen, task, step, next}. parseTask checks the graph and lists the words each node trains.
+Same shape. Lines become [Latin, English]. A task may define named outcomes.
+Steps
+choice, build, select, pay, mappick, menu, shoot, route, none. Each returns {el, hint(), onKey(e), update?(dt)} and reports with ctx.answer({correct, react, playerLine, soft}).
+All kept. Add inflect, command, duel, dice, inscribe and sort. Answers may carry an outcome.
+Encounters
+dialogue/encounterScene.js: Patience 100, minus 20 a mistake; Confidence plus 16 a right answer; Patience 0 fails; stars from hints and mistakes.
+Same numbers to start. Meters read PATIENTIA and FIDŪCIA.
+Lexicon
+lexicon/hskData.js rows [id, hanzi, pinyin, en, level, category, example]. lexicon.js splits text by longest match. Word states run on a small transition table.
+Rows become lemmas with dictionary entries. Splitting becomes parsing (section VI). Endings get the same states.
+Word popover
+dialogue/hanziText.js: tap a word to see pinyin, meaning, level and state. Free.
+First tap: a Latin explanation, free. Second tap: lemma, meaning and parse, “asinum: asinus, -ī m., accusative singular”, which marks the word as looked up (section V).
+Trainer
+lexicon/trainer.js: five modes, decks, 10 cards a session, Leitner boxes, a day streak.
+Six modes (section VI).
+Maps
+world/maps/*.js: a grid of tile letters painted with createGrid, props, NPCs with async talk(api, world, npc), warps, things to examine, and onEnter. streetGen.js builds a 40×28 street for every station without a hand-made map.
+Same. The street generator becomes a city-block generator.
+Script API
+say, choose, wait, toast, announce, flag, has, encounter, openPhone, stageComplete, metroMap, warp, card, loadMap, sfx, player
+Same, plus chase, fine, outcome, tremor. metroMap becomes the travel map.
+Transit
+metro/*: real station sequences for six lines and the Maglev, routes with transfers, fares by distance, walkable stations, rides with announcements. The wrong direction is caught at the doors.
+Roads and sea lanes, carts and boats, fares in asses. The wrong boat goes to Capri.
+Followers
+world/companion.js: who follows you is worked out from flags.
+Same: Lucius as a donkey and as a man, Photis, Avus, Sextus.
+Pets
+story/cats.js: food, happiness and health over play time.
+The donkey (section VIII).
+Profile
+story/profile.js: name, country and look, with placeholders like {NAME} and {C}.
+Adds grammatical gender, and placeholders that carry case.
+Voice
+audio/speech.js: recorded clips first (made with macOS voices), then the browser's Chinese voice, then a synth driven by the tones.
+Your studio's takes, then text (section XI).
+Music and sound
+audio/music.js and sfx.js: generated chiptune from chord loops and seeded melodies; every effect synthesized, including a train rumble.
+Same engine with Roman scales and timbres. The rumble becomes the earthquake.
+Art
+assets/*: a painter, 16×16 tiles that carry their gameplay properties, 16×32 characters built from parts, 64×64 portraits with four expressions.
+Same, with new palettes and parts (section XII).
+Title
+ui/titleScene.js: the Bund at night, drawn by the world renderer; character creation; a red seal stamps down.
+The Forum at dusk under Vesuvius; the title is painted on like an election notice.
+Settings
+Pinyin, music, sound, voice speed, speak tiles, zoom, touch controls, interface size.
+Macrons, case colours (they count as a hint), voice speed, speak tiles, zoom, touch, size, Vulgāria.
+A task file
+Stage I, Milo's door, in the same shape as Nǐ Hǎo's familyDinner.js. It shows a choice with joke answers, a build step with wrong-case tiles, a listen-only line, and a bad-idea button.
+// Gradus I · Milo's door: say who you are, ask for Lucius, pay the miser.
+export default {
+  id: 'milo_door',
+  title: 'Domus Milōnis',
+  npc: 'milo',
+  npcName: { la: 'Milō', en: 'Milo · Lucius’s host' },
+  backdrop: 'atrium',
+  start: 'quis',
+  reward: { flag: 'metMilo', toast: { icon: 'door', text: 'Lūcium invēnistī!' } },
+  outcomes: {
+    pushedIn: { flag: 'pushedPastMilo', infamia: 5, script: 'miloShouts' },
+  },
+  nodes: {
+    quis: {
+      say: ['Quis es? Quid vīs?', 'Who are you? What do you want?'],
+      task: 'Tell him who you are.',
+      step: { type: 'choice', options: [
+        { la: '{NAME} sum.', en: 'I am {NAME}.', correct: true },
+        { la: 'Asinus sum.', en: 'I am a donkey.', react: ['Nōndum.', 'Not yet.'] },
+        { la: 'Milō sum.', en: 'I am Milo.', react: ['Nōn es! Ego Milō sum!', 'You are not! I am Milo!'] },
+      ] },
+      next: 'quem',
+    },
+    quem: {
+      say: ['Quem quaeris?', 'Who are you looking for?'],
+      task: 'Lucius is the one being looked for, so he takes the accusative.',
+      step: {
+        type: 'build',
+        target: ['Lūcium', 'quaerō'],
+        distractors: ['Lūcius', 'Lūciō', 'quaeris'],
+        order: 'free',
+        en: 'I am looking for Lucius.',
+        reacts: { 'Lūcius': ['Lūcius quaerit? Lūcius dormit.', 'Lucius is looking? Lucius is asleep.'] },
+      },
+      next: 'oleum',
+    },
+    oleum: {
+      say: ['Hīc habitat. Sed oleum nōn grātuītum est. Ūnus as!', 'He lives here. But lamp oil isn’t free. One as!'],
+      listen: true,
+      task: 'Pay for the lamp oil.',
+      step: {
+        type: 'pay', price: 1, words: ['unus', 'as'],
+        alt: [{ la: 'Nōn solvō. Intrō!', en: 'I’m not paying. I’m going in!', outcome: 'pushedIn' }],
+      },
+      next: 'end',
+    },
+  },
+};
+Word list rows and parsing
+// [id, lemma, dictionary entry, paradigm, English, level, category, example?]
+['asinus', 'asinus', 'asinus, -ī m.', 'n2', 'donkey', 1, 'animal', ['Lūcius asinus est.', 'Lucius is a donkey.']],
+['rosa', 'rosa', 'rosa, -ae f.', 'n1', 'rose', 1, 'plant'],
+['quaero', 'quaerō', 'quaerō, -ere, quaesīvī, quaesītum', 'v3', 'look for; ask', 1, 'verb'],
+['volo_velle', 'volō', 'volō, velle, voluī', 'irr', 'want', 1, 'verb'],
+['volo_volare', 'volō', 'volō, -āre, -āvī, -ātum', 'v1', 'fly', 3, 'verb'],
+
+lexicon.parse('asinum');   // [{ id: 'asinus', cell: 'n2.acc.sg' }]
+lexicon.parse('volō');     // two readings: the node must name one in `readings`
+lexicon.parse('rosāque');  // rosā (ablative) + -que
+State and constants
+// New keys on top of Nǐ Hǎo's state (card, trip and ride removed).
+money: 20,                   // in asses
+journey: null,               // { from, to, by: 'pedes' | 'cisium' | 'navis' }
+date: { day: 64, hora: 3 },  // day of the year (64 = 5 March), Roman hour
+asinus: null,                // { where, full, happy, health, tricks }
+forms: {},                   // ending records, same shape as lexicon records
+fama: 0, infamia: 0,
+notebook: {}, walls: {}, eventa: {},
+
+// config.js: Nǐ Hǎo's numbers, unchanged to start
+export const MASTERY_CLEAN_RUNS = 2;
+export const PATIENCE_MAX = 100;
+export const PATIENCE_PENALTY = 20;
+export const CONFIDENCE_GAIN = 16;
+export const SRS_MINUTES = [1, 10, 1440, 4320, 10080, 23040];
+export const ERUPTION = { month: 10, day: 24, hora: 7 };  // month: 8 for the August date
+XI
+Voice and sound
+Text comes first. Every line works without audio. Nǐ Hǎo already handles a missing voice: a listen-only line shows its text when no voice is available. We keep that behaviour.
+Your studio
+roma-victrix's voice-studio.html records takes per line. Each take is keyed by line id, voice (male or female) and language, and is versioned by a hash of the Latin and English text. Editing a line marks its old takes “script review needed”. A session exports as JSON with the audio inside. The plan:
+	1	A script, tools/voice-lines.mjs, walks every task and map and writes the line catalogue in the studio's shape: {id, role, mood, la, en, version, context}. Ids look like task.milo_door.quis.
+	2	Copy the studio into the new project and point it at that catalogue. It is your code, so copying is fine.
+	3	A second script, tools/import-voices.mjs, turns an exported session into audio files and a manifest.json. The game plays a take only if its version matches the current text, the same check the studio makes.
+	4	Lines with {NAME} are recorded without the name, as Nǐ Hǎo does. Lines with gendered words get two catalogue entries.
+What to record first
+	1	The donkey's “Ō!”, in several moods.
+	2	Listen-only lines, because they cannot work as designed without audio.
+	3	The town crier's news.
+	4	The shouts of the last day, Fugite! Ad nāvēs!, in many voices, so the streets sound full.
+	5	The 600 words of the word list. They play on every tap and tile, so they give the most value per minute.
+	6	Avus and Pliny.
+You record the men and your wife records the women, in the studio's male and female slots. A synthesized fallback for missing words is possible, because Latin spelling is regular, but it is optional and needs a listening test first.
+Music and effects
+The music engine stays: chord loops and seeded melodies that repeat every eight bars. The scales change from pentatonic to Dorian and Phrygian, and the timbres to reed pipe, lyre, frame drum and finger cymbals. Themes: the Forum, a tavern, the gladiators' barracks, the sea, an encounter, and a low drone for the last day. All effects stay synthesized: coins, wooden shutters, fountains, cart wheels on stone, a magpie, a braying donkey, the crowd at the games. Nǐ Hǎo's train rumble becomes the earthquake.
+XII
+Art
+Everything is still made in code with Nǐ Hǎo's pipeline. roma-victrix's painted style stays with that game; this one is pixel art.
+	•	Palette. Pompeian pigments: cinnabar and red ochre, yellow ochre, Egyptian blue, green earth, carbon black and lime white. Streets are grey lava stone.
+	•	Tiles. Paving with stepping stones and ruts, kerbs, fountains with carved faces, brick and stone walls, painted plaster in Fourth-Style panels, shop counters with sunken jars, wooden shutters, atrium pools, garden courts, mosaics, house shrines and tombs. Walls carry readable notices and graffiti.
+	•	Props. Amphorae, storage jars, millstones, ovens, looms, fullers' tubs, strigils, oil lamps, braziers, dining couches, statues and altars.
+	•	People. Tunics with stripes by rank, togas for citizens only, the palla and stola, tall Flavian curls for rich women, marines, gladiators of each type, priests of Isis in linen. Enslaved people dress like everyone else; the Romans once considered a distinctive dress and decided against it, so slaves would not count how many they were (Seneca, On Mercy 1.24).
+	•	Lucius. A donkey sprite at 32×32 with four directions, garland and pastry variants, and transformation frames both ways. Pamphile gets an owl transformation.
+	•	Vesuvius. Visible from every outdoor map, green with vines until Stage IV. On the last day: a darkening sky, falling pumice, a pumice layer that thickens on the ground tiles, lamplight, ash haze, screen shake, and townspeople with pillows tied to their heads.
+	•	Boats. Fishing boats, pleasure boats with awnings, a wine barge and two warships, all crowded into the harbour on the last day. Each has its owner and its silly reason for being there.
+	•	The tablet. The phone becomes a wax tablet, opened with Tab or M. Its apps: Verba (words), Exercitātiō (trainer), Epistulae (letters), Negōtia (quests), Asinus (the donkey), Iter (travel), Plīnius (the notebook), Parietēs (the walls) and Optiōnēs (settings).
+XIII
+Content rules
+Evidence
+	•	The roma-victrix rule applies: keep attested text, standard reading, translation and newly written lines apart, and label which is which.
+	•	Every CIL number is checked against the Ancient Graffiti Project or the Epigraphik-Datenbank Clauss–Slaby before it ships.
+	•	Every historical fact a quest uses carries a source in the data. After the quest, the game shows it as a short Vērum est (“It's true”) note, the way Nǐ Hǎo's locals each tell you something true.
+	•	Invented people, places and lines are marked invented in the data.
+Apuleius's dark side becomes comedy
+We keep the novel's shape: the curiosity, the transformation, the robbers, the fake priests, the mill, the soldier, the cooks, Cupid and Psyche, and the kindness of Isis at the end. Everything dark is turned into comedy.
+IN THE NOVEL
+IN THE GAME
+The robbers are brutal killers.
+They are hopeless and sentimental. They argue about grammar and cry at the Cupid and Psyche story.
+Charite's story ends in murder and revenge.
+She marries Tlepolemus, and you are a witness at the wedding.
+A boy tortures the donkey.
+A boy dresses Lucius up in hats and sells rides on him.
+The begging priests cheat and abuse their followers.
+They are cheerful con men with one oracle for every question.
+The baker's wife hides her lover, and the baker's revenge is sexual.
+The lover hides under a kneading trough, Lucius steps on his fingers, and the baker makes him turn the mill for a day.
+A soldier beats a gardener.
+A loud soldier who swings and keeps missing, while you translate.
+Lucius is to mate with a condemned woman in the arena.
+Thiasus casts Lucius as the dancing star of a pantomime, The Judgment of Paris.
+Owners beat the donkey.
+Slapstick. Lucius kicks back, and owners slip in what he leaves behind.
+People and suffering
+	•	Slavery. Pompeii was full of enslaved people. They are characters with names and goals, such as Photis and Primus, and some quests help them toward freedom. The player never buys or owns a person.
+	•	Sex work. The lupanar is a real building, and the joke is on the player, who cannot pay. No explicit images. Explicit wall texts appear only with Vulgāria on.
+	•	Death. Nobody dies on screen. The last day is about the people who got away (section IX).
+How vulgar
+Three settings. Default is a bit vulgar: insults, toilet jokes, the Apollinaris graffito, and a magpie that swears mildly. Vulgāria adds the sexually explicit graffiti and the magpie's full vocabulary. Schola removes the crude jokes too, so teachers can use the game in class; there the magpie only says Cavē!
+XIV
+Build plan
+STEP
+WORK
+DONE WHEN
+0
+Get the author's permission in writing. Fork Nǐ Hǎo's code. Copy the voice studio.
+The fork runs, with the author credited.
+1
+Strip the fork down to its engine. Remove Shanghai's maps, tasks and words; keep scenes, state, saves, input, renderer, transitions, overworld, encounters and steps.
+You can walk a test map and finish a test task.
+2
+Latin core: word list format, paradigm generator, parser, lint, macron setting, and four trainer modes.
+Every form of 120 test lemmas matches a reference table, and lint passes.
+3
+Vertical slice: Stage I from arrival to “Asinus!”, the bakery side quest, one mischief chase, the donkey following you, and 50 recorded lines.
+Three to five Latin learners play it. They understand the Mastery and hint rules, and the case tiles teach case.
+4
+Stages II and III, the new steps, the travel map, the notebook, the walls, the poet's chain.
+Both stages can be finished, and every quest has a source note.
+5
+Stage IV and the epilogue: the accidental fleet, the warning run, the stubborn townspeople, the count, the last reading.
+A full playthrough from title screen to credits.
+6
+Polish: art, music, voices, accessibility, and a review of every Latin line by a Latinist.
+The review is done and every CIL number is checked.
+Tests
+	•	Unit: paradigms against reference tables, the parser on hard cases, the mastery rules including first-try credit and lookups.
+	•	Lint: every task graph, every line parsed, every wrong option with its own reaction, every quest with a source.
+	•	Scripted play: a browser run through the slice that uses the visible controls.
+	•	People: real learners. Script tests cannot tell us whether a joke lands or whether a hint helps.
+XV
+Open questions
+Answered since Draft 1: code reuse is fine, the grammar follows Familia Romana, your wife records the women's lines, and Apuleius's dark side becomes comedy.
+	•	Pliny. Keep his death, offscreen and told gently by his nephew, or let him live in this lighter version? I'd keep it: the letter that closes the game exists because he died.
+	•	The count. Show the number of people saved, in Roman numerals, like a score? I'd show it, and make every ending a happy one.
+	•	Early warnings. Should warnings before the cloud do anything? I'd make them a comic side quest that mostly fails, where a few people listen and count.
+	•	Vulgarity. Is “a bit vulgar” right as the default, with explicit graffiti behind Vulgāria and a clean Schola setting?
+	•	Title. Keep Salvēte, Pompēiī, which is plural because Pompeii is a plural noun? Other options: Asinus Pompēiānus, or simply Ō!
+	•	Date. 24 October or 24 August?
+	•	Citizenship. The player is a non-citizen, which makes the fleet plot work. Should the epilogue skip ahead to AD 105 for the citizenship diploma?
+·
+Sources
+	•	Nǐ Hǎo, Shanghai: the JavaScript modules under /play/src/ and the landing page, read on 5 October 2026.
+	•	roma-victrix: voice-studio.html, src/voice-store.js, src/dialogue.js, and docs/design/09-citizen-voice-and-graffiti.md for the evidence rule and the two checked graffiti.
+	•	Apuleius, Metamorphoses 1–11. Catullus 2, 3, 4, 5, 8, 11, 12, 13, 42, 85. Terence, Phormio and Eunuchus.
+	•	Hans Ørberg, Lingua Latina per se Illustrata, Pars I: Familia Romana.
+	•	Pliny the Elder, Natural History 8.1, 8.78–79, 9.25, 9.137, 9.173, 10.118, 11.238, 18.72, 24.90, 31.93, 35.174, 36.154.
+	•	Pliny the Younger, Letters 3.5, 6.16, 6.20. Suetonius, Vespasian 23, Titus 7. Ovid, Fasti 6.311–318. Seneca, On Mercy 1.24. Plutarch, Crassus 9. Martial 4.44.
+	•	Corpus Inscriptionum Latinarum IV, through the Ancient Graffiti Project (ancientgraffiti.org) and the Epigraphik-Datenbank Clauss–Slaby. Numbers not marked checked are from memory.
+	•	Dickinson College Commentaries, Latin Core Vocabulary (CC BY-SA).

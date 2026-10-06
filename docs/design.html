@@ -1,0 +1,1498 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Salvēte, Pompēiī</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&family=Marcellus+SC&family=Silkscreen&display=swap">
+<style>
+/* Layout: the title is a Fourth-Style wall panel (red frame, ochre line, dark dado);
+   below it, a contents rail and one reading column, like a working document. */
+:root {
+  --plaster: #EDEBE5;   /* page ground: lime plaster */
+  --panel: #F7F6F2;     /* raised panels and tables */
+  --ink: #241D1B;       /* carbon black */
+  --muted: #6B625C;     /* pumice */
+  --rule: #D6D0C6;
+  --cinnabar: #A8232D;  /* Pompeian red: the accent */
+  --ochre: #B5832A;     /* yellow ochre: meters, invented content */
+  --ochre-ink: #85600F;
+  --blue: #2C5F86;      /* Egyptian blue: attested sources */
+  --wash-red: #F4E3E1;
+  --wash-ochre: #F3EAD6;
+  --wash-blue: #E1EAF1;
+  --code: #E6E3DB;
+  --dado: #2A2220;
+  --f-display: "Marcellus SC", "Trajan Pro", "Times New Roman", serif;
+  --f-body: "Gentium Book Plus", "Gentium Plus", Georgia, "Times New Roman", serif;
+  --f-pixel: "Silkscreen", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --f-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --plaster: #171312; --panel: #211B19; --ink: #ECE5DC; --muted: #A69C93; --rule: #3B322E;
+    --cinnabar: #E2585C; --ochre: #D9AE52; --ochre-ink: #E2BE6E; --blue: #86B0D8;
+    --wash-red: #3A1E1F; --wash-ochre: #33291A; --wash-blue: #1C2A36; --code: #2A2320; --dado: #4A1A1C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --plaster: #171312; --panel: #211B19; --ink: #ECE5DC; --muted: #A69C93; --rule: #3B322E;
+  --cinnabar: #E2585C; --ochre: #D9AE52; --ochre-ink: #E2BE6E; --blue: #86B0D8;
+  --wash-red: #3A1E1F; --wash-ochre: #33291A; --wash-blue: #1C2A36; --code: #2A2320; --dado: #4A1A1C;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--plaster);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--f-body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-underline-offset: 2px; }
+a:hover { color: var(--cinnabar); }
+:focus-visible { outline: 2px solid var(--cinnabar); outline-offset: 2px; }
+p { margin: 0 0 1rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.25rem; }
+li { margin-bottom: .35rem; }
+li::marker { color: var(--muted); }
+strong { font-weight: 700; }
+.la { font-style: italic; }
+.up { font-style: normal; }
+.muted { color: var(--muted); }
+.small { font-size: .9rem; }
+code {
+  font-family: var(--f-mono);
+  font-size: .82em;
+  background: var(--code);
+  padding: .08em .32em;
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+}
+kbd {
+  font-family: var(--f-pixel);
+  font-size: .62rem;
+  border: 1px solid var(--muted);
+  border-bottom-width: 2px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  color: var(--ink);
+  background: var(--panel);
+}
+
+/* ---------- title wall ---------- */
+.wall {
+  padding-inline: clamp(16px, 4vw, 40px);
+  padding-block: clamp(16px, 3vw, 32px) 0;
+}
+.panel {
+  max-width: 76rem;
+  margin: 0 auto;
+  background: var(--panel);
+  border: 12px solid var(--cinnabar);
+  position: relative;
+  padding: clamp(24px, 5vw, 60px) clamp(20px, 5vw, 64px) clamp(24px, 4vw, 44px);
+}
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid var(--ochre);
+  pointer-events: none;
+}
+.dado {
+  max-width: 76rem;
+  margin: 0 auto;
+  height: 22px;
+  background: var(--dado);
+  border-top: 3px solid var(--ochre);
+}
+.eyebrow {
+  font-family: var(--f-pixel);
+  font-size: .66rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 1.1rem;
+}
+h1 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 7.5vw, 4.9rem);
+  line-height: 1.02;
+  letter-spacing: .03em;
+  color: var(--cinnabar);
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+.lede {
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  line-height: 1.5;
+  max-width: 44rem;
+  margin: 0 0 1.75rem;
+  text-wrap: pretty;
+}
+.programma {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.5rem;
+  align-items: baseline;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.1rem;
+}
+.programma .paint {
+  font-family: var(--f-display);
+  color: var(--cinnabar);
+  font-size: clamp(1.05rem, 2.6vw, 1.55rem);
+  letter-spacing: .2em;
+  white-space: nowrap;
+}
+.programma .gloss { color: var(--muted); font-size: .95rem; max-width: 36rem; flex: 1 1 18rem; }
+.scope {
+  margin: 1.4rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .9rem;
+  font-family: var(--f-pixel);
+  font-size: .64rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.scope span + span::before { content: "·"; margin-right: .9rem; color: var(--cinnabar); }
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: 1.4rem;
+  align-items: center;
+}
+.switches .note { font-size: .85rem; color: var(--muted); }
+.tg {
+  font-family: var(--f-pixel);
+  font-size: .62rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--plaster);
+  border: 2px solid var(--ink);
+  padding: .45rem .65rem;
+  cursor: pointer;
+  border-radius: 0;
+}
+.tg b { color: var(--cinnabar); font-weight: 400; }
+.tg[aria-pressed="true"] { background: var(--ink); color: var(--plaster); }
+.tg[aria-pressed="true"] b { color: var(--ochre); }
+
+/* ---------- page grid ---------- */
+.page {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding-inline: clamp(16px, 4vw, 40px);
+  padding-block: 2.75rem 5rem;
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  gap: 3.5rem;
+}
+.toc {
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 1.25rem);
+  align-self: start;
+  max-height: calc(100vh - 2.5rem);
+  overflow: auto;
+  font-size: .95rem;
+}
+.toc h2 {
+  font-family: var(--f-pixel);
+  font-size: .64rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 400;
+  margin: 0 0 .75rem;
+}
+.toc ol { list-style: none; padding: 0; margin: 0; display: grid; gap: .1rem; }
+.toc li { margin: 0; }
+.toc a {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  gap: .25rem;
+  padding: .2rem 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.toc a span { font-family: var(--f-display); color: var(--cinnabar); }
+.toc a:hover { color: var(--cinnabar); }
+.doc { min-width: 0; max-width: 47rem; }
+section { scroll-margin-top: 1.5rem; }
+section + section { border-top: 1px solid var(--rule); margin-top: 3.25rem; padding-top: 2.75rem; }
+h2.sec {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+  line-height: 1.15;
+  margin: 0 0 1.25rem;
+  text-wrap: balance;
+  display: flex;
+  gap: .75rem;
+  align-items: baseline;
+}
+h2.sec .num { color: var(--cinnabar); min-width: 2.2ch; }
+h3 {
+  font-family: var(--f-body);
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  margin: 2rem 0 .6rem;
+  text-wrap: balance;
+}
+h4 {
+  font-family: var(--f-pixel);
+  font-weight: 400;
+  font-size: .66rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 1.5rem 0 .5rem;
+}
+@media (max-width: 980px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 2rem 4rem; }
+  .toc { position: static; max-height: none; border: 1px solid var(--rule); padding: 1rem; background: var(--panel); }
+  .toc ol { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+}
+
+/* ---------- tags ---------- */
+.tag {
+  font-family: var(--f-pixel);
+  font-size: .58rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 1px 5px 2px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+  vertical-align: 2px;
+  font-style: normal;
+  font-weight: 400;
+}
+.tag.kept { color: var(--muted); }
+.tag.change { color: var(--cinnabar); background: var(--wash-red); }
+.tag.real { color: var(--blue); background: var(--wash-blue); }
+.tag.invented { color: var(--ochre-ink); background: var(--wash-ochre); }
+.tag.test { color: var(--ink); background: var(--code); }
+
+/* ---------- blocks ---------- */
+.tablewrap {
+  overflow-x: auto;
+  margin: 1.1rem 0 1.5rem;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+}
+table { border-collapse: collapse; width: 100%; font-size: .94rem; line-height: 1.45; }
+th {
+  text-align: left;
+  font-family: var(--f-pixel);
+  font-size: .58rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 400;
+  padding: .65rem .75rem;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: bottom;
+}
+td { padding: .55rem .75rem; border-top: 1px solid var(--rule); vertical-align: top; }
+tr:first-child td { border-top: 0; }
+td.id { font-family: var(--f-mono); font-size: .78rem; color: var(--muted); white-space: nowrap; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.wide { min-width: 40rem; }
+.steps { margin: 0; padding-left: 1rem; }
+.steps li { margin-bottom: .15rem; }
+pre {
+  background: var(--code);
+  border: 1px solid var(--rule);
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  font: .8rem/1.55 var(--f-mono);
+  margin: 1rem 0 1.5rem;
+  tab-size: 2;
+}
+pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+.cmt { color: var(--muted); }
+.callout {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  padding: 1rem 1.15rem;
+  margin: 1.25rem 0 1.5rem;
+}
+.callout > :last-child { margin-bottom: 0; }
+.callout h4 { margin-top: 0; }
+.callout.warn { background: var(--wash-red); border-color: var(--cinnabar); }
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 1.5rem;
+}
+.two > div { background: var(--panel); border: 1px solid var(--rule); padding: 1rem 1.1rem; min-width: 0; }
+.two ul { margin-bottom: 0; }
+@media (max-width: 640px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.decisions { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .35rem 1rem; margin: 0; }
+.decisions dt { font-family: var(--f-pixel); font-size: .6rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding-top: .3rem; }
+.decisions dd { margin: 0; }
+@media (max-width: 520px) { .decisions { grid-template-columns: minmax(0, 1fr); } .decisions dd { margin-bottom: .5rem; } }
+blockquote {
+  margin: 1.25rem 0 1.5rem;
+  padding: 1rem 1.2rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+}
+blockquote p:last-child { margin-bottom: 0; }
+blockquote .la { font-size: 1.12rem; }
+.stagehead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .8rem;
+  align-items: baseline;
+  margin: 2.25rem 0 .6rem;
+}
+.stagehead h3 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 1.5rem; }
+.stagehead .meta { font-family: var(--f-pixel); font-size: .6rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- encounter mock ---------- */
+.enc { margin: 1.5rem 0 .6rem; border: 3px solid var(--ink); background: var(--panel); }
+.enc-top { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); }
+.plate { background: var(--plaster); padding: .7rem .9rem; display: grid; gap: .2rem; min-width: 0; }
+.plate b { font-family: var(--f-display); font-weight: 400; font-size: 1.15rem; }
+.plate small { color: var(--muted); font-size: .82rem; }
+.meter { display: flex; align-items: center; gap: .5rem; font-family: var(--f-pixel); font-size: .56rem; letter-spacing: .06em; color: var(--muted); }
+.meter i { flex: 1; height: 8px; background: var(--rule); position: relative; display: block; }
+.meter i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--v); background: var(--ochre); }
+.meter.conf i::after { background: var(--blue); }
+.meter .n { font-variant-numeric: tabular-nums; min-width: 2.5ch; text-align: right; color: var(--ink); }
+.enc-line { padding: .9rem 1.1rem .3rem; border-top: 3px solid var(--ink); }
+.who { font-family: var(--f-pixel); font-size: .58rem; letter-spacing: .07em; text-transform: uppercase; color: var(--cinnabar); }
+.big { font-size: 1.65rem; line-height: 1.3; margin: .15rem 0 .1rem; font-style: normal; }
+.w { border-bottom: 3px solid transparent; }
+.w.st-d { border-color: var(--ochre); }
+.w.st-p { border-color: var(--blue); }
+.w.st-m { border-color: var(--cinnabar); }
+.w.is-new { position: relative; }
+.w.is-new::after { content: "new"; position: absolute; top: -.55rem; right: -1.6rem; font-family: var(--f-pixel); font-size: .48rem; color: var(--ochre-ink); }
+.enc-task { padding: .2rem 1.1rem .8rem; color: var(--muted); font-size: .95rem; }
+.opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; padding: 0 1.1rem .9rem; }
+.opt { border: 2px solid var(--ink); padding: .45rem .6rem; display: flex; gap: .5rem; align-items: baseline; background: var(--panel); min-width: 0; }
+.opt.wrong { border-color: var(--cinnabar); background: var(--wash-red); }
+.opt .la { font-style: normal; }
+.react { margin: 0 1.1rem .9rem; padding: .55rem .8rem; background: var(--wash-red); border: 1px solid var(--cinnabar); display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: baseline; }
+.react .la { font-style: normal; font-size: 1.15rem; }
+.enc-keys { border-top: 1px solid var(--rule); padding: .55rem 1.1rem; font-family: var(--f-pixel); font-size: .56rem; letter-spacing: .05em; color: var(--muted); display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; text-transform: uppercase; }
+figcaption { font-size: .88rem; color: var(--muted); margin: .4rem 0 1.5rem; }
+@media (max-width: 600px) { .opts, .enc-top { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- word-state machine ---------- */
+.fsm {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: .35rem;
+}
+.fsm li { margin: 0; }
+.fsm .st { border: 2px solid var(--muted); background: var(--panel); padding: .55rem .3rem; text-align: center; font-family: var(--f-display); font-size: .98rem; }
+.fsm .st.d { border-color: var(--ochre); }
+.fsm .st.p { border-color: var(--blue); }
+.fsm .st.m { border-color: var(--cinnabar); color: var(--cinnabar); }
+.fsm .tr { font-size: .78rem; line-height: 1.3; color: var(--muted); text-align: center; }
+.fsm .tr::after { content: "→"; display: block; color: var(--ink); font-size: 1.1rem; line-height: 1; margin-top: .15rem; }
+@media (max-width: 760px) {
+  .fsm { grid-template-columns: minmax(0, 1fr); }
+  .fsm .tr::after { content: "↓"; }
+}
+
+/* ---------- calendar ---------- */
+.cal { list-style: none; padding: 0; margin: 1rem 0 1.5rem; border: 1px solid var(--rule); background: var(--panel); }
+.cal li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: .2rem 1rem; padding: .55rem .8rem; border-top: 1px solid var(--rule); margin: 0; align-items: baseline; }
+.cal li:first-child { border-top: 0; }
+.cal .d { font-family: var(--f-pixel); font-size: .6rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.cal .s { font-family: var(--f-display); color: var(--cinnabar); white-space: nowrap; }
+@media (max-width: 560px) { .cal li { grid-template-columns: minmax(0, 1fr) auto; } .cal .d { grid-column: 1 / -1; } }
+
+/* ---------- bay map ---------- */
+.mapwrap { overflow-x: auto; border: 1px solid var(--rule); background: var(--panel); margin: 1.25rem 0 .5rem; }
+.mapwrap svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.m-sea { fill: var(--wash-blue); }
+.m-road { stroke: var(--cinnabar); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.m-road2 { stroke: var(--cinnabar); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+.m-lane { stroke: var(--blue); stroke-width: 2; stroke-dasharray: 6 6; fill: none; }
+.m-trail { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 2 5; fill: none; stroke-linecap: round; }
+.m-stn { fill: var(--panel); stroke: var(--ink); stroke-width: 2; }
+.m-pom { fill: var(--cinnabar); stroke: var(--ink); stroke-width: 2; }
+.m-port { fill: var(--blue); }
+.m-mtn { fill: var(--rule); stroke: var(--muted); stroke-width: 2; }
+.m-isle { fill: var(--panel); stroke: var(--muted); stroke-width: 2; }
+.m-lbl { font-family: var(--f-body); font-size: 15px; fill: var(--ink); }
+.m-lbl-b { font-family: var(--f-body); font-size: 16px; font-weight: 700; fill: var(--ink); }
+.m-sm { font-family: var(--f-body); font-size: 12px; fill: var(--muted); font-style: italic; }
+.m-title { font-family: var(--f-display); font-size: 20px; fill: var(--cinnabar); letter-spacing: 1px; }
+</style>
+
+<header class="wall">
+  <div class="panel">
+    <p class="eyebrow">Design document · Draft 2 · 5 October 2026 · Working title</p>
+    <h1><span class="la up">Salvēte · Pompēiī</span></h1>
+    <p class="lede">A pixel-art Latin adventure in Pompeii, from March to October AD 79. It runs on the engine and learning loop of <em>Nǐ Hǎo, Shanghai</em>, and its plot comes from Apuleius's comic novel, <em>The Golden Ass</em>.</p>
+    <div class="programma">
+      <span class="paint" aria-label="Lucium asinum o v f">LVCIVM · ASINVM · O · V · F</span>
+      <span class="gloss">“I ask you to make Lucius a donkey.” Pompeii's election notices end in O·V·F, <span class="la">ōrō vōs faciātis</span>, “I ask you to elect him.”</span>
+    </div>
+    <p class="scope"><span>About 600 Latin words</span><span>4 stages</span><span>About 60 quests</span><span>1 donkey</span><span>1 accidental fleet</span><span>1 volcano</span></p>
+    <div class="switches">
+      <button class="tg" id="tg-macrons" type="button" aria-pressed="true">Macrons <b>on</b></button>
+      <button class="tg" id="tg-vulg" type="button" aria-pressed="false">Vulgāria <b>off</b></button>
+      <span class="note">These two switches work like the game's settings. Macrons changes the Latin on this page; Vulgāria shows the explicit graffiti in section VIII.</span>
+    </div>
+  </div>
+  <div class="dado" aria-hidden="true"></div>
+</header>
+
+<div class="page">
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#pitch"><span>I</span>The pitch</a></li>
+      <li><a href="#story"><span>II</span>The story</a></li>
+      <li><a href="#side"><span>III</span>Side lines</a></li>
+      <li><a href="#mischief"><span>IV</span>Mischief</a></li>
+      <li><a href="#loop"><span>V</span>The learning loop</a></li>
+      <li><a href="#latin"><span>VI</span>Latin systems</a></li>
+      <li><a href="#world"><span>VII</span>The world</a></li>
+      <li><a href="#collections"><span>VIII</span>The donkey and collections</a></li>
+      <li><a href="#lastday"><span>IX</span>The last day</a></li>
+      <li><a href="#engine"><span>X</span>Engine</a></li>
+      <li><a href="#voice"><span>XI</span>Voice and sound</a></li>
+      <li><a href="#art"><span>XII</span>Art</a></li>
+      <li><a href="#rules"><span>XIII</span>Content rules</a></li>
+      <li><a href="#plan"><span>XIV</span>Build plan</a></li>
+      <li><a href="#questions"><span>XV</span>Open questions</a></li>
+      <li><a href="#sources"><span>·</span>Sources</a></li>
+    </ol>
+  </nav>
+
+  <main class="doc">
+
+  <!-- ======================================================= I -->
+  <section id="pitch">
+    <h2 class="sec"><span class="num">I</span>The pitch</h2>
+    <p><em>Salvēte, Pompēiī</em> is <em>Nǐ Hǎo, Shanghai</em> moved to Pompeii in AD 79. It keeps that game's engine and its learning loop. You learn words by using them to get things done. Hints are unlimited, but only hint-free runs build Mastery.</p>
+    <p>You arrive in March to live with your grandfather, a retired centurion. Your best friend Lucius is lodging with a miser whose wife is a witch. By the end of the month Lucius has rubbed on the wrong ointment and turned into a donkey, and robbers have driven him off. Eating roses will cure him. For seven months you chase him around the Bay of Naples as he is sold from owner to owner, and you do all of it in Latin. You get him his roses at dawn on 24 October. At about one in the afternoon Vesuvius erupts, and the harbour happens to be full of boats. That is your fault. Now you have a few hours to shout the town into them, in Latin.</p>
+    <p>The game is lighthearted, a bit vulgar, and relaxing to play. Nobody dies on screen. Most of Pompeii's people really did get away, and in this game they got away because of you.</p>
+
+    <div class="callout">
+      <h4>Decided so far</h4>
+      <dl class="decisions">
+        <dt>Setting</dt><dd>Pompeii and the Bay of Naples, March to October AD 79, ending with the eruption.</dd>
+        <dt>Tone</dt><dd>Lighthearted and fun, a bit vulgar, pleasant and relaxing. Apuleius's dark episodes become comedy.</dd>
+        <dt>Main plot</dt><dd>Apuleius, <em>Metamorphoses</em> (<em>The Golden Ass</em>): your best friend is a donkey, and you have to get him back and get him roses.</dd>
+        <dt>Finale</dt><dd>You warn the town in Latin and get people into boats. The boats are there because of earlier quests that seemed to have nothing to do with it.</dd>
+        <dt>Side line</dt><dd>A lovesick poet who follows Catullus's poems like instructions. His “Lesbia” is Rectina, the woman whose letter sent Pliny into the eruption, and his grand gesture puts boats under her villa.</dd>
+        <dt>Engine</dt><dd><em>Nǐ Hǎo, Shanghai</em>'s code, which its author says we may reuse, with the changes marked <span class="tag change">change</span> below.</dd>
+        <dt>Curriculum</dt><dd>The grammar order of Ørberg's <em>Familia Romana</em>. Classes using the Cambridge Latin Course can play it too.</dd>
+        <dt>Voice</dt><dd>Text first. You record the men's lines and your wife the women's, in your voice studio from <code>~/roma-victrix</code>.</dd>
+      </dl>
+    </div>
+
+    <div class="two">
+      <div>
+        <h4>Kept from Nǐ Hǎo</h4>
+        <ul>
+          <li>A Pokémon-style overworld with 16 px tiles and 16×32 characters. Art, music and sound are all made in code.</li>
+          <li>Conversations as “encounters”: the other person's Patience meter, your Confidence meter, a line where every word can be tapped, and one interaction step at a time.</li>
+          <li>Hint and Translate as often as you like. Any use means the run is not clean.</li>
+          <li>Word states Unknown → Discovered → Practiced → Mastered. Two clean task runs master a word.</li>
+          <li>A trainer with spaced repetition: 1 min, 10 min, 1 day, 3, 7 and 16 days.</li>
+          <li>Quests computed from story flags, four stages, side quests, followers, and local saves with JSON export.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Changed for Latin and Rome</h4>
+        <ul>
+          <li>Latin inflects, so the lexicon tracks lemmas and endings, and sentence building checks endings rather than only word order.</li>
+          <li>Wrong choices said in correct Latin can send the story somewhere else: theft, chases, getting thrown out.</li>
+          <li>The phone becomes a wax tablet. The metro becomes roads and boats around the Bay, drawn like the Tabula Peutingeriana.</li>
+          <li>The kittens become a donkey, and the donkey is your best friend.</li>
+          <li>The game ends with a rescue instead of a flight home: you get the town into boats.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4>Scale</h4>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th></th><th>Nǐ Hǎo, Shanghai (counted in its code)</th><th>Salvēte, Pompēiī (target)</th></tr></thead>
+        <tbody>
+          <tr><td>Words</td><td>592 rows: 502 HSK words, 90 places and names</td><td>About 600 lemmas, about 150 endings, about 100 names and places</td></tr>
+          <tr><td>Story quests</td><td>37 quests, 38 task files</td><td>About 30</td></tr>
+          <tr><td>Side quests</td><td>30, one person each</td><td>About 30, plus the poet's chain</td></tr>
+          <tr><td>Places</td><td>74 metro stations, each with a street</td><td>12 hand-made places, about 25 generated city blocks, 14 places around the Bay</td></tr>
+          <tr><td>Stages</td><td>4 (HSK 1–4)</td><td>4 (Gradus I–IV) and an epilogue</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======================================================= II -->
+  <section id="story">
+    <h2 class="sec"><span class="num">II</span>The story</h2>
+    <p>The tone is HBO's <em>Rome</em> at street level and Plautus on stage: bawdy, quick and fond of its people, but also pleasant and relaxing to play. Apuleius's darker episodes become comedy (section XIII). Even the last day is a rescue, not a tragedy.</p>
+
+    <h3>Main cast</h3>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>Who</th><th>What they are</th><th>In play</th><th>Nǐ Hǎo role</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Lūcius</strong></td><td>Your best friend. A curious young Greek from Corinth with money and no sense.</td><td>A donkey from the end of Stage I. Follows you when you have him. Understands Latin and can say only “<span class="la">Ō!</span>”, as in the novel, where he tries to shout “O Caesar” and gets out only the O.</td><td>小李, the friend you walk home</td></tr>
+          <tr><td><strong>Phōtis</strong></td><td>The maid in Milo's house. Enslaved, quick, funny. She handed Lucius the wrong box.</td><td>Your guide to the magic. Reads the witch's recipe tablets. Saves her <span class="la">pecūlium</span> to buy her freedom.</td><td>丽丽, whose problems drive the middle of the game</td></tr>
+          <tr><td><strong>Avus</strong></td><td>Your grandfather. A retired centurion of the Second Legion who served under Vespasian in Britain in AD 43. Keeps a talking magpie named Cicerō.</td><td>Home base. Stories of Spartacus on Vesuvius, the riot of AD 59 and the earthquake of 62. Writes the letter that gets you into the fleet.</td><td>爷爷</td></tr>
+          <tr><td><strong>Plīnius Maior</strong></td><td>Admiral of the fleet at Misenum, author of the <em>Natural History</em>, 56 years old.</td><td>The Professor Oak role. Gives you a notebook and wants every fact you find. Has books read to him at dinner and thinks walking wastes time.</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Supporting cast.</strong> Names come from the novel where they fit. Milō is Lucius's host, a moneylender who charges guests for lamp oil. Pamphilē is his wife, a witch from Thessaly who is an owl by night. Sextus is a fuller's apprentice who wants to be a soldier. Plīnius Minor is Pliny's 17-year-old nephew, who would rather read Livy. Pūblius and Rectīna belong to the poet's side line. Thrasō is a boastful marine, named after Terence's braggart soldier. Charitē and Tlēpolemus are a kidnapped bride and her fiancé. The rest are the robbers and their old housekeeper; Philēbus and the begging priests of the Syrian goddess; a baker; a Greek gardener; two brothers who cook for the rich Thiasus; Mithrās, the priest of Isis; and Gāvius, the harbour master, who counts boats and cannot work out why there are so many.</p>
+
+    <h3>Stages at a glance</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Stage</th><th>When</th><th>Where Lucius is</th><th>Ends when</th></tr></thead>
+        <tbody>
+          <tr><td><span class="la up">I · Vēr</span></td><td>5–31 March</td><td>At Milo's, then a donkey</td><td>Robbers drive him off</td></tr>
+          <tr><td><span class="la up">II · Aestās</span></td><td>June–July</td><td>With robbers, then priests, then a baker</td><td>He is sold to a gardener</td></tr>
+          <tr><td><span class="la up">III · Autumnus</span></td><td>September–October</td><td>With a marine, then a rich man's cooks</td><td>You have the roses</td></tr>
+          <tr><td><span class="la up">IV · Ultimus diēs</span></td><td>24–25 October</td><td>Human again</td><td>The boats reach Surrentum</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ol class="cal">
+      <li><span class="d">5 March</span><span><span class="la">Nāvigium Īsidis</span>: Isis's ship is launched to open the sailing season. You arrive. A priest walks past carrying roses.</span><span class="s">I</span></li>
+      <li><span class="d">25 March</span><span><span class="la">Hilaria</span>: a day when anyone may wear any disguise. Pompeii's version of Apuleius's Festival of Laughter.</span><span class="s">I</span></li>
+      <li><span class="d">9 June</span><span><span class="la">Vestālia</span>: the millers' donkeys wear garlands and get the day off (Ovid, <em>Fasti</em> 6.311–318).</span><span class="s">II</span></li>
+      <li><span class="d">23 June</span><span>The emperor Vespasian dies. Titus is emperor.</span><span class="s">II</span></li>
+      <li><span class="d">23 August</span><span><span class="la">Vulcānālia</span>: Pliny starts his winter habit of working by lamplight before dawn (Pliny the Younger, <em>Letters</em> 3.5.8).</span><span class="s">III</span></li>
+      <li><span class="d">Sept.–Oct.</span><span>The grape harvest on the slopes of Vesuvius. Wells run dry. Small tremors.</span><span class="s">III</span></li>
+      <li><span class="d">24 October</span><span><span class="la">a.d. IX Kal. Nov.</span> The roses at dawn. Boats keep arriving for Isis's autumn festival, due to start on the 28th. The cloud at about the seventh hour.</span><span class="s">IV</span></li>
+    </ol>
+
+    <!-- Stage I -->
+    <div class="stagehead"><h3><span class="la up">I · Vēr</span></h3><span class="meta">March AD 79 · Gradus I</span></div>
+    <p>The game opens on the Nāvigium Īsidis. You step off a boat into a crowd watching Isis's ship go out, and a priest walks past with a garland of roses. Lucius says that is a lot of roses for one goddess. He is staying with Milo, who greets guests by asking who will pay for the lamp oil. At the Hilaria, Lucius comes home drunk, stabs three robbers at Milo's door, and is put on trial in the Forum. The robbers were wineskins. Photis had brought Pamphile goat hair from wineskins instead of a young man's hair for a love spell, so the wineskins came to life and tried to get in. The whole town turns the trial into the festival's joke. That night you and Lucius watch Pamphile rub on an ointment and fly off as an owl. Lucius wants to try it. Photis brings the wrong box.</p>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>Quest</th><th>With</th><th>Title</th><th>Steps (each is a story flag)</th></tr></thead>
+        <tbody>
+          <tr><td class="id">s1_salve</td><td>You</td><td><span class="la up">Salvē!</span></td><td><ul class="steps"><li>Find Avus's neighbour, who holds up a wax tablet with your name</li><li>Tell her who you are and where you come from</li></ul></td></tr>
+          <tr><td class="id">s1_avus</td><td>Avus</td><td><span class="la up">Ad Avum</span></td><td><ul class="steps"><li>Ask the way to Avus's house</li><li>Meet Cicerō the magpie</li><li>Drink Avus's <span class="la">posca</span>, the soldier's vinegar and water</li></ul></td></tr>
+          <tr><td class="id">s1_isis</td><td>Lucius</td><td><span class="la up">Nāvigium Īsidis</span></td><td><ul class="steps"><li>Find Lucius in the procession crowd</li><li>Buy him a lamp for the procession</li></ul></td></tr>
+          <tr><td class="id">s1_milo</td><td>Lucius</td><td><span class="la up">Domus Milōnis</span></td><td><ul class="steps"><li>Get past Milo at the door</li><li>Pay him for lamp oil</li><li>Meet Photis</li></ul></td></tr>
+          <tr><td class="id">s1_hilaria</td><td>Lucius</td><td><span class="la up">Hilaria</span></td><td><ul class="steps"><li>Defend Lucius in the Forum</li><li>Find out the dead robbers are wineskins</li><li>Watch the town vote him a statue</li></ul></td></tr>
+          <tr><td class="id">s1_noctua</td><td>Photis</td><td><span class="la up">Noctua</span></td><td><ul class="steps"><li>Watch Pamphile turn into an owl through a crack in the door</li><li>Try to read the label on her box (you can't yet)</li></ul></td></tr>
+          <tr><td class="id">s1_asinus</td><td>Lucius</td><td><span class="la up">Asinus!</span></td><td><ul class="steps"><li>Photis brings the box</li><li>Lucius turns into a donkey</li><li>Robbers break in and drive him off with Milo's money</li></ul></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small"><strong>Optional.</strong> Buy bread at the bakery (and maybe steal a second loaf). Help Sextus collect urine pots for the fullery; Vespasian's tax on urine is the story behind <span class="la">pecūnia nōn olet</span>. Paint a spring election notice. Order from Hedone's price list. Start Publius's chain.<br><strong>Latin.</strong> Familia Romana I–VIII (<span class="la">Imperium Rōmānum</span> to <span class="la">Taberna Rōmāna</span>): the cases of the first two declensions, third-person verbs, imperatives, prices. You also use <span class="la">sum, es, volō</span> and <span class="la">quaerō</span> as set phrases from the first conversation.</p>
+
+    <!-- Stage II -->
+    <div class="stagehead"><h3><span class="la up">II · Aestās</span></h3><span class="meta">June–July AD 79 · Gradus II</span></div>
+    <p>Avus knows the old paths up Vesuvius, where Spartacus hid in 73 BC, and the robbers use the same caves. You rescue Lucius and a kidnapped bride, Charite, with the help of her fiancé, who joins the gang under a false name. Then Lucius's luck turns. He is “rewarded” with farm work, sold at auction to a band of begging priests, and sold again to a baker whose donkeys turn the mill. On 23 June the town crier announces that Vespasian is dead. You raise the money to buy Lucius back, and you arrive at the mill just as a Greek gardener leads him away.</p>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>Quest</th><th>With</th><th>Title</th><th>Steps</th></tr></thead>
+        <tbody>
+          <tr><td class="id">s2_vesuvius</td><td>Avus</td><td><span class="la up">Via Spartacī</span></td><td><ul class="steps"><li>Hear how Spartacus's men climbed down the cliffs on ladders of wild vine</li><li>Find the robbers' cave from Avus's directions</li></ul></td></tr>
+          <tr><td class="id">s2_haemus</td><td>Lucius</td><td><span class="la up">Haemus</span></td><td><ul class="steps"><li>Help Tlepolemus join the gang as “Haemus the robber”</li><li>Buy the wine, and something to make them sleep</li><li>Ride out with Charite on Lucius's back</li></ul></td></tr>
+          <tr><td class="id">s2_auctio</td><td>Lucius</td><td><span class="la up">Quis emit asinum?</span></td><td><ul class="steps"><li>Bid at the auction, in sesterces</li><li>Lose to the priests of the Syrian goddess</li></ul></td></tr>
+          <tr><td class="id">s2_dea</td><td>Photis</td><td><span class="la up">Dea Syria</span></td><td><ul class="steps"><li>Follow the priests' cart</li><li>Hear their one oracle, which fits every question</li><li>Catch them with a golden cup stolen from a temple</li></ul></td></tr>
+          <tr><td class="id">s2_pistrinum</td><td>Lucius</td><td><span class="la up">Pistrīnum</span></td><td><ul class="steps"><li>Find Lucius turning a millstone</li><li>Vestālia: he gets a garland and a day off</li><li>Agree a price with the baker</li></ul></td></tr>
+          <tr><td class="id">s2_imperator</td><td>All</td><td><span class="la up">Imperātor mortuus est</span></td><td><ul class="steps"><li>Hear the town crier: Vespasian is dead, Titus is emperor</li><li>Hear Vespasian's last joke: <span class="la">Vae, putō deus fīō</span> (“Oh dear, I think I'm becoming a god”)</li></ul></td></tr>
+          <tr><td class="id">s2_hortulanus</td><td>Lucius</td><td><span class="la up">Hortulānus</span></td><td><ul class="steps"><li>Bring the money to the mill</li><li>Find out Lucius was sold to a Greek gardener who speaks no Latin</li></ul></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small"><strong>Optional.</strong> Psyche's four tasks, told by the robbers' housekeeper (section III). Photis's freedom fund. The baths, where your tunic is stolen. Reading the painted notice for the games. Celadus the gladiator. Publius's sparrow and his dinner.<br><strong>Latin.</strong> Familia Romana IX–XVI (<span class="la">Pāstor et ovēs</span> to <span class="la">Tempestās</span>): the other declensions, infinitives, first- and second-person verbs, dates by Kalends and Ides, directions, telling the time.</p>
+
+    <!-- Stage III -->
+    <div class="stagehead"><h3><span class="la up">III · Autumnus</span></h3><span class="meta">September–October AD 79 · Gradus III</span></div>
+    <p>A marine from the fleet asks the gardener a question in Latin. The gardener does not answer, so the marine starts beating him and takes the donkey. This scene is in the novel, and the game makes it a translation test. To get into the base at Misenum, you and Sextus enlist. Pliny, the admiral, notices a recruit who knows things and hands you a notebook. You win Lucius back from the marine in single combat, but the marine has already sold him to the cooks of a rich man, Thiasus, in Pompeii. Lucius eats their pastries and becomes famous as the donkey who dines at table. Thiasus books him for a show at the amphitheatre on 25 October. Meanwhile the wells run dry and the ground shakes. The only roses in autumn grow at Paestum, where they bloom twice a year. And the priest of Isis will not bless them for free. <span class="la">Dō ut dēs</span>, “I give so that you give”, was the old Roman rule for dealing with gods, and Mithras wants boats.</p>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>Quest</th><th>With</th><th>Title</th><th>Steps</th></tr></thead>
+        <tbody>
+          <tr><td class="id">s3_miles</td><td>Lucius</td><td><span class="la up">Mīles</span></td><td><ul class="steps"><li>Translate for the gardener, or don't</li><li>The marine takes Lucius to Misenum</li></ul></td></tr>
+          <tr><td class="id">s3_sacramentum</td><td>Sextus</td><td><span class="la up">Sacrāmentum</span></td><td><ul class="steps"><li>Enlist with Sextus in the fleet, which takes non-citizens for 26 years and makes them citizens at the end</li><li>Pass the medical</li><li>Hand over Avus's letter</li><li>Swear the oath</li></ul></td></tr>
+          <tr><td class="id">s3_exercitatio</td><td>Sextus</td><td><span class="la up">Exercitātiō</span></td><td><ul class="steps"><li>Drill to Latin commands</li><li>Throw the pilum</li><li>Swim</li></ul></td></tr>
+          <tr><td class="id">s3_plinius</td><td>Pliny</td><td><span class="la up">Plīnius</span></td><td><ul class="steps"><li>Meet the admiral while a slave reads to him at dinner</li><li>Get the notebook</li><li>Walk instead of taking a litter, and hear <span class="la">Poterās hās hōrās nōn perdere</span> (“You could have not wasted those hours”, <em>Letters</em> 3.5.16)</li></ul></td></tr>
+          <tr><td class="id">s3_certamen</td><td>Lucius</td><td><span class="la up">Certāmen singulāre</span></td><td><ul class="steps"><li>Challenge Thraso for the donkey</li><li>Win the duel</li><li>Sextus claims the <span class="la">spolia opīma</span>. Pliny explains that only three Romans ever earned them, and none of them won a donkey</li></ul></td></tr>
+          <tr><td class="id">s3_coqui</td><td>Lucius</td><td><span class="la up">Coquī</span></td><td><ul class="steps"><li>Learn that Thraso already sold Lucius</li><li>Find him at Thiasus's house, eating the pastries</li><li>Thiasus refuses to sell his star</li></ul></td></tr>
+          <tr><td class="id">s3_rosae</td><td>Photis</td><td><span class="la up">Rosae Paestānae</span></td><td><ul class="steps"><li>Travel to Paestum and buy roses from the second bloom</li><li>On the way back, keep the donkey away from the oleander</li></ul></td></tr>
+          <tr><td class="id">s3_do_ut_des</td><td>Photis</td><td><span class="la up">Dō ut dēs</span></td><td><ul class="steps"><li>Bring the roses to Mithras, the priest of Isis</li><li>He wants a favour first: boats for the ship procession at Isis's autumn festival</li><li>Sign up boat owners around the Bay, one argument at a time</li><li>Mithras dreams of dawn on <span class="la">a.d. IX Kal. Nov.</span></li></ul></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small"><strong>Optional.</strong> Several optional quests quietly add boats to the harbour (section IX). Brinno the Batavian marine. The grape harvest and a climb to the summit. Avus's earthquake relief, then and now. The stolen bronze pot. The lupanar. Dice at Salvius's tavern. The end of Publius's affair. A letter for a veiled queen at Puteoli. A broke poet named Martial.<br><strong>Latin.</strong> Familia Romana XVII–XXV (<span class="la">Numerī difficilēs</span> to <span class="la">Thēseus et Mīnōtaurus</span>): big numbers, the past and future tenses, participles.</p>
+
+    <!-- Stage IV -->
+    <div class="stagehead"><h3><span class="la up">IV · Ultimus diēs</span></h3><span class="meta">24–25 October AD 79 · Gradus IV</span></div>
+    <p>Before dawn you take Lucius out of Thiasus's stable. It is the one theft the game requires. At the Temple of Isis the priest holds out the roses. Lucius eats them and stands up human and naked, and the priest gives him a linen robe. Over breakfast at Avus's house, Lucius says that as a donkey he could hear the mountain growling for weeks. The harbour master stops by to complain that boats keep arriving and nobody will tell him why. At about the seventh hour a cloud rises over Vesuvius, shaped like an umbrella pine, and you understand the boats. Section IX describes the rescue.</p>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>Quest</th><th>With</th><th>Title</th><th>Steps</th></tr></thead>
+        <tbody>
+          <tr><td class="id">s4_ante_lucem</td><td>Photis</td><td><span class="la up">Ante lūcem</span></td><td><ul class="steps"><li>Get Lucius out of the stable without waking the cooks</li></ul></td></tr>
+          <tr><td class="id">s4_rosae</td><td>Lucius</td><td><span class="la up">Rosae</span></td><td><ul class="steps"><li>Bring the roses to the priest of Isis at dawn</li><li>Lucius eats them</li><li>Find him something to wear</li></ul></td></tr>
+          <tr><td class="id">s4_ientaculum</td><td>Avus</td><td><span class="la up">Ientāculum</span></td><td><ul class="steps"><li>Breakfast with Avus, Lucius and Photis</li><li>Lucius has heard the mountain growling</li><li>The harbour master counts boats and complains</li></ul></td></tr>
+          <tr><td class="id">s4_nubes</td><td>All</td><td><span class="la up">Nūbēs</span></td><td><ul class="steps"><li>The cloud, at the seventh hour</li></ul></td></tr>
+          <tr><td class="id">s4_fugite</td><td>You</td><td><span class="la up">Fugite!</span></td><td><ul class="steps"><li>Warn the town street by street, before the pumice gets deep</li><li>Cicerō picks up your shout and spreads it</li><li>Hand out pillows, as Pliny's party did</li></ul></td></tr>
+          <tr><td class="id">s4_pertinaces</td><td>You</td><td><span class="la up">Pertinācēs</span></td><td><ul class="steps"><li>Talk the stubborn ones into leaving: Milo and his money, Modestus and his loaves, Thiasus and his star, Avus and his house</li><li>Milo, running, frees Photis: <span class="la">Lībera estō!</span></li></ul></td></tr>
+          <tr><td class="id">s4_naves</td><td>All</td><td><span class="la up">Ad nāvēs!</span></td><td><ul class="steps"><li>Load the boats</li><li>Wave to Pliny's warships offshore</li><li>Sail for Surrentum</li></ul></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small"><strong>Epilogue.</strong> Dawn on the beach at Surrentum: a party, and the count of everyone who got out. Then Misenum, months later: you bring Pliny's notebook to his nephew, and the last screen is the nephew's letter about that day.<br><strong>Latin.</strong> Familia Romana XXVI–XXXIV (<span class="la">Daedalus et Īcarus</span> to <span class="la">Dē arte poēticā</span>): the subjunctive, which you need to persuade anyone of anything, and enough of everything else to read Pliny.</p>
+  </section>
+
+  <!-- ======================================================= III -->
+  <section id="side">
+    <h2 class="sec"><span class="num">III</span>Side lines</h2>
+
+    <h3>Pūblius and “Lesbia”</h3>
+    <p>Publius is a young poet who treats Catullus's poems as instructions. He loves a married noblewoman he calls “Lesbia”, because Catullus did. You run the errands that each poem needs. In Stage III you learn that “Lesbia” is Rectina, the wife of Tascius, whose villa lies at the foot of Vesuvius. On 24 October her note asking for rescue sends Pliny across the bay.</p>
+    <p>History records only her name, her villa and her note, so the game keeps the affair one-sided. Publius adores her. She is amused, kind and busy. Her note to Pliny says she can escape only by ship, and her real fate is unknown. In this game, Publius has filled the water under her villa with hired boats for a serenade, so she gets out. On the beach at Surrentum he reads her a short poem in his own words, not Catullus's.</p>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>Stage</th><th>Poem</th><th>Errand</th><th>Latin</th></tr></thead>
+        <tbody>
+          <tr><td>I</td><td>5, <span class="la">Vīvāmus, mea Lesbia</span></td><td>Deliver the poem. Count out the kisses: a thousand, a hundred, another thousand, a second hundred, another thousand, a hundred. That is 3,300. Then scramble the count, so no one can cast the evil eye on them.</td><td>Numbers, imperatives</td></tr>
+          <tr><td>II</td><td>2 and 3, the sparrow</td><td>Find the sparrow Lesbia keeps. Later, bury it while Publius recites <span class="la">Lūgēte, ō Venerēs</span>.</td><td>Vocative, perfect</td></tr>
+          <tr><td>II</td><td>13, <span class="la">Cēnābis bene</span></td><td>He invites you to a fine dinner, as long as you bring the dinner.</td><td>Shopping, accusative</td></tr>
+          <tr><td>III</td><td>12, the napkin</td><td>Get back the napkin Asinius stole at that dinner.</td><td>Genitive</td></tr>
+          <tr><td>III</td><td>42, <span class="la">Adeste, hendecasyllabī</span></td><td>A woman has his writing tablets. You and his friends surround her and chant <span class="la">Redde cōdicillōs!</span></td><td>Imperatives, a chant step</td></tr>
+          <tr><td>III</td><td>8 and 85, <span class="la">Ōdī et amō</span></td><td>The breakup. He wants it painted on a wall.</td><td>Present and perfect, inscription step</td></tr>
+          <tr><td>III</td><td>11, <span class="la">Pauca nūntiāte</span></td><td>He sends you to her with “a few not-nice words”. She sends back a kind note, and he decides on a grand gesture.</td><td>Indirect statement</td></tr>
+          <tr><td>III–IV</td><td>4, <span class="la">Phasēlus ille</span></td><td>Catullus's poem about a little boat that boasts it was the fastest ship afloat. You help Publius hire every pleasure boat on the Bay for a serenade under her villa on the evening of 24 October.</td><td>Numbers, subjunctive</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Sextus and the fleet</h3>
+    <p>Sextus has the energy of Pullo in <em>Rome</em>. His motto is <span class="la">Fortēs fortūna iuvat</span>, which he shouts at every drill. He wants the <span class="la">spolia opīma</span>, the spoils a Roman commander earns by killing the enemy commander himself; only Romulus, Cossus and Marcellus ever did it. He enlists with you in Stage III and fights beside you as a follower. He also bets the Nucerians a boat race on the Sarno, and the two of you “borrow” two warships from Misenum to win it. His friend Brinno, a Batavian marine, is the “barbarian” of the single-combat quest, and is much nicer than Sextus expected.</p>
+
+    <h3>Photis's freedom</h3>
+    <p>Photis is saving her <span class="la">pecūlium</span>, the money an enslaved person may hold, to buy her freedom from Milo. Small jobs add to it. Milo raises the price every stage. In Stage IV he frees her with a shout as he runs: <span class="la">Lībera estō!</span></p>
+
+    <h3>Psyche's tasks</h3>
+    <p>In Stage II the robbers' old housekeeper tells Charite the story of Cupid and Psyche. Each of Venus's four tasks becomes a short side quest.</p>
+    <ul>
+      <li><strong>The grain.</strong> Sort a mixed heap of wheat, barley, millet, poppy seed, chickpeas, lentils and beans before dark. The ants help if you ask the right way. A sorting step that teaches the words.</li>
+      <li><strong>The golden wool.</strong> A reed tells you how to gather the fleece without facing the sheep. Listening only.</li>
+      <li><strong>The water of the Styx.</strong> Fill a jar at Lake Avernus, the Romans' way down to the underworld.</li>
+      <li><strong>Proserpina's box.</strong> Bring two coins for Charon and two cakes for Cerberus, and do not open the box. If you open it, you sleep through a day.</li>
+    </ul>
+
+    <h3>Ēventa: you caused that</h3>
+    <p>The Forrest Gump quests. Each is a small favour or a careless remark with real people of AD 79. The result appears as a card in the end credits.</p>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>Card</th><th>What you do</th><th>What history does with it</th></tr></thead>
+        <tbody>
+          <tr><td><span class="la up">Asinus aureus</span></td><td>Years later, Lucius's grandson tells the family story to a student from Africa.</td><td>Apuleius, born about AD 124 at Madauros, writes the <em>Metamorphoses</em>.</td></tr>
+          <tr><td><span class="la up">Plīniānus</span></td><td>You tell 17-year-old Pliny to write everything down someday.</td><td>His two letters to Tacitus (<em>Letters</em> 6.16 and 6.20). Volcanologists still call this kind of eruption “Plinian”.</td></tr>
+          <tr><td><span class="la up">Fortēs fortūna iuvat</span></td><td>Sextus shouts his motto at drill while the admiral is watching.</td><td>Pliny says it to his helmsman off Stabiae (<em>Letters</em> 6.16.11). The proverb is older; Terence has it in the <em>Phormio</em>.</td></tr>
+          <tr><td><span class="la up">Epigramma</span></td><td>You tell a broke poet from Bilbilis in Spain that his poems are too long and should end on a joke.</td><td>Martial publishes a book of short poems for the Colosseum's opening in AD 80, and later writes about Vesuvius (4.44).</td></tr>
+          <tr><td><span class="la up">Rotās opera</span></td><td>You scratch the SATOR word square into a column at the palaestra to amuse a bored guard.</td><td>Later readers find PATER NOSTER hidden in it. The end card blames you for Constantine's chi-rho in AD 312.</td></tr>
+          <tr><td><span class="la up">Hordeāriī</span></td><td>You tell Celadus, a Thracian gladiator, about Spartacus, another Thracian.</td><td>The gladiators strike for better barley, and win a holiday on Capri. Pliny says gladiators were nicknamed “barley men” (<em>Natural History</em> 18.72).</td></tr>
+          <tr><td><span class="la up">Octōgintā ūnus</span></td><td>On the last day you talk Modestus out of his bakery before his bread is done.</td><td>Archaeologists find 81 loaves still in his oven.</td></tr>
+          <tr><td><span class="la up">Servātī</span></td><td>You fill the harbour with boats and the streets with shouting.</td><td>Most of Pompeii's people get away. Historians have traced their family names to Neapolis, Puteoli and other towns.</td></tr>
+          <tr><td><span class="la up">Invītus invītam</span></td><td>At Puteoli you carry a sealed letter to a veiled queen who is leaving Italy.</td><td>Titus sends Berenice away, “he unwilling, she unwilling” (Suetonius, <em>Titus</em> 7).</td></tr>
+          <tr><td><span class="la up">Ītalia pulchra est</span></td><td>You tell Brinno how lovely Italy is in the autumn.</td><td>End card, AD 410: a great many people take you at your word.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Town side quests</h3>
+    <p>Like the 30 in Nǐ Hǎo's <code>story/sideQuests.js</code>: one person on a street, one short conversation. Many come straight from real wall texts (section VIII).</p>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>Who</th><th>Quest</th><th>Based on</th><th class="num">Gradus</th></tr></thead>
+        <tbody>
+          <tr><td>Hedone</td><td>Order wine by price: one as, two, or four for Falernian. Later, order her a barge of it for the festival.</td><td>Her price list, written on a wall by her bar <span class="tag real">real</span></td><td class="num">I</td></tr>
+          <tr><td>Modestus the baker</td><td>Buy bread; say goodbye with the vocative</td><td>The bakery that held 81 loaves when excavated</td><td class="num">I</td></tr>
+          <tr><td>The barmaids at Asellina's</td><td>Paint an election notice for their candidate</td><td>Notices signed by Asellina's barmaids <span class="tag real">real</span></td><td class="num">I</td></tr>
+          <tr><td>Stephanus the fuller</td><td>Collect urine pots; count the coins</td><td>Fulleries used urine; Vespasian taxed it</td><td class="num">I</td></tr>
+          <tr><td>A shopkeeper</td><td>Find the stolen bronze pot; claim 65 sesterces</td><td>A real lost-and-found notice <span class="tag real">real</span></td><td class="num">II</td></tr>
+          <tr><td>Primus</td><td>Read a rental notice and rent a room</td><td>The notice for the Arriana Polliana block, which names Primus as the agent <span class="tag real">real</span></td><td class="num">II</td></tr>
+          <tr><td>Successus the weaver</td><td>Carry messages in a love triangle</td><td>The Successus and Severus graffiti <span class="tag real">real</span></td><td class="num">II</td></tr>
+          <tr><td>The bath attendant</td><td>Find the thief who took your tunic</td><td>Bath theft was common enough to curse</td><td class="num">II</td></tr>
+          <tr><td>Scaurus's shop</td><td>Buy the “flower of mackerel garum”. Later, write the contracts for his mackerel run.</td><td>Labelled garum jars in the mosaic floor of Scaurus's house <span class="tag real">real</span></td><td class="num">II</td></tr>
+          <tr><td>The sundial keeper</td><td>Tell the time in Roman hours</td><td>Sundials in the Forum and the baths</td><td class="num">II</td></tr>
+          <tr><td>Salvius</td><td>Dice, and the fight that follows</td><td>The painted dice fight in his tavern <span class="tag real">real</span></td><td class="num">III</td></tr>
+          <tr><td>The dyer</td><td>Buy purple for Rectina, at a terrible price</td><td>Pliny on the price of Tyrian purple</td><td class="num">III</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======================================================= IV -->
+  <section id="mischief">
+    <h2 class="sec"><span class="num">IV</span>Mischief</h2>
+    <p><strong>Bad ideas need good grammar.</strong> Every bad idea is a choice written in correct Latin. If you get the Latin right, the bad thing happens. If you get it wrong, it counts as an ordinary mistake and costs Patience. Mischief rewards skill, and it still counts as using the words.</p>
+    <h3>How it works</h3>
+    <ul>
+      <li><strong>Outcomes.</strong> A task can end in success, in failure (Patience runs out), or in a named outcome such as <code>thrownOut</code> or <code>stoleLoaf</code>. An outcome sets flags and runs a world script.</li>
+      <li><strong>Bad-idea buttons.</strong> Any step can carry extra options in a separate row (<code>alt</code> in the data), so mischief is always visible next to the honest answer.</li>
+      <li><strong>Fāma and Īnfāmia.</strong> Two meters from 0 to 100. Infamy fades over time, or faster if you pay fines, make an offering, or do good deeds.</li>
+      <li><strong>Chases.</strong> The aedile's men spot you the way Pokémon trainers do, with a “!”, and follow. You can hide in crowds, baths and temples, or touch the emperor's statue for a short sanctuary. If they catch you, you start an <span class="la">Excūsātiō</span> encounter and talk your way out. Fail it, and you pay a fine or spend a night in the cell by the Forum.</li>
+      <li><strong>Memory.</strong> People remember. The baker greets a known loaf thief differently for the rest of the stage.</li>
+      <li><strong>No permanent failure.</strong> Every consequence is funny and can be undone.</li>
+      <li><strong>Some bad ideas pay off.</strong> The two warships you “borrow” for Sextus's boat race are still in the harbour on 24 October.</li>
+    </ul>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>Bad idea</th><th>Latin you must get right</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td>Push past Milo without paying</td><td><span class="la">Nōn solvō. Intrō!</span></td><td>He shouts for the watch, and charges you double ever after.</td></tr>
+          <tr><td>Steal a second loaf</td><td><span class="la">Alterum pānem capiō. Valē!</span></td><td>A chase down the street.</td></tr>
+          <tr><td>Take a horse from the cart drivers at the Herculaneum Gate</td><td><span class="la">Hunc equum capiō!</span></td><td>The town's men chase you to Herculaneum. If caught: <span class="la">Equus mē rapuit!</span> (“The horse kidnapped me!”)</td></tr>
+          <tr><td>Visit the lupanar with one as</td><td><span class="la">Quantī?</span> and the numbers</td><td>Thrown out: <span class="la">Sine aere nihil!</span></td></tr>
+          <tr><td>Sit in the councillors' seats at the theatre</td><td>Ordinal numbers for the rows</td><td>The usher drags you out in the middle of the play.</td></tr>
+          <tr><td>Wear a magistrate's purple-bordered toga</td><td>Colours and clothes</td><td>People bow, until a real magistrate fines you. You are not even a citizen.</td></tr>
+          <tr><td>Borrow two warships for Sextus's boat race</td><td><span class="la">Hās nāvēs mūtuās sūmimus!</span></td><td>Marines chase you around the harbour at Misenum. You keep the ships, and they matter later.</td></tr>
+          <tr><td>Paint a joke election notice</td><td>Accusative + O·V·F</td><td>The candidate's supporters come looking for you. Real Pompeians did this; see the Vatia notices in section VIII.</td></tr>
+          <tr><td>Cheat at dice in Salvius's tavern</td><td>Numbers; <span class="la">Exsī!</span> (“I'm out!”)</td><td>A brawl, then the landlord: <span class="la">Ītis forās, rixātis!</span></td></tr>
+          <tr><td>Relieve yourself under a painted snake and <span class="la">cacātor, cavē malum</span></td><td>Negative imperatives</td><td>A day of bad luck.</td></tr>
+          <tr><td>Let the marine beat the gardener</td><td>Say nothing in <code>s3_miles</code></td><td>You get Lucius back sooner. The gardener remembers. Infamy +10.</td></tr>
+          <tr><td>Insult a gladiator</td><td>Vocative insults</td><td>He challenges you. Lose, and you wake up at the doctor's.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======================================================= V -->
+  <section id="loop">
+    <h2 class="sec"><span class="num">V</span>The learning loop</h2>
+    <p>This is the part to copy most closely. Every rule below was checked in Nǐ Hǎo's code, mainly <code>dialogue/encounterScene.js</code> and <code>lexicon/lexicon.js</code>.</p>
+
+    <figure>
+      <div class="enc" aria-label="Mock-up of a conversation encounter">
+        <div class="enc-top">
+          <div class="plate"><b class="la up">Milō</b><small>Lucius's host</small><div class="meter">PATIENTIA <i style="--v:80%"></i><span class="n">80</span></div></div>
+          <div class="plate"><b class="la up">Tū</b><small>{NAME} · Domus Milōnis</small><div class="meter conf">FIDŪCIA <i style="--v:0%"></i><span class="n">0</span></div></div>
+        </div>
+        <div class="enc-line">
+          <span class="who">Milō</span>
+          <p class="big la"><span class="w st-m">Quis</span> <span class="w st-p">es</span>? <span class="w st-d">Quid</span> <span class="w st-d is-new">vīs</span>?</p>
+        </div>
+        <div class="enc-task">Tell him who you are.</div>
+        <div class="opts">
+          <div class="opt"><kbd>1</kbd><span class="la">{NAME} sum.</span></div>
+          <div class="opt wrong"><kbd>2</kbd><span class="la">Asinus sum.</span></div>
+          <div class="opt"><kbd>3</kbd><span class="la">Milō sum.</span></div>
+        </div>
+        <div class="react"><span class="who">Milō</span><span class="la">Nōndum.</span><span class="muted">“Not yet.”</span></div>
+        <div class="enc-keys"><span><kbd>H</kbd> Hint</span><span><kbd>T</kbd> Translate</span><span><kbd>L</kbd> Listen again</span><span><kbd>M</kbd> Macrons</span><span><kbd>Esc</kbd> Leave</span></div>
+      </div>
+      <figcaption>The player chose “I am a donkey”. Milo loses 20 Patience and answers “Not yet.” Underlines show each word's state: ochre is Discovered, blue is Practiced, red is Mastered.</figcaption>
+    </figure>
+
+    <h3>How Nǐ Hǎo does it <span class="tag kept">kept</span></h3>
+    <ol class="fsm">
+      <li class="st">Unknown</li>
+      <li class="tr">seen, heard or tapped</li>
+      <li class="st d">Discovered</li>
+      <li class="tr">used right in a task, or 2 right trainer answers</li>
+      <li class="st p">Practiced</li>
+      <li class="tr">used in 2 tasks finished with no hints</li>
+      <li class="st m">Mastered</li>
+    </ol>
+    <ul>
+      <li>A task is a graph of nodes. Each node has one line from the other person and one step for you. A right answer marks that node's words Practiced and adds them to the task's “used” list.</li>
+      <li>A wrong answer costs 20 Patience out of 100 and shows that option's own reaction. At 0 the task fails, and you can retry.</li>
+      <li>A right answer adds 16 Confidence.</li>
+      <li><kbd>H</kbd> Hint, <kbd>T</kbd> Translate, and revealing the text of a listen-only line each add 1 to the hint count. Tapping a word to see its meaning does not.</li>
+      <li>The run is clean when the task succeeds with 0 hints. A clean run adds 1 to every used word's clean count, and at 2 the word is Mastered (<code>MASTERY_CLEAN_RUNS = 2</code>).</li>
+      <li>Stars: 3 with no hints and no mistakes, 2 with at most 2 of them together, otherwise 1. Finished tasks can be replayed for practice.</li>
+      <li>The trainer can make a word Practiced (2 right answers) but never Mastered.</li>
+    </ul>
+
+    <h3>Changes</h3>
+    <p><span class="tag change">change</span> <strong>First-try credit.</strong> In Nǐ Hǎo, mistakes do not spoil a clean run, so a player who guesses through a three-option choice still earns Mastery for its words. Here, a node gives clean credit only if it was answered right on the first try. Mistakes stay cheap, but guessing stops paying.</p>
+    <p><span class="tag change">change</span> <strong>Latin first, and a lookup costs that word only.</strong> Tapping a word shows a Latin explanation first, the way the margins of Ørberg's <em>Familia Romana</em> do: a picture, an opposite, or a simpler word (<span class="la">magnus ↔ parvus</span>). That costs nothing. A second tap shows the English, and then that word gets no clean credit for the rest of the task. The other words still do.</p>
+    <p><span class="tag change">change</span> <strong>Endings are items too.</strong> Each ending is tracked like a word, with the same four states, for example “second declension, accusative singular, <span class="la">-um</span>”. Saying <span class="la">asinum</span> correctly practises the lemma <span class="la">asinus</span> and that ending. The tablet shows paradigm tables that fill in as you master the cells.</p>
+    <p><span class="tag test">to test</span> <strong>Space the second clean run.</strong> In Nǐ Hǎo you can master a task's words by replaying it twice in a row. Count a second clean run only if it comes from a different task or on a later day.</p>
+    <p><span class="tag kept">kept, made a rule</span> <strong>Every wrong answer is a joke.</strong> Every choice has two or three wrong options, and each has its own reaction. Nǐ Hǎo does this well: say “My name is Auntie” to Xiao Li's mother and she says “I'm the auntie here!” Latin makes this easy, because a wrong ending changes who does what. At least one wrong option per choice should be a wrong ending with a funny literal meaning.</p>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>Question</th><th>Wrong answer</th><th>What it says</th><th>Reply</th></tr></thead>
+        <tbody>
+          <tr><td><span class="la">Quis es?</span></td><td><span class="la">Asinus sum.</span></td><td>I am a donkey.</td><td><span class="la">Nōndum.</span> Not yet.</td></tr>
+          <tr><td><span class="la">Quid vīs?</span></td><td><span class="la">Pānis sum.</span></td><td>I am bread.</td><td><span class="la">Ita? Tē edam.</span> Really? Then I'll eat you.</td></tr>
+          <tr><td><span class="la">Quid accidit?</span></td><td><span class="la">Canem mordeō.</span></td><td>I am biting the dog. (Right: <span class="la">Canis mē mordet.</span>)</td><td><span class="la">Tū canem mordēs? Miser canis!</span> You bite the dog? Poor dog!</td></tr>
+          <tr><td><span class="la">Valē!</span></td><td><span class="la">Valē, Modestus!</span></td><td>Nominative where a vocative belongs</td><td><span class="la">Modeste! Vocātīvus, amīce.</span></td></tr>
+          <tr><td><span class="la">Quid vīs?</span> (at the auction)</td><td><span class="la">Asinus emō.</span></td><td>I, a donkey, am buying.</td><td><span class="la">Asinus emit? Ostende pecūniam, asine!</span> Show me your money, donkey!</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======================================================= VI -->
+  <section id="latin">
+    <h2 class="sec"><span class="num">VI</span>Latin systems</h2>
+
+    <h3>The word list</h3>
+    <p>About 600 lemmas in four levels, called Gradus I–IV in place of HSK 1–4. The grammar comes in the order of Ørberg's <em>Familia Romana</em>, whose method is close to this game's: you learn from context, and English is a last resort. The words come from the Dickinson College Commentaries Latin Core Vocabulary, about 1,000 of the most common words, released under CC BY-SA. To it we add the words this town needs: <span class="la">garum, thermopōlium, fullōnica, pistrīnum, lapillī, asinus, rosa</span>. Level 0 holds names and places, as in Nǐ Hǎo. Each row gives the dictionary entry, so the game can build every form.</p>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>Gradus</th><th>Stage</th><th>Familia Romana</th><th>Chapters whose subject the stage shares</th></tr></thead>
+        <tbody>
+          <tr><td>I</td><td><span class="la up">Vēr</span></td><td>I–VIII</td><td><span class="la up">Dominus et servī</span>, <span class="la up">Taberna Rōmāna</span></td></tr>
+          <tr><td>II</td><td><span class="la up">Aestās</span></td><td>IX–XVI</td><td><span class="la up">Mīles Rōmānus</span>, <span class="la up">Annus et mēnsēs</span>, <span class="la up">Tempestās</span></td></tr>
+          <tr><td>III</td><td><span class="la up">Autumnus</span></td><td>XVII–XXV</td><td><span class="la up">Cavē canem</span>, <span class="la up">Puer aegrōtus</span></td></tr>
+          <tr><td>IV</td><td><span class="la up">Ultimus diēs</span></td><td>XXVI–XXXIV</td><td><span class="la up">Perīcula maris</span>, <span class="la up">Nāvigāre necesse est</span>, <span class="la up">Classis Rōmāna</span>, <span class="la up">Dē arte poēticā</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><em>Familia Romana</em> starts in the third person and brings in “I” and “you” later. The game needs them in the first conversation, so in Stage I the player uses <span class="la">sum, es, volō</span> and <span class="la">quaerō</span> as set phrases, the way Nǐ Hǎo treats 听不懂 (“can't understand”) as one item. The ending items for the first and second person open in Stage II. When building the word list, check the grammar of each chapter range against the book.</p>
+    <p>The Cambridge Latin Course is also set in Pompeii in AD 79, so classes using it already know the town. We don't borrow its characters. One wall says <span class="la">Caecilius est in hortō</span>.</p>
+
+    <h3>Forms and parsing <span class="tag change">change</span></h3>
+    <p>Chinese words do not change, so Nǐ Hǎo finds them in a line by greedy longest match against the word list. Latin needs a parser instead.</p>
+    <ul>
+      <li><strong>Generator.</strong> From each row, build the full paradigm: five declensions, four conjugations and the mixed <span class="la">-iō</span> verbs, the irregulars (<span class="la">sum, possum, eō, volō, nōlō, mālō, ferō, edō, fīō</span>) and the pronouns.</li>
+      <li><strong>Form index.</strong> Map each form, without macrons, to every lemma and cell it could be.</li>
+      <li><strong>Tokenizer.</strong> Split on spaces and punctuation, then split off <span class="la">-que, -ne, -ve</span>, but only when the whole token is not already a word. Otherwise <span class="la">bene, pāne, itaque</span> and <span class="la">quoque</span> would break.</li>
+      <li><strong>Ambiguity.</strong> <span class="la">volō</span> is “I want” or “I fly”; <span class="la">est</span> is “is” or “eats”; <span class="la">puellae</span> can be genitive, dative, nominative or vocative. When an ambiguous word matters for credit, the node names the reading it means.</li>
+      <li><strong>Lint.</strong> Nǐ Hǎo's <code>parseTask</code> throws on an unknown word id. Ours also fails the build on any word it cannot parse, any untagged ambiguity in a credited line, and any wrong option without its own reaction.</li>
+    </ul>
+
+    <h3>Macrons, the new pinyin</h3>
+    <p>Lines are stored with macrons. A setting hides them, the way Nǐ Hǎo hides pinyin; the switch at the top of this page does the same thing. The trainer's tone drill becomes a vowel-length drill, which matters because length can change meaning: <span class="la">mālum</span> is an apple and <span class="la">malum</span> is trouble, and <span class="la">līber</span> is free while <span class="la">liber</span> is a book.</p>
+
+    <h3>Building sentences when word order is free <span class="tag change">change</span></h3>
+    <p>Nǐ Hǎo's sentence builder compares your tiles to one target order (plus an <code>accept</code> list). Latin needs different rules:</p>
+    <ul>
+      <li><code>order: 'free'</code> is the default. It checks that you used the right forms, in any order.</li>
+      <li><code>order: 'fixed'</code> is for set phrases.</li>
+      <li><code>pairs</code> keeps a preposition directly before its noun, as in <span class="la">in viā</span>.</li>
+      <li>The distractor tiles are other forms of the same words: <span class="la">Lūcius, Lūcium, Lūciō</span>. This is where case gets learned.</li>
+      <li>The first hint removes a wrong-ending tile. The next one makes the next tile you need pulse.</li>
+    </ul>
+
+    <h3>Steps</h3>
+    <p>All of Nǐ Hǎo's steps stay: choice, build, select, pay, mappick, menu, shoot, route and none. Some change content: <code>pay</code> uses Roman coins and making change; <code>mappick</code> gives directions by street fountains; <code>menu</code> reads a painted price list; <code>select</code> picks a stop on the travel map; <code>shoot</code> becomes throwing the pilum or playing <span class="la">harpastum</span>. These are new:</p>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>Step</th><th>What you do</th><th>Used for</th><th>Hint</th></tr></thead>
+        <tbody>
+          <tr><td><code>inflect</code></td><td>Pick the ending a word needs in its sentence: <span class="la">Dā mihi pān__</span> → <span class="la">-em, -is, -ī, -e</span></td><td>Endings practice inside the story</td><td>Removes one wrong ending</td></tr>
+          <tr><td><code>command</code></td><td>Hear an order and do it: <span class="la">Cōnsiste! Ad dextram! Sedē!</span></td><td>Fleet drill, steering the donkey, the escape</td><td>Replays slower, then shows the text</td></tr>
+          <tr><td><code>duel</code></td><td>Your opponent speaks or moves; pick the reply that answers it. Each right pick lands a blow</td><td>Thraso, gladiators, insult battles</td><td>Removes one wrong reply</td></tr>
+          <tr><td><code>dice</code></td><td>Throw the knucklebones, read the throw, bet</td><td>Salvius's tavern</td><td>None; misses are soft</td></tr>
+          <tr><td><code>inscribe</code></td><td>Build an inscription from tiles: a “was here”, an election notice, an epitaph, a poem</td><td>Graffiti, notices, Publius</td><td>Pulses the next tile</td></tr>
+          <tr><td><code>sort</code></td><td>Drag items into named groups</td><td>Psyche's grain, the market</td><td>Places one item</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>The trainer</h3>
+    <p>Same engine as Nǐ Hǎo's <code>lexicon/trainer.js</code>: decks for a smart mix, due words, weak words and each level; 10 cards a session; Leitner boxes; a daily streak.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Mode</th><th>Card</th><th>Nǐ Hǎo mode</th></tr></thead>
+        <tbody>
+          <tr><td><span class="la up">Chartae</span></td><td>Flashcards: recall, flip, grade yourself</td><td>flash</td></tr>
+          <tr><td><span class="la up">Sēnsus</span></td><td>Latin → pick the English</td><td>meaning</td></tr>
+          <tr><td><span class="la up">Conversiō</span></td><td>English → pick the Latin</td><td>reverse</td></tr>
+          <tr><td><span class="la up">Audītus</span></td><td>Hear it → pick the Latin, no text</td><td>listen</td></tr>
+          <tr><td><span class="la up">Quantitās</span></td><td>Pick the spelling with the right long vowels</td><td>tones</td></tr>
+          <tr><td><span class="la up">Fōrmae</span></td><td>Pick the right form: “the donkey, as object” → <span class="la">asinum</span></td><td>new</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Reading real Latin</h3>
+    <p>Every real text in the game, whether a graffito, a notice or Pliny's letter, has a reading meter: how many of its words you have Discovered, Practiced and Mastered. The last screen of the game is Pliny's letter with that meter.</p>
+
+    <h3>The player in Latin grammar</h3>
+    <ul>
+      <li><strong>Gender.</strong> The character screen asks for grammatical gender, because adjectives agree: <span class="la">Hispānus sum</span> or <span class="la">Hispāna sum</span>.</li>
+      <li><strong>Names.</strong> Choose a Roman name from a list, which has a full declension, so people can say <span class="la">Salvē, Marce!</span> Or type your own. A typed name is treated as indeclinable, and lines that need a vocative use <span class="la">amīce</span> or <span class="la">amīca</span> instead.</li>
+      <li><strong>Origin.</strong> Nǐ Hǎo's country list becomes provinces and lands: Hispānia, Gallia, Britannia, Germānia, Āfrica, Aegyptus, Syria, Achaea, Dācia, Arabia, India and Sērica, the land of silk. Placeholders carry case: <code>{PATRIA.abl}</code> gives <span class="la">ex Hispāniā</span>, and <code>{GENS}</code> gives <span class="la">Hispānus</span> or <span class="la">Hispāna</span>.</li>
+    </ul>
+
+    <h3>Pronunciation and street Latin</h3>
+    <p>The voice uses restored classical pronunciation: <span class="la">c</span> is always k, <span class="la">v</span> is w, <span class="la">ae</span> is “eye”, and long vowels are held. Dialogue is written in classical Latin. Real wall texts keep their own spelling (<span class="la">quattus, pereit, rixsatis</span>), and tapping one shows a standard reading and a translation. This is the rule roma-victrix already uses: never invent broken Latin to sound authentic.</p>
+  </section>
+
+  <!-- ======================================================= VII -->
+  <section id="world">
+    <h2 class="sec"><span class="num">VII</span>The world</h2>
+
+    <h3>Pompeii</h3>
+    <p>Pompeii was a walled town of about 66 hectares and perhaps 10,000 people. Its streets are paved with Vesuvian lava, with high kerbs, stepping stones and cart ruts. A public fountain stands on many corners. In-game street names are Latin descriptions marked as invented, because most ancient street names are lost.</p>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>Place</th><th>What is there</th><th>Used in</th></tr></thead>
+        <tbody>
+          <tr><td>Sea Gate and river harbour</td><td>The steep ramp up from the boats on the Sarno</td><td>Arrival; boats around the Bay</td></tr>
+          <tr><td>Forum</td><td>The basilica and its graffiti; the Temple of Apollo; the Temple of Jupiter, still under repair after the earthquake of 62; the meat and fish market; the official measures table; the town crier</td><td>The Hilaria trial, the auction, the news</td></tr>
+          <tr><td>The main street</td><td>Shops, the fullery, taverns, election notices</td><td>Sextus, Hedone, Asellina</td></tr>
+          <tr><td>Stabian Baths and the Holconius crossroads</td><td>Baths; the lane of the lupanar</td><td>The stolen tunic; the lupanar</td></tr>
+          <tr><td>Theatre quarter</td><td>Large theatre, small covered theatre, gladiators' barracks, Temple of Isis</td><td>The roses, Celadus, the theatre seats</td></tr>
+          <tr><td>Amphitheatre and Great Palaestra</td><td>Games, a swimming pool, plane trees, the SATOR square</td><td>Thiasus's show, ball games</td></tr>
+          <tr><td>Quarter of the big houses</td><td>The House of the Faun (“HAVE” at the door), the Vettii, the Tragic Poet (“CAVE CANEM”)</td><td>Thiasus's house <span class="tag invented">invented</span>, built from these</td></tr>
+          <tr><td>Bakeries</td><td>Donkey mills and ovens</td><td><code>s2_pistrinum</code></td></tr>
+          <tr><td>Herculaneum Gate and the road of tombs</td><td>Tombs along the road, inns, carts for hire</td><td>Travel north; the horse</td></tr>
+          <tr><td>Avus's house <span class="tag invented">invented</span></td><td>A small atrium house; a shrine with an earthquake relief; the magpie</td><td>Home base</td></tr>
+          <tr><td>Milo's house <span class="tag invented">invented</span></td><td>A moneylender's house; Pamphile's upstairs workroom</td><td>Stage I</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Generated city blocks replace Nǐ Hǎo's generated station streets (<code>world/maps/streetGen.js</code>). Each block has a row of shops with upper rooms, a fountain, one election notice, one graffito, and one local who tells you something true.</p>
+
+    <h3>The Bay, in place of the metro</h3>
+    <p>Nǐ Hǎo's metro has real station sequences, a route planner, fares, and a ride that catches you going the wrong way. The Bay of Naples has roads, carts and boats, and the Romans already drew it like a metro map: the Tabula Peutingeriana is a long schematic strip of roads, drawn in red, with towns and distances. The travel map uses that style. Fares are in asses. Get on the wrong boat and you land on Capri.</p>
+    <div class="mapwrap">
+      <svg viewBox="0 0 1000 300" role="img" aria-labelledby="map-t map-d">
+        <title id="map-t">The Bay of Naples as a travel map</title>
+        <desc id="map-d">A schematic strip in the style of the Tabula Peutingeriana. The coast road runs from Misenum through Baiae, Puteoli, Neapolis, Herculaneum, Oplontis, Pompeii and Stabiae to Surrentum. A branch goes from Baiae to Lake Avernus and Cumae. An inland road goes from Pompeii to Nuceria, Salernum and Paestum. Vesuvius stands above Herculaneum and Pompeii. Boat lanes run from Pompeii's harbour to Misenum, Puteoli, Neapolis, Surrentum and Capreae.</desc>
+        <rect class="m-sea" x="0" y="192" width="1000" height="108"/>
+        <path class="m-lane" d="M625 206 C 470 292, 210 292, 60 206"/>
+        <path class="m-lane" d="M625 206 C 510 268, 330 268, 240 206"/>
+        <path class="m-lane" d="M625 206 C 560 246, 420 246, 350 206"/>
+        <path class="m-lane" d="M625 206 C 690 240, 770 240, 815 206"/>
+        <path class="m-lane" d="M625 206 C 700 286, 790 290, 846 264"/>
+        <path class="m-road" d="M60 150 L815 150"/>
+        <path class="m-road2" d="M150 150 L190 100 L130 62"/>
+        <path class="m-road2" d="M625 150 L700 92 L935 92"/>
+        <path class="m-trail" d="M612 142 L528 86"/>
+        <polygon class="m-mtn" points="468,112 505,50 542,112"/>
+        <circle class="m-stn" cx="60" cy="150" r="6"/>
+        <circle class="m-stn" cx="150" cy="150" r="6"/>
+        <circle class="m-stn" cx="240" cy="150" r="6"/>
+        <circle class="m-stn" cx="350" cy="150" r="6"/>
+        <circle class="m-stn" cx="460" cy="150" r="6"/>
+        <circle class="m-stn" cx="545" cy="150" r="6"/>
+        <rect class="m-pom" x="617" y="142" width="16" height="16"/>
+        <circle class="m-stn" cx="710" cy="150" r="6"/>
+        <circle class="m-stn" cx="815" cy="150" r="6"/>
+        <circle class="m-stn" cx="190" cy="100" r="5"/>
+        <circle class="m-stn" cx="130" cy="62" r="5"/>
+        <circle class="m-stn" cx="700" cy="92" r="5"/>
+        <circle class="m-stn" cx="815" cy="92" r="5"/>
+        <circle class="m-stn" cx="935" cy="92" r="6"/>
+        <circle class="m-port" cx="60" cy="206" r="4"/>
+        <circle class="m-port" cx="240" cy="206" r="4"/>
+        <circle class="m-port" cx="350" cy="206" r="4"/>
+        <circle class="m-port" cx="625" cy="206" r="5"/>
+        <circle class="m-port" cx="815" cy="206" r="4"/>
+        <ellipse class="m-isle" cx="874" cy="262" rx="30" ry="11"/>
+        <text class="m-lbl" x="60" y="180" text-anchor="middle">Mīsēnum</text>
+        <text class="m-lbl" x="150" y="180" text-anchor="middle">Baiae</text>
+        <text class="m-lbl" x="240" y="180" text-anchor="middle">Puteolī</text>
+        <text class="m-lbl" x="350" y="180" text-anchor="middle">Neāpolis</text>
+        <text class="m-lbl" x="460" y="180" text-anchor="middle">Herculāneum</text>
+        <text class="m-lbl" x="545" y="180" text-anchor="middle">Oplontis</text>
+        <text class="m-lbl-b" x="625" y="182" text-anchor="middle">Pompēiī</text>
+        <text class="m-lbl" x="710" y="180" text-anchor="middle">Stabiae</text>
+        <text class="m-lbl" x="815" y="180" text-anchor="middle">Surrentum</text>
+        <text class="m-lbl" x="202" y="104">Lacus Avernus</text>
+        <text class="m-sm" x="202" y="120">the way down</text>
+        <text class="m-lbl" x="118" y="58" text-anchor="end">Cūmae</text>
+        <text class="m-sm" x="118" y="74" text-anchor="end">the Sibyl</text>
+        <text class="m-lbl" x="505" y="130" text-anchor="middle">Vesuvius</text>
+        <text class="m-lbl" x="700" y="80" text-anchor="middle">Nūceria</text>
+        <text class="m-lbl" x="815" y="80" text-anchor="middle">Salernum</text>
+        <text class="m-lbl-b" x="935" y="80" text-anchor="middle">Paestum</text>
+        <text class="m-sm" x="935" y="114" text-anchor="middle">roses, twice a year</text>
+        <text class="m-lbl" x="874" y="292" text-anchor="middle">Capreae</text>
+        <text class="m-title" x="985" y="30" text-anchor="end">Sinus Cūmānus</text>
+        <text class="m-sm" x="985" y="48" text-anchor="end">the Bay of Naples</text>
+        <line class="m-road" x1="22" y1="262" x2="56" y2="262"/>
+        <text class="m-sm" x="64" y="266">road</text>
+        <line class="m-lane" x1="22" y1="284" x2="56" y2="284"/>
+        <text class="m-sm" x="64" y="288">boat</text>
+      </svg>
+    </div>
+    <p class="small muted">Schematic, not to scale. Mileages come from the Tabula Peutingeriana where it gives them, and from modern measurement otherwise.</p>
+
+    <h3>Time and the date</h3>
+    <p>Daylight is divided into twelve <span class="la">hōrae</span>, so an hour is longer in June than in October. The clock shows <span class="la">hōra I–XII</span> by day and the four watches by night. Dates use Kalends, Nones and Ides.</p>
+    <div class="callout">
+      <h4>Which 24th?</h4>
+      <p>The manuscripts of Pliny's letter give the ninth day before the Kalends of September, 24 August. A charcoal inscription found at Pompeii in 2018 is dated the sixteenth day before the Kalends of November, 17 October, and the autumn fruit and lit braziers in the ruins agree with an autumn date. The game uses <span class="la">a.d. IX Kal. Nov.</span>, 24 October. Both dates are “the ninth day before the Kalends”, and only the month differs. One constant switches it.</p>
+    </div>
+
+    <h3>Money</h3>
+    <p>Prices are stored as whole asses. The purse shows coins.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Coin</th><th>Metal</th><th class="num">Value in asses</th><th>For example</th></tr></thead>
+        <tbody>
+          <tr><td><span class="la up">as</span></td><td>copper</td><td class="num">1</td><td>A cup of Hedone's house wine</td></tr>
+          <tr><td><span class="la up">dupondius</span></td><td>brass</td><td class="num">2</td><td>Her better wine</td></tr>
+          <tr><td><span class="la up">sēstertius</span></td><td>brass</td><td class="num">4</td><td>Her Falernian; prices on notices, written HS</td></tr>
+          <tr><td><span class="la up">dēnārius</span></td><td>silver</td><td class="num">16</td><td>Larger purchases</td></tr>
+          <tr><td><span class="la up">aureus</span></td><td>gold</td><td class="num">400</td><td>Rent; Thiasus's price for his star donkey</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======================================================= VIII -->
+  <section id="collections">
+    <h2 class="sec"><span class="num">VIII</span>The donkey and collections</h2>
+
+    <h3>Lucius the donkey</h3>
+    <p>Nǐ Hǎo's kittens (<code>story/cats.js</code>) have food, happiness and health that change with play time, and the grandfather looks after them when you are away. The donkey uses the same model, with these differences:</p>
+    <ul>
+      <li>He follows you through streets, gates and boats with the follower code in <code>world/companion.js</code>.</li>
+      <li>He hates hay, loves pastries, and carries your things.</li>
+      <li>He understands Latin. You steer him with <code>command</code> steps, and a wrong command makes him do the wrong thing, usually in public.</li>
+      <li>He answers yes or no with a nod or a shake. Otherwise he says only “<span class="la">Ō!</span>”</li>
+      <li>He cannot eat roses early. In the novel Lucius is afraid of being burned as a sorcerer if he turns human in public. Whenever he gets close to roses, Photis stops him: <span class="la">Nōn hīc! Tē necābunt!</span> (“Not here! They'll kill you!”)</li>
+      <li>When an owner has him, he waits at that owner's map. The tablet's donkey app shows his last known place.</li>
+    </ul>
+
+    <h3>Pliny's notebook</h3>
+    <p>The Pokédex. Pliny gives it to you in Stage III and wants entries on animals, plants and stones, including his own odd claims, which he would like you to check. Each entry has a line of the <em>Natural History</em> in simplified Latin, the original, and where you saw the thing.</p>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>Entry</th><th>What Pliny says</th><th>Where you find it</th></tr></thead>
+        <tbody>
+          <tr><td><span class="la up">asinus</span></td><td>Poppaea bathed in the milk of 500 she-asses (11.238)</td><td>Lucius. “He's male.”</td></tr>
+          <tr><td><span class="la up">pīca</span></td><td>Magpies love words, and can die if they fail to learn a hard one (10.118)</td><td>Cicerō</td></tr>
+          <tr><td><span class="la up">rhododaphnē</span></td><td>Oleander is poison to donkeys, goats and sheep (24.90)</td><td>The road back from Paestum</td></tr>
+          <tr><td><span class="la up">delphīnus</span></td><td>A dolphin in the Lucrine lake carried a boy to school from Baiae to Puteoli (9.25)</td><td>Baiae</td></tr>
+          <tr><td><span class="la up">purpura</span></td><td>Double-dyed Tyrian purple once cost 1,000 denarii a pound (9.137)</td><td>The dyer</td></tr>
+          <tr><td><span class="la up">cochlea</span></td><td>The first snail farms (9.173)</td><td>The market</td></tr>
+          <tr><td><span class="la up">garum</span></td><td>Almost no liquid costs more except perfume (31.93)</td><td>Scaurus's shop</td></tr>
+          <tr><td><span class="la up">sulpur</span></td><td>Sulphur from the hills near Puteoli (35.174)</td><td>Puteoli</td></tr>
+          <tr><td><span class="la up">elephantus</span></td><td>Elephants worship the moon (8.1)</td><td>Pliny would like you to check</td></tr>
+          <tr><td><span class="la up">basiliscus</span></td><td>It kills with its breath; a weasel can kill it (8.78–79)</td><td>Pliny would like you to try</td></tr>
+          <tr><td><span class="la up">pūmex</span></td><td>Pumice, used for smoothing (36.154)</td><td>24 October</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Parietēs: the walls</h3>
+    <p>Real wall texts, collected as you read them. Each has its original spelling, a standard reading, a translation, a location and a source. CIL IV numbers here are from memory, except the two that roma-victrix already checked against the Ancient Graffiti Project. Check every one before it ships.</p>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>Text</th><th>Translation</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td><span class="la">Admiror, o paries, te non cecidisse ruinis, qui tot scriptorum taedia sustineas.</span></td><td>I'm amazed, wall, that you haven't fallen down, holding up the boring words of so many writers.</td><td>CIL IV 1904, found in several places</td></tr>
+          <tr><td><span class="la">Hedone dicit: assibus hic bibitur; dipundium si dederis, meliora bibes; quattus si dederis, vina Falerna bibes.</span></td><td>Hedone says: you can drink here for an as. Pay two and you'll drink better. Pay four and you'll drink Falernian.</td><td>CIL IV 1679</td></tr>
+          <tr><td><span class="la">Insula Arriana Polliana Cn. Allei Nigidi Mai locantur ex k. Iulis primis tabernae cum pergulis suis et cenacula equestria et domus. Conductor convenito Primum Cn. Allei Nigidi Mai ser.</span></td><td>For rent from 1 July in the Arriana Polliana block of Gnaeus Alleius Nigidius Maius: shops with their upper rooms, fine flats and a house. Renters, see Primus, his slave.</td><td>CIL IV 138</td></tr>
+          <tr><td><span class="la">Urna aenia pereit de taberna. Seiquis rettulerit, dabuntur HS LXV.</span></td><td>A bronze pot has gone missing from the shop. Whoever brings it back gets 65 sesterces.</td><td>CIL IV 64</td></tr>
+          <tr><td><span class="la">M. Cerrinium Vatiam aed. o. v. f. seribibi universi rogant.</span></td><td>All the late drinkers ask you to elect Marcus Cerrinius Vatia aedile. (Another notice has the petty thieves backing him.)</td><td>CIL IV 581, 576</td></tr>
+          <tr><td><span class="la">Fullones ululamque cano, non arma virumq.</span></td><td>I sing of fullers and an owl, not arms and the man.</td><td>CIL IV 9131, at a fullery</td></tr>
+          <tr><td><span class="la">Quisquis amat valeat, pereat qui nescit amare; bis tanti pereat quisquis amare vetat.</span></td><td>Good luck to lovers. Death to anyone who can't love, and double death to anyone who forbids it.</td><td>CIL IV 4091</td></tr>
+          <tr><td><span class="la">Amantis ut apis vita mellita exigunt. / Velle.</span></td><td>Lovers live sweetly, like bees. / If only!</td><td>CIL IV 8408a–b, AGP-EDR175601 <span class="tag real">checked</span></td></tr>
+          <tr><td><span class="la">Suspirium puellarum Celadus thraex.</span></td><td>Celadus the Thracian, who makes the girls sigh.</td><td>CIL IV 4342</td></tr>
+          <tr><td><span class="la">Miximus in lecto. Fateor, peccavimus, hospes. Si dices quare: nulla matella fuit.</span></td><td>We wet the bed. I admit it, host, we did wrong. If you ask why: there was no chamber pot.</td><td>CIL IV 4957, at an inn</td></tr>
+          <tr><td><span class="la">Successus textor amat coponiaes ancilla nomine Hiredem, quae quidem illum non curat.</span></td><td>Successus the weaver loves the innkeeper's maid, Iris, who doesn't care about him at all. (A rival answers on the same wall.)</td><td>CIL IV 8258–8259</td></tr>
+          <tr><td><span class="la">C. Pumidius Dipilus heic fuit a.d. V nonas Octobreis M. Lepid. Q. Catul. cos.</span></td><td>Gaius Pumidius Dipilus was here, 3 October 78 BC.</td><td>CIL IV 1842</td></tr>
+          <tr><td><span class="la">SATOR AREPO TENET OPERA ROTAS</span></td><td>A word square that reads the same four ways. Nobody knows what Arepo means.</td><td>CIL IV 8623</td></tr>
+          <tr><td><span class="la">Itis foras rixsatis.</span></td><td>Get out if you're going to fight! (The landlord, in a painted dice fight.)</td><td>CIL IV 3494, the tavern of Salvius</td></tr>
+          <tr><td><span class="la">Apollinaris, medicus Titi imp., hic cacavit bene.</span></td><td>Apollinaris, doctor to the emperor Titus, had a good crap here.</td><td>CIL IV 10619, Herculaneum, AGP-EDR073355 <span class="tag real">checked</span></td></tr>
+          <tr><td><span class="la">Cave canem.</span> / <span class="la">Salve lucru.</span></td><td>Beware of the dog. / Welcome, profit!</td><td>Doorway mosaics, House of the Tragic Poet and House of Siricus</td></tr>
+          <tr class="vulg" hidden><td><span class="la">Hic ego puellas multas futui.</span></td><td>Here I fucked a lot of girls.</td><td>CIL IV 2175, the lupanar</td></tr>
+          <tr class="vulg" hidden><td><span class="la">Lucilla ex corpore lucrum faciebat.</span></td><td>Lucilla made money from her body.</td><td>CIL IV 5203</td></tr>
+          <tr class="vulg" hidden><td><span class="la">Nicia cinaede cacator.</span></td><td>Nicias, you shameless shitter.</td><td>The thermopolium in Regio V, excavated 2019–2020</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted vulg-note">Three explicit rows are hidden. Turn on Vulgāria at the top of the page to show them.</p>
+
+    <h3>Ēventa</h3>
+    <p>The Forrest Gump cards from section III, collected for the end credits.</p>
+  </section>
+
+  <!-- ======================================================= IX -->
+  <section id="lastday">
+    <h2 class="sec"><span class="num">IX</span>The last day</h2>
+    <p>Most of Pompeii's people seem to have got away. About 1,150 victims have been found in the excavated two-thirds of the town, out of perhaps 10,000 people, and historians have traced Pompeian family names to Neapolis, Puteoli and other towns after 79. In this game, the reason so many got out is you. Nǐ Hǎo ends with a gate change announced only in Mandarin. This game ends with a rescue run in Latin.</p>
+
+    <h3>The accidental fleet</h3>
+    <p>All through Stages II and III, quests that seem to have nothing to do with each other bring boats to Pompeii's harbour for 24 October. Nobody connects them until the harbour master, Gāvius, complains at breakfast: <span class="la">Nāvēs, nāvēs, nāvēs! Ubi meam pōnam?</span> (“Boats, boats, boats! Where do I put mine?”). The first quest is required, so every player has a fleet. Each optional one makes it bigger.</p>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>Quest</th><th>Why its boats are in Pompeii on the 24th</th><th>Adds</th></tr></thead>
+        <tbody>
+          <tr><td><span class="la up">Dō ut dēs</span><br><span class="small muted">Stage III, required</span></td><td>Mithras's price for blessing the roses: boats for the ship procession at Isis's autumn festival. They come early for the rehearsal.</td><td>30 boats</td></tr>
+          <tr><td><span class="la up">Phasēlus ille</span><br><span class="small muted">Publius</span></td><td>Publius has hired every pleasure boat he can find for a serenade under Rectina's villa that evening.</td><td>12 boats, and Rectina</td></tr>
+          <tr><td><span class="la up">Scombrī</span><br><span class="small muted">Scaurus</span></td><td>You wrote the contracts that book every fishing boat for Scaurus's great mackerel run.</td><td>20 fishing boats</td></tr>
+          <tr><td><span class="la up">Rēgāta</span><br><span class="small muted">Sextus, mischief</span></td><td>Sextus bet the Nucerians a boat race on the Sarno, and you “borrowed” two warships from Misenum for it.</td><td>2 warships</td></tr>
+          <tr><td><span class="la up">Spectātōrēs</span><br><span class="small muted">Thiasus</span></td><td>Boats bring the audience from Puteoli and Neapolis for the donkey show on the 25th.</td><td>15 boats</td></tr>
+          <tr><td><span class="la up">Falernum</span><br><span class="small muted">Hedone</span></td><td>A barge of Falernian for the festival.</td><td>1 barge</td></tr>
+          <tr><td><span class="la up">Fēriae</span><br><span class="small muted">Celadus</span></td><td>The striking gladiators won a holiday on Capri, and their boats are waiting.</td><td>3 boats, and rowers</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>The warning run</h3>
+    <ul>
+      <li>It starts when the cloud goes up. Before that, nobody believes you. Try it in Stage III: <span class="la">Mōns ārdēbit!</span> (“The mountain will burn!”) <span class="la">Et ego sum Iuppiter.</span> (“And I'm Jupiter.”) A few people listen anyway, and they count.</li>
+      <li>The town is split into streets. Each Roman hour the pumice gets deeper, some streets close, and the sky gets darker, so you choose your route.</li>
+      <li>Number matters. Shout <span class="la">Fugite!</span> to a crowd and the crowd runs. Shout <span class="la">Fuge!</span> and one man runs while everyone else watches him go.</li>
+      <li>The destination matters. <span class="la">Ad nāvēs!</span> sends people to the harbour, the fastest way out while there are boats. <span class="la">Ad portam Nūcerīnam!</span> sends them out by road, which also counts.</li>
+      <li>Cicerō the magpie picks up your shout and spreads it to the next streets. Pliny says magpies love words, and this one has finally found one.</li>
+      <li>Everyone ties a pillow to their head with a cloth, as Pliny's party did at Stabiae. It is the funniest detail in Pliny's letter, and it is real.</li>
+    </ul>
+
+    <h3>The stubborn ones</h3>
+    <p>Short encounters where the right Latin, usually a subjunctive, gets someone moving.</p>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>Who</th><th>The problem</th><th>What works</th></tr></thead>
+        <tbody>
+          <tr><td>Milo</td><td>He will not leave without his money chest. At the boat, the boatman says <span class="la">Aut tū aut arca!</span> (“You or the chest!”)</td><td><span class="la">Pecūnia nōn natat.</span> Money does not swim.</td></tr>
+          <tr><td>Modestus the baker</td><td>His bread is still in the oven.</td><td><span class="la">Pānēs manēbunt; tū venī!</span> (“The loaves stay; you come!”) He leaves 81 loaves behind, the ones archaeologists found.</td></tr>
+          <tr><td>Thiasus</td><td>He will not go without his star donkey.</td><td>Explain that the donkey is now a man. He brings Lucius anyway.</td></tr>
+          <tr><td>The fullers</td><td>They insist on bringing their urine pots.</td><td>Let them. <span class="la">Pecūnia nōn olet.</span></td></tr>
+          <tr><td>Pamphile</td><td>She refuses to be seen running.</td><td>She doesn't run. She turns into an owl and flies to Surrentum.</td></tr>
+          <tr><td>Avus</td><td>An old soldier does not run.</td><td><span class="la">Ōrō tē ut veniās.</span> It works after you listen to his three best stories.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>The sea and the count</h3>
+    <p>The boats leave from the Sarno harbour in the first hours, before pumice fills the shore, and sail south for Surrentum. Offshore you pass Pliny's warships going the other way to help. He waves, still dictating to his secretary, and sails on toward Stabiae. Night falls early. The boats light lamps, and Publius finally sings.</p>
+    <p>At dawn on the beach at Surrentum, Gāvius counts everyone off the boats and paints the total in Roman numerals: <span class="la">servātī</span>, the saved. Every ending is happy. A bigger count means a bigger party on the beach and more familiar faces in the epilogue. The main cast always gets out.</p>
+
+    <h3>What really happened</h3>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>When</th><th>What happened (Pliny the Younger, <em>Letters</em> 6.16)</th><th>In the game</th></tr></thead>
+        <tbody>
+          <tr><td>24 Oct., about the seventh hour</td><td>A cloud like an umbrella pine rises from the mountain. At Misenum, Pliny's sister points it out (6.16.4–5).</td><td><code>s4_nubes</code></td></tr>
+          <tr><td>Afternoon</td><td>Rectina's note reaches Pliny. He turns his trip into a rescue and launches the quadriremes (6.16.8–9).</td><td>You pass his ships at sea</td></tr>
+          <tr><td>Afternoon to night</td><td>Pumice falls on Pompeii, nearly three metres in all. Roofs give way under it.</td><td>The warning run; streets close as it deepens</td></tr>
+          <tr><td>Evening</td><td>Pliny lands at Stabiae, bathes, dines and sleeps at Pomponianus's villa (6.16.12–13).</td><td>Offscreen</td></tr>
+          <tr><td>Night</td><td>The first surges reach Herculaneum.</td><td>You are at sea, heading south</td></tr>
+          <tr><td>25 Oct., around dawn</td><td>The surges reach Pompeii. On the shore at Stabiae, Pliny dies (6.16.18–20).</td><td>The count on the beach at Surrentum</td></tr>
+          <tr><td>Two days later</td><td>His body is found, looking “more like a man asleep than dead” (6.16.20).</td><td>The epilogue</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Tone</h3>
+    <ul>
+      <li>Nobody dies on screen, and there are no body casts.</li>
+      <li>The jokes stay, but they are about the people, never about the disaster.</li>
+      <li>Pliny's death happens offscreen. In the epilogue his nephew tells it gently: his uncle went to help people, and that night he slept so soundly that the household could hear him snoring (6.16.13).</li>
+    </ul>
+
+    <h3>The last reading</h3>
+    <p>In the epilogue at Misenum, you give Pliny's notebook to his nephew, who stayed home reading Livy while the ground shook (6.20.5). Then the game shows a passage of the letter, every word tappable, with the reading meter:</p>
+    <blockquote>
+      <p><span class="la">Cervīcālia capitibus imposita linteīs cōnstringunt; id mūnīmentum adversus incidentia fuit. Iam diēs alibī, illīc nox omnibus noctibus nigrior dēnsiorque; quam tamen facēs multae variaque lūmina solvēbant.</span></p>
+      <p class="muted small">They put pillows on their heads and tied them on with cloths, as protection against falling stones. It was day elsewhere by now. There it was night, blacker and thicker than any night, though many torches and lamps of every kind relieved it. (<em>Letters</em> 6.16.16–17)</p>
+    </blockquote>
+  </section>
+
+  <!-- ======================================================= X -->
+  <section id="engine">
+    <h2 class="sec"><span class="num">X</span>Engine</h2>
+    <p>Nǐ Hǎo is plain ES modules on a 2D canvas, with no build step and no libraries. Its own comments are clear and its data formats are simple, so following its architecture is the fastest path. This section maps every system, from its source as served on 5 October 2026.</p>
+    <div class="callout">
+      <h4>Reusing its code</h4>
+      <p>The author has said code reuse is fine, in your Reddit conversation in October 2026. Ask them to put that in writing, ideally as a license file in their code, and credit them in the game. With that, the plan is to fork their code rather than rewrite it.</p>
+    </div>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>System</th><th>How Nǐ Hǎo does it</th><th>Salvēte, Pompēiī</th></tr></thead>
+        <tbody>
+          <tr><td>Boot and loop</td><td><code>main.js</code> wires the event bus, input, scene router, renderer, saves, audio, speech, lexicon, transitions, world, HUD and touch controls. The frame time is capped at 0.05 s. It autosaves every 15 s and when the tab is hidden.</td><td>Same.</td></tr>
+          <tr><td>Scenes</td><td><code>core/sceneRouter.js</code>: a stack. The top scene updates. Drawing starts from the highest opaque scene, so the phone sits over a frozen world.</td><td>Same.</td></tr>
+          <tr><td>State</td><td><code>core/gameState.js</code>: one JSON object with profile, position, flags, items, money, transit card, trip, ride, lexicon, settings and stats. <code>migrateState</code> fills in new keys. Saved in localStorage, with JSON export and import.</td><td>Same. The card, trip and ride become one journey. Add the donkey, fame, infamy, endings, notebook, walls, cards and the Roman date.</td></tr>
+          <tr><td>Quests</td><td><code>Q(level, id, who, title, steps, {stage, unlock, optional})</code>. Each step is a flag test, so quests store nothing. A stage ends when all its required quests are done.</td><td>Same, plus quests that can finish by more than one route.</td></tr>
+          <tr><td>Tasks</td><td><code>dialogue/tasks/*.js</code>: a graph of nodes <code>{say, mood, listen, task, step, next}</code>. <code>parseTask</code> checks the graph and lists the words each node trains.</td><td>Same shape. Lines become <code>[Latin, English]</code>. A task may define named outcomes.</td></tr>
+          <tr><td>Steps</td><td>choice, build, select, pay, mappick, menu, shoot, route, none. Each returns <code>{el, hint(), onKey(e), update?(dt)}</code> and reports with <code>ctx.answer({correct, react, playerLine, soft})</code>.</td><td>All kept. Add inflect, command, duel, dice, inscribe and sort. Answers may carry an <code>outcome</code>.</td></tr>
+          <tr><td>Encounters</td><td><code>dialogue/encounterScene.js</code>: Patience 100, minus 20 a mistake; Confidence plus 16 a right answer; Patience 0 fails; stars from hints and mistakes.</td><td>Same numbers to start. Meters read PATIENTIA and FIDŪCIA.</td></tr>
+          <tr><td>Lexicon</td><td><code>lexicon/hskData.js</code> rows <code>[id, hanzi, pinyin, en, level, category, example]</code>. <code>lexicon.js</code> splits text by longest match. Word states run on a small transition table.</td><td>Rows become lemmas with dictionary entries. Splitting becomes parsing (section VI). Endings get the same states.</td></tr>
+          <tr><td>Word popover</td><td><code>dialogue/hanziText.js</code>: tap a word to see pinyin, meaning, level and state. Free.</td><td>First tap: a Latin explanation, free. Second tap: lemma, meaning and parse, “<span class="la">asinum</span>: <span class="la">asinus, -ī</span> m., accusative singular”, which marks the word as looked up (section V).</td></tr>
+          <tr><td>Trainer</td><td><code>lexicon/trainer.js</code>: five modes, decks, 10 cards a session, Leitner boxes, a day streak.</td><td>Six modes (section VI).</td></tr>
+          <tr><td>Maps</td><td><code>world/maps/*.js</code>: a grid of tile letters painted with <code>createGrid</code>, props, NPCs with async <code>talk(api, world, npc)</code>, warps, things to examine, and <code>onEnter</code>. <code>streetGen.js</code> builds a 40×28 street for every station without a hand-made map.</td><td>Same. The street generator becomes a city-block generator.</td></tr>
+          <tr><td>Script API</td><td><code>say, choose, wait, toast, announce, flag, has, encounter, openPhone, stageComplete, metroMap, warp, card, loadMap, sfx, player</code></td><td>Same, plus <code>chase, fine, outcome, tremor</code>. <code>metroMap</code> becomes the travel map.</td></tr>
+          <tr><td>Transit</td><td><code>metro/*</code>: real station sequences for six lines and the Maglev, routes with transfers, fares by distance, walkable stations, rides with announcements. The wrong direction is caught at the doors.</td><td>Roads and sea lanes, carts and boats, fares in asses. The wrong boat goes to Capri.</td></tr>
+          <tr><td>Followers</td><td><code>world/companion.js</code>: who follows you is worked out from flags.</td><td>Same: Lucius as a donkey and as a man, Photis, Avus, Sextus.</td></tr>
+          <tr><td>Pets</td><td><code>story/cats.js</code>: food, happiness and health over play time.</td><td>The donkey (section VIII).</td></tr>
+          <tr><td>Profile</td><td><code>story/profile.js</code>: name, country and look, with placeholders like <code>{NAME}</code> and <code>{C}</code>.</td><td>Adds grammatical gender, and placeholders that carry case.</td></tr>
+          <tr><td>Voice</td><td><code>audio/speech.js</code>: recorded clips first (made with macOS voices), then the browser's Chinese voice, then a synth driven by the tones.</td><td>Your studio's takes, then text (section XI).</td></tr>
+          <tr><td>Music and sound</td><td><code>audio/music.js</code> and <code>sfx.js</code>: generated chiptune from chord loops and seeded melodies; every effect synthesized, including a train rumble.</td><td>Same engine with Roman scales and timbres. The rumble becomes the earthquake.</td></tr>
+          <tr><td>Art</td><td><code>assets/*</code>: a painter, 16×16 tiles that carry their gameplay properties, 16×32 characters built from parts, 64×64 portraits with four expressions.</td><td>Same, with new palettes and parts (section XII).</td></tr>
+          <tr><td>Title</td><td><code>ui/titleScene.js</code>: the Bund at night, drawn by the world renderer; character creation; a red seal stamps down.</td><td>The Forum at dusk under Vesuvius; the title is painted on like an election notice.</td></tr>
+          <tr><td>Settings</td><td>Pinyin, music, sound, voice speed, speak tiles, zoom, touch controls, interface size.</td><td>Macrons, case colours (they count as a hint), voice speed, speak tiles, zoom, touch, size, Vulgāria.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>A task file</h3>
+    <p>Stage I, Milo's door, in the same shape as Nǐ Hǎo's <code>familyDinner.js</code>. It shows a choice with joke answers, a build step with wrong-case tiles, a listen-only line, and a bad-idea button.</p>
+<pre><code><span class="cmt">// Gradus I · Milo's door: say who you are, ask for Lucius, pay the miser.</span>
+export default {
+  id: 'milo_door',
+  title: 'Domus Milōnis',
+  npc: 'milo',
+  npcName: { la: 'Milō', en: 'Milo · Lucius’s host' },
+  backdrop: 'atrium',
+  start: 'quis',
+  reward: { flag: 'metMilo', toast: { icon: 'door', text: 'Lūcium invēnistī!' } },
+  outcomes: {
+    pushedIn: { flag: 'pushedPastMilo', infamia: 5, script: 'miloShouts' },
+  },
+  nodes: {
+    quis: {
+      say: ['Quis es? Quid vīs?', 'Who are you? What do you want?'],
+      task: 'Tell him who you are.',
+      step: { type: 'choice', options: [
+        { la: '{NAME} sum.', en: 'I am {NAME}.', correct: true },
+        { la: 'Asinus sum.', en: 'I am a donkey.', react: ['Nōndum.', 'Not yet.'] },
+        { la: 'Milō sum.', en: 'I am Milo.', react: ['Nōn es! Ego Milō sum!', 'You are not! I am Milo!'] },
+      ] },
+      next: 'quem',
+    },
+    quem: {
+      say: ['Quem quaeris?', 'Who are you looking for?'],
+      task: 'Lucius is the one being looked for, so he takes the accusative.',
+      step: {
+        type: 'build',
+        target: ['Lūcium', 'quaerō'],
+        distractors: ['Lūcius', 'Lūciō', 'quaeris'],
+        order: 'free',
+        en: 'I am looking for Lucius.',
+        reacts: { 'Lūcius': ['Lūcius quaerit? Lūcius dormit.', 'Lucius is looking? Lucius is asleep.'] },
+      },
+      next: 'oleum',
+    },
+    oleum: {
+      say: ['Hīc habitat. Sed oleum nōn grātuītum est. Ūnus as!', 'He lives here. But lamp oil isn’t free. One as!'],
+      listen: true,
+      task: 'Pay for the lamp oil.',
+      step: {
+        type: 'pay', price: 1, words: ['unus', 'as'],
+        alt: [{ la: 'Nōn solvō. Intrō!', en: 'I’m not paying. I’m going in!', outcome: 'pushedIn' }],
+      },
+      next: 'end',
+    },
+  },
+};</code></pre>
+
+    <h3>Word list rows and parsing</h3>
+<pre><code><span class="cmt">// [id, lemma, dictionary entry, paradigm, English, level, category, example?]</span>
+['asinus', 'asinus', 'asinus, -ī m.', 'n2', 'donkey', 1, 'animal', ['Lūcius asinus est.', 'Lucius is a donkey.']],
+['rosa', 'rosa', 'rosa, -ae f.', 'n1', 'rose', 1, 'plant'],
+['quaero', 'quaerō', 'quaerō, -ere, quaesīvī, quaesītum', 'v3', 'look for; ask', 1, 'verb'],
+['volo_velle', 'volō', 'volō, velle, voluī', 'irr', 'want', 1, 'verb'],
+['volo_volare', 'volō', 'volō, -āre, -āvī, -ātum', 'v1', 'fly', 3, 'verb'],
+
+lexicon.parse('asinum');   <span class="cmt">// [{ id: 'asinus', cell: 'n2.acc.sg' }]</span>
+lexicon.parse('volō');     <span class="cmt">// two readings: the node must name one in `readings`</span>
+lexicon.parse('rosāque');  <span class="cmt">// rosā (ablative) + -que</span></code></pre>
+
+    <h3>State and constants</h3>
+<pre><code><span class="cmt">// New keys on top of Nǐ Hǎo's state (card, trip and ride removed).</span>
+money: 20,                   <span class="cmt">// in asses</span>
+journey: null,               <span class="cmt">// { from, to, by: 'pedes' | 'cisium' | 'navis' }</span>
+date: { day: 64, hora: 3 },  <span class="cmt">// day of the year (64 = 5 March), Roman hour</span>
+asinus: null,                <span class="cmt">// { where, full, happy, health, tricks }</span>
+forms: {},                   <span class="cmt">// ending records, same shape as lexicon records</span>
+fama: 0, infamia: 0,
+notebook: {}, walls: {}, eventa: {},
+
+<span class="cmt">// config.js: Nǐ Hǎo's numbers, unchanged to start</span>
+export const MASTERY_CLEAN_RUNS = 2;
+export const PATIENCE_MAX = 100;
+export const PATIENCE_PENALTY = 20;
+export const CONFIDENCE_GAIN = 16;
+export const SRS_MINUTES = [1, 10, 1440, 4320, 10080, 23040];
+export const ERUPTION = { month: 10, day: 24, hora: 7 };  <span class="cmt">// month: 8 for the August date</span></code></pre>
+  </section>
+
+  <!-- ======================================================= XI -->
+  <section id="voice">
+    <h2 class="sec"><span class="num">XI</span>Voice and sound</h2>
+    <p>Text comes first. Every line works without audio. Nǐ Hǎo already handles a missing voice: a listen-only line shows its text when no voice is available. We keep that behaviour.</p>
+    <h3>Your studio</h3>
+    <p>roma-victrix's <code>voice-studio.html</code> records takes per line. Each take is keyed by line id, voice (male or female) and language, and is versioned by a hash of the Latin and English text. Editing a line marks its old takes “script review needed”. A session exports as JSON with the audio inside. The plan:</p>
+    <ol>
+      <li>A script, <code>tools/voice-lines.mjs</code>, walks every task and map and writes the line catalogue in the studio's shape: <code>{id, role, mood, la, en, version, context}</code>. Ids look like <code>task.milo_door.quis</code>.</li>
+      <li>Copy the studio into the new project and point it at that catalogue. It is your code, so copying is fine.</li>
+      <li>A second script, <code>tools/import-voices.mjs</code>, turns an exported session into audio files and a <code>manifest.json</code>. The game plays a take only if its version matches the current text, the same check the studio makes.</li>
+      <li>Lines with <code>{NAME}</code> are recorded without the name, as Nǐ Hǎo does. Lines with gendered words get two catalogue entries.</li>
+    </ol>
+    <h3>What to record first</h3>
+    <ol>
+      <li>The donkey's “<span class="la">Ō!</span>”, in several moods.</li>
+      <li>Listen-only lines, because they cannot work as designed without audio.</li>
+      <li>The town crier's news.</li>
+      <li>The shouts of the last day, <span class="la">Fugite! Ad nāvēs!</span>, in many voices, so the streets sound full.</li>
+      <li>The 600 words of the word list. They play on every tap and tile, so they give the most value per minute.</li>
+      <li>Avus and Pliny.</li>
+    </ol>
+    <p>You record the men and your wife records the women, in the studio's male and female slots. A synthesized fallback for missing words is possible, because Latin spelling is regular, but it is optional and needs a listening test first.</p>
+    <h3>Music and effects</h3>
+    <p>The music engine stays: chord loops and seeded melodies that repeat every eight bars. The scales change from pentatonic to Dorian and Phrygian, and the timbres to reed pipe, lyre, frame drum and finger cymbals. Themes: the Forum, a tavern, the gladiators' barracks, the sea, an encounter, and a low drone for the last day. All effects stay synthesized: coins, wooden shutters, fountains, cart wheels on stone, a magpie, a braying donkey, the crowd at the games. Nǐ Hǎo's train rumble becomes the earthquake.</p>
+  </section>
+
+  <!-- ======================================================= XII -->
+  <section id="art">
+    <h2 class="sec"><span class="num">XII</span>Art</h2>
+    <p>Everything is still made in code with Nǐ Hǎo's pipeline. roma-victrix's painted style stays with that game; this one is pixel art.</p>
+    <ul>
+      <li><strong>Palette.</strong> Pompeian pigments: cinnabar and red ochre, yellow ochre, Egyptian blue, green earth, carbon black and lime white. Streets are grey lava stone.</li>
+      <li><strong>Tiles.</strong> Paving with stepping stones and ruts, kerbs, fountains with carved faces, brick and stone walls, painted plaster in Fourth-Style panels, shop counters with sunken jars, wooden shutters, atrium pools, garden courts, mosaics, house shrines and tombs. Walls carry readable notices and graffiti.</li>
+      <li><strong>Props.</strong> Amphorae, storage jars, millstones, ovens, looms, fullers' tubs, strigils, oil lamps, braziers, dining couches, statues and altars.</li>
+      <li><strong>People.</strong> Tunics with stripes by rank, togas for citizens only, the palla and stola, tall Flavian curls for rich women, marines, gladiators of each type, priests of Isis in linen. Enslaved people dress like everyone else; the Romans once considered a distinctive dress and decided against it, so slaves would not count how many they were (Seneca, <em>On Mercy</em> 1.24).</li>
+      <li><strong>Lucius.</strong> A donkey sprite at 32×32 with four directions, garland and pastry variants, and transformation frames both ways. Pamphile gets an owl transformation.</li>
+      <li><strong>Vesuvius.</strong> Visible from every outdoor map, green with vines until Stage IV. On the last day: a darkening sky, falling pumice, a pumice layer that thickens on the ground tiles, lamplight, ash haze, screen shake, and townspeople with pillows tied to their heads.</li>
+      <li><strong>Boats.</strong> Fishing boats, pleasure boats with awnings, a wine barge and two warships, all crowded into the harbour on the last day. Each has its owner and its silly reason for being there.</li>
+      <li><strong>The tablet.</strong> The phone becomes a wax tablet, opened with <kbd>Tab</kbd> or <kbd>M</kbd>. Its apps: Verba (words), Exercitātiō (trainer), Epistulae (letters), Negōtia (quests), Asinus (the donkey), Iter (travel), Plīnius (the notebook), Parietēs (the walls) and Optiōnēs (settings).</li>
+    </ul>
+  </section>
+
+  <!-- ======================================================= XIII -->
+  <section id="rules">
+    <h2 class="sec"><span class="num">XIII</span>Content rules</h2>
+    <h3>Evidence</h3>
+    <ul>
+      <li>The roma-victrix rule applies: keep attested text, standard reading, translation and newly written lines apart, and label which is which.</li>
+      <li>Every CIL number is checked against the Ancient Graffiti Project or the Epigraphik-Datenbank Clauss–Slaby before it ships.</li>
+      <li>Every historical fact a quest uses carries a source in the data. After the quest, the game shows it as a short <span class="la">Vērum est</span> (“It's true”) note, the way Nǐ Hǎo's locals each tell you something true.</li>
+      <li>Invented people, places and lines are marked invented in the data.</li>
+    </ul>
+    <h3>Apuleius's dark side becomes comedy</h3>
+    <p>We keep the novel's shape: the curiosity, the transformation, the robbers, the fake priests, the mill, the soldier, the cooks, Cupid and Psyche, and the kindness of Isis at the end. Everything dark is turned into comedy.</p>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>In the novel</th><th>In the game</th></tr></thead>
+        <tbody>
+          <tr><td>The robbers are brutal killers.</td><td>They are hopeless and sentimental. They argue about grammar and cry at the Cupid and Psyche story.</td></tr>
+          <tr><td>Charite's story ends in murder and revenge.</td><td>She marries Tlepolemus, and you are a witness at the wedding.</td></tr>
+          <tr><td>A boy tortures the donkey.</td><td>A boy dresses Lucius up in hats and sells rides on him.</td></tr>
+          <tr><td>The begging priests cheat and abuse their followers.</td><td>They are cheerful con men with one oracle for every question.</td></tr>
+          <tr><td>The baker's wife hides her lover, and the baker's revenge is sexual.</td><td>The lover hides under a kneading trough, Lucius steps on his fingers, and the baker makes him turn the mill for a day.</td></tr>
+          <tr><td>A soldier beats a gardener.</td><td>A loud soldier who swings and keeps missing, while you translate.</td></tr>
+          <tr><td>Lucius is to mate with a condemned woman in the arena.</td><td>Thiasus casts Lucius as the dancing star of a pantomime, <em>The Judgment of Paris</em>.</td></tr>
+          <tr><td>Owners beat the donkey.</td><td>Slapstick. Lucius kicks back, and owners slip in what he leaves behind.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>People and suffering</h3>
+    <ul>
+      <li><strong>Slavery.</strong> Pompeii was full of enslaved people. They are characters with names and goals, such as Photis and Primus, and some quests help them toward freedom. The player never buys or owns a person.</li>
+      <li><strong>Sex work.</strong> The lupanar is a real building, and the joke is on the player, who cannot pay. No explicit images. Explicit wall texts appear only with Vulgāria on.</li>
+      <li><strong>Death.</strong> Nobody dies on screen. The last day is about the people who got away (section IX).</li>
+    </ul>
+    <h3>How vulgar</h3>
+    <p>Three settings. <strong>Default</strong> is a bit vulgar: insults, toilet jokes, the Apollinaris graffito, and a magpie that swears mildly. <strong>Vulgāria</strong> adds the sexually explicit graffiti and the magpie's full vocabulary. <strong>Schola</strong> removes the crude jokes too, so teachers can use the game in class; there the magpie only says <span class="la">Cavē!</span></p>
+  </section>
+
+  <!-- ======================================================= XIV -->
+  <section id="plan">
+    <h2 class="sec"><span class="num">XIV</span>Build plan</h2>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>Step</th><th>Work</th><th>Done when</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>Get the author's permission in writing. Fork Nǐ Hǎo's code. Copy the voice studio.</td><td>The fork runs, with the author credited.</td></tr>
+          <tr><td>1</td><td>Strip the fork down to its engine. Remove Shanghai's maps, tasks and words; keep scenes, state, saves, input, renderer, transitions, overworld, encounters and steps.</td><td>You can walk a test map and finish a test task.</td></tr>
+          <tr><td>2</td><td>Latin core: word list format, paradigm generator, parser, lint, macron setting, and four trainer modes.</td><td>Every form of 120 test lemmas matches a reference table, and lint passes.</td></tr>
+          <tr><td>3</td><td>Vertical slice: Stage I from arrival to “<span class="la">Asinus!</span>”, the bakery side quest, one mischief chase, the donkey following you, and 50 recorded lines.</td><td>Three to five Latin learners play it. They understand the Mastery and hint rules, and the case tiles teach case.</td></tr>
+          <tr><td>4</td><td>Stages II and III, the new steps, the travel map, the notebook, the walls, the poet's chain.</td><td>Both stages can be finished, and every quest has a source note.</td></tr>
+          <tr><td>5</td><td>Stage IV and the epilogue: the accidental fleet, the warning run, the stubborn townspeople, the count, the last reading.</td><td>A full playthrough from title screen to credits.</td></tr>
+          <tr><td>6</td><td>Polish: art, music, voices, accessibility, and a review of every Latin line by a Latinist.</td><td>The review is done and every CIL number is checked.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Tests</h3>
+    <ul>
+      <li><strong>Unit:</strong> paradigms against reference tables, the parser on hard cases, the mastery rules including first-try credit and lookups.</li>
+      <li><strong>Lint:</strong> every task graph, every line parsed, every wrong option with its own reaction, every quest with a source.</li>
+      <li><strong>Scripted play:</strong> a browser run through the slice that uses the visible controls.</li>
+      <li><strong>People:</strong> real learners. Script tests cannot tell us whether a joke lands or whether a hint helps.</li>
+    </ul>
+  </section>
+
+  <!-- ======================================================= XV -->
+  <section id="questions">
+    <h2 class="sec"><span class="num">XV</span>Open questions</h2>
+    <p>Answered since Draft 1: code reuse is fine, the grammar follows <em>Familia Romana</em>, your wife records the women's lines, and Apuleius's dark side becomes comedy.</p>
+    <ul>
+      <li><strong>Pliny.</strong> Keep his death, offscreen and told gently by his nephew, or let him live in this lighter version? I'd keep it: the letter that closes the game exists because he died.</li>
+      <li><strong>The count.</strong> Show the number of people saved, in Roman numerals, like a score? I'd show it, and make every ending a happy one.</li>
+      <li><strong>Early warnings.</strong> Should warnings before the cloud do anything? I'd make them a comic side quest that mostly fails, where a few people listen and count.</li>
+      <li><strong>Vulgarity.</strong> Is “a bit vulgar” right as the default, with explicit graffiti behind Vulgāria and a clean Schola setting?</li>
+      <li><strong>Title.</strong> Keep <em>Salvēte, Pompēiī</em>, which is plural because Pompeii is a plural noun? Other options: <em>Asinus Pompēiānus</em>, or simply <em>Ō!</em></li>
+      <li><strong>Date.</strong> 24 October or 24 August?</li>
+      <li><strong>Citizenship.</strong> The player is a non-citizen, which makes the fleet plot work. Should the epilogue skip ahead to AD 105 for the citizenship diploma?</li>
+    </ul>
+  </section>
+
+  <section id="sources">
+    <h2 class="sec"><span class="num">·</span>Sources</h2>
+    <ul class="small">
+      <li><em>Nǐ Hǎo, Shanghai</em>: the JavaScript modules under <code>/play/src/</code> and the landing page, read on 5 October 2026.</li>
+      <li>roma-victrix: <code>voice-studio.html</code>, <code>src/voice-store.js</code>, <code>src/dialogue.js</code>, and <code>docs/design/09-citizen-voice-and-graffiti.md</code> for the evidence rule and the two checked graffiti.</li>
+      <li>Apuleius, <em>Metamorphoses</em> 1–11. Catullus 2, 3, 4, 5, 8, 11, 12, 13, 42, 85. Terence, <em>Phormio</em> and <em>Eunuchus</em>.</li>
+      <li>Hans Ørberg, <em>Lingua Latina per se Illustrata, Pars I: Familia Romana</em>.</li>
+      <li>Pliny the Elder, <em>Natural History</em> 8.1, 8.78–79, 9.25, 9.137, 9.173, 10.118, 11.238, 18.72, 24.90, 31.93, 35.174, 36.154.</li>
+      <li>Pliny the Younger, <em>Letters</em> 3.5, 6.16, 6.20. Suetonius, <em>Vespasian</em> 23, <em>Titus</em> 7. Ovid, <em>Fasti</em> 6.311–318. Seneca, <em>On Mercy</em> 1.24. Plutarch, <em>Crassus</em> 9. Martial 4.44.</li>
+      <li><em>Corpus Inscriptionum Latinarum</em> IV, through the Ancient Graffiti Project (ancientgraffiti.org) and the Epigraphik-Datenbank Clauss–Slaby. Numbers not marked checked are from memory.</li>
+      <li>Dickinson College Commentaries, Latin Core Vocabulary (CC BY-SA).</li>
+    </ul>
+  </section>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } }
+  };
+
+  // Macrons: remember each Latin text node, then strip or restore U+0304.
+  var texts = [];
+  document.querySelectorAll('.la').forEach(function (el) {
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    var node;
+    while ((node = walker.nextNode())) texts.push([node, node.nodeValue]);
+  });
+  function strip(s) { return s.normalize('NFD').replace(/̄/g, '').normalize('NFC'); }
+  var mBtn = document.getElementById('tg-macrons');
+  function setMacrons(on) {
+    texts.forEach(function (t) { t[0].nodeValue = on ? t[1] : strip(t[1]); });
+    mBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    mBtn.querySelector('b').textContent = on ? 'on' : 'off';
+    store.set('salvete-macrons', on ? '1' : '0');
+  }
+  mBtn.addEventListener('click', function () { setMacrons(mBtn.getAttribute('aria-pressed') !== 'true'); });
+  if (store.get('salvete-macrons') === '0') setMacrons(false);
+
+  // Vulgāria: show or hide the explicit graffiti rows.
+  var vBtn = document.getElementById('tg-vulg');
+  function setVulg(on) {
+    document.querySelectorAll('.vulg').forEach(function (r) { r.hidden = !on; });
+    document.querySelectorAll('.vulg-note').forEach(function (n) { n.hidden = on; });
+    vBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    vBtn.querySelector('b').textContent = on ? 'on' : 'off';
+    store.set('salvete-vulgaria', on ? '1' : '0');
+  }
+  vBtn.addEventListener('click', function () { setVulg(vBtn.getAttribute('aria-pressed') !== 'true'); });
+  if (store.get('salvete-vulgaria') === '1') setVulg(true);
+})();
+</script>
+
+</body></html>

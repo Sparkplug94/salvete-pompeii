@@ -85,6 +85,7 @@ export const QUESTS = [
     ['Knock at Milo’s door (across the street from the fountain)', 'metMilo'],
   ], { unlock: 'sawProcession' }),
   Q(1, 's1_hilaria', 'lucius', 'Hilaria', [
+    ['Lucius is settled at Milo’s. Go back to Avus’s and sleep', 'hilariaDay'],
     ['Go to the Forum — Lucius is on trial at the Hilaria', 'hilaria'],
   ], { unlock: 'metMilo' }),
   Q(1, 's1_noctua', 'photis', 'Noctua', [

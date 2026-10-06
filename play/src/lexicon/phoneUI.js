@@ -326,7 +326,7 @@ export class PhoneScene {
         const ok = questDone(s, q);
         return `<div class="quest ${ok ? 'done' : ''}">
           <h4>${ok ? '✅' : WHO[q.who].icon} ${q.title}${q.optional ? ' <small>optional</small>' : ''}</h4>
-          <ol>${q.steps.map((st) => `<li class="${st.done(s) ? 'ok' : ''}">${st.text}</li>`).join('')}</ol>
+          <ol>${q.steps.filter((st, i) => i === 0 || q.steps[i - 1].done(s)).map((st) => `<li class="${st.done(s) ? 'ok' : ''}">${st.text}</li>`).join('')}</ol>
         </div>`;
       }).join('');
       return `<div class="quest-level ${L === stage ? 'current' : ''}"><h4>Stage ${L} <small>${done}/${qs.length} quests</small></h4>${items}</div>`;

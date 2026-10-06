@@ -344,6 +344,7 @@ export class PhoneScene {
     const s = g.state.settings;
     this.body.innerHTML = `
       <div class="app-head"><h3><span class="zh">Optiōnēs</span> Settings</h3></div>
+      <label class="set-row"><span>Advanced mode <i lang="la">Prōvectus</i> <small>longer Latin with the subjunctive and reported speech, and some answers you type yourself · from the next conversation</small></span><input type="checkbox" data-set="advanced" ${s.advanced ? 'checked' : ''}></label>
       <label class="set-row"><span>Show macrons (long-vowel marks: ā ē ī ō ū)</span><input type="checkbox" data-set="macrons" ${s.macrons !== false ? 'checked' : ''}></label>
       <label class="set-row"><span>Speak word tiles when tapped</span><input type="checkbox" data-set="speakTiles" ${s.speakTiles ? 'checked' : ''}></label>
       <label class="set-row col"><span>Music <small>${Math.round(s.music * 100)}%</small></span><input type="range" min="0" max="1" step="0.05" data-set="music" value="${s.music}"></label>
@@ -367,6 +368,8 @@ export class PhoneScene {
         const key = el.dataset.set;
         s[key] = el.type === 'checkbox' ? el.checked : Number(el.value);
         g.applySettings();
+        if (key === 'advanced') g.bus.emit('toast', { icon: s.advanced ? '🏛️' : '🌱', text: s.advanced ? 'Prōvectus: advanced Latin from the next conversation' : 'Tīrō: beginner Latin from the next conversation' });
+        if (el.type === 'checkbox') return;
         const small = el.closest('.set-row')?.querySelector('small');
         if (small) small.textContent = key === 'voiceRate' ? `${s[key].toFixed(2)}×` : `${Math.round(s[key] * 100)}%`;
         if (el.type === 'range' && key === 'sfx') g.sfx.menu();

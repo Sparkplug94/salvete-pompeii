@@ -132,7 +132,7 @@ export class TitleScene {
     const card = this.el.querySelector('.t-card:not(.t-create)');
     card.classList.add('hidden');
     this.el.classList.add('t-creating');
-    const prev = this.profile ?? { name: '', country: 'hispania', look: 'b1' };
+    const prev = this.profile ?? { name: '', country: 'hispania', look: 'b1', advanced: false };
     const box = document.createElement('section');
     box.className = 't-card t-create';
     box.setAttribute('role', 'dialog');
@@ -163,6 +163,12 @@ export class TitleScene {
               <div class="cc-row"><b lang="la">fēmina</b><span>Woman (Latin endings: -a)</span>${LOOKS.filter((l) => l.gender === 'f').map(lookBtn).join('')}</div>
             </div>
           </div>
+          <div class="cc-field"><span>Your Latin <i lang="la">gradus</i></span>
+            <div class="cc-levels">
+              <button type="button" class="cc-level" data-adv="0"><b lang="la">Tīrō</b><small>Beginner · short sentences, pick your replies</small></button>
+              <button type="button" class="cc-level" data-adv="1"><b lang="la">Prōvectus</b><small>Intermediate · subjunctive, reported speech, type some replies</small></button>
+            </div>
+          </div>
         </div>
       </div>
       <div class="t-actions">
@@ -173,6 +179,7 @@ export class TitleScene {
     const name = $('.cc-name');
     const country = $('.cc-country');
     let look = prev.look;
+    let advanced = Boolean(prev.advanced);
 
     // Sprites: the six looks standing still, the chosen one walking.
     const drawFrame = (cv, spec, idx) => {
@@ -187,6 +194,7 @@ export class TitleScene {
     const update = () => {
       const l = lookOf(look);
       box.querySelectorAll('.cc-look').forEach((b) => b.classList.toggle('on', b.dataset.look === look));
+      box.querySelectorAll('.cc-level').forEach((b) => b.classList.toggle('on', (b.dataset.adv === '1') === advanced));
       const pc = $('.cc-portrait').getContext('2d');
       pc.clearRect(0, 0, 64, 64);
       pc.drawImage(portrait(l.spec, 'happy'), 0, 0);
@@ -207,6 +215,12 @@ export class TitleScene {
     drawFrame($('.cc-walk'), lookOf(look).spec, 0);
 
     box.addEventListener('click', (e) => {
+      const lv = e.target.closest('.cc-level');
+      if (lv) {
+        advanced = lv.dataset.adv === '1';
+        g.sfx.menu();
+        update();
+      }
       const b = e.target.closest('.cc-look');
       if (b) {
         look = b.dataset.look;
@@ -233,13 +247,13 @@ export class TitleScene {
         }
         if (this.started) return;
         this.started = true;
-        this.profile = { name: n, country: country.value, look };
+        this.profile = { name: n, country: country.value, look, advanced };
         close();
         g.sfx.success();
         playEntrance(g, this.el, true, () => g.newGame({ instant: true, profile: this.profile }));
       },
       back: () => {
-        this.profile = { name: cleanName(name.value), country: country.value, look };
+        this.profile = { name: cleanName(name.value), country: country.value, look, advanced };
         close();
         box.remove();
         card.classList.remove('hidden');

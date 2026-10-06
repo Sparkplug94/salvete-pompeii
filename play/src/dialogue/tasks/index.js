@@ -25,3 +25,15 @@ export const TASK_LABELS = {
   pistrinum: '🍞 Modestus’s bread',
   excusatio: '⚖️ Caught!',
 };
+
+// Advanced mode (settings.advanced, “Prōvectus”): a node's `adv` block
+// replaces its line, task and step. The graph, rewards and outcomes stay.
+export function forMode(task, advanced) {
+  if (!advanced) return task;
+  const nodes = Object.fromEntries(Object.entries(task.nodes).map(([id, n]) => {
+    if (!n.adv) return [id, n];
+    const { adv, ...rest } = n;
+    return [id, { ...rest, ...adv }];
+  }));
+  return { ...task, nodes };
+}

@@ -12,7 +12,9 @@ export function line(l) {
   return { ...l };
 }
 
-const STEP_TYPES = new Set(['choice', 'build', 'select', 'pay', 'mappick', 'menu', 'shoot', 'route', 'none']);
+import { writeStepWords } from '../lexicon/latinCheck.js';
+
+const STEP_TYPES = new Set(['choice', 'build', 'select', 'pay', 'mappick', 'menu', 'shoot', 'route', 'write', 'none']);
 
 export function parseTask(def, lexicon) {
   if (!def?.nodes?.[def.start]) throw new Error(`Task "${def?.id}" has no start node`);
@@ -43,6 +45,11 @@ export function parseTask(def, lexicon) {
     ];
     for (const id2 of wordRefs) {
       if (!lexicon.get(id2)) throw new Error(`Task "${def.id}" node "${id}": unknown word "${id2}"`);
+    }
+    if (step.type === 'write') {
+      for (const id2 of step.accept.flat().flatMap((q) => [q.w].flat())) {
+        if (!lexicon.get(id2)) throw new Error(`Task "${def.id}" node "${id}": unknown word "${id2}"`);
+      }
     }
     if (step.type === 'build') {
       for (const f of [...step.target, ...(step.distractors ?? [])]) {
@@ -81,6 +88,8 @@ function stepWords(step, lexicon) {
       return [step.answer];
     case 'route':
       return step.words ?? [step.answer];
+    case 'write':
+      return writeStepWords(step);
     default:
       return step.words ?? [];
   }

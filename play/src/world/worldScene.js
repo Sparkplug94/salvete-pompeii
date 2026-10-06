@@ -11,7 +11,7 @@ import { MAPS, MAP_ALIASES } from './maps/index.js';
 import { tileDef } from '../assets/tileArt.js';
 import { DialogueBox } from '../dialogue/dialogueBox.js';
 import { EncounterScene } from '../dialogue/encounterScene.js';
-import { TASKS } from '../dialogue/tasks/index.js';
+import { TASKS, forMode } from '../dialogue/tasks/index.js';
 import { personalize } from '../story/profile.js';
 import { PhoneScene } from '../lexicon/phoneUI.js';
 import { companionOf, Follower, placeBehind } from './companion.js';
@@ -300,7 +300,7 @@ export class WorldScene {
 
   startEncounter(taskId, npc) {
     const g = this.game;
-    const def = personalize(TASKS[taskId], this.state);
+    const def = personalize(forMode(TASKS[taskId], this.state.settings.advanced), this.state);
     return new Promise((resolve) => {
       g.sfx.flash();
       npc?.say('!', this.time, 0.9);

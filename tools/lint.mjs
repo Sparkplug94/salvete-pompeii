@@ -4,6 +4,7 @@
 import { WORDS } from '../play/src/lexicon/latinData.js';
 import { buildFormIndex, tokenize, formsOf } from '../play/src/lexicon/latin.js';
 import { TASKS } from '../play/src/dialogue/tasks/index.js';
+import { checkLatin } from '../play/src/lexicon/latinCheck.js';
 
 const index = buildFormIndex(WORDS);
 const SAMPLE = { NAME: 'Marcus', PATRIA: 'Hispānia', PATRIA_ACC: 'Hispāniam', PATRIA_ABL: 'Hispāniā', PATRIA_EN: 'Spain', GENS: 'Hispānus', GENS_EN: 'Spanish', AMICE: 'amīce', PUER: 'puer' };
@@ -22,6 +23,7 @@ function check(where, text) {
 const la = (l) => (Array.isArray(l) ? l[0] : l?.la ?? l?.zh);
 
 const ids = new Set();
+const byId = new Map(WORDS.map((w) => [w.id, w]));
 for (const w of WORDS) {
   if (ids.has(w.id)) problems.push(`duplicate word id ${w.id}`);
   ids.add(w.id);
@@ -30,7 +32,9 @@ for (const w of WORDS) {
 
 for (const t of Object.values(TASKS)) {
   if (!t.nodes[t.start]) problems.push(`${t.id}: missing start node`);
-  for (const [nid, n] of Object.entries(t.nodes)) {
+  // each node, and its advanced-mode version (node.adv) on top of it
+  const variants = Object.entries(t.nodes).flatMap(([nid, n]) => [[nid, n], ...(n.adv ? [[`${nid}(adv)`, { ...n, ...n.adv }]] : [])]);
+  for (const [nid, n] of variants) {
     const at = `${t.id}.${nid}`;
     if (n.next && n.next !== 'end' && !t.nodes[n.next]) problems.push(`${at}: next "${n.next}" missing`);
     check(at, la(n.say));
@@ -47,6 +51,12 @@ for (const t of Object.values(TASKS)) {
     for (const f of [...(s.target ?? []), ...(s.distractors ?? [])]) check(at, f);
     for (const r of [s.react, ...Object.values(s.reacts ?? {})]) if (r) check(at, la(r));
     if (s.type === 'choice' && !(s.options ?? []).some((o) => o.correct)) problems.push(`${at}: no correct option`);
+    if (s.type === 'write') {
+      for (const q of s.accept.flat()) for (const w of [q.w].flat()) if (!ids.has(w)) problems.push(`${at}: unknown word id "${w}"`);
+      check(at, s.model);
+      const r = checkLatin(s.model, s, { index, words: byId });
+      if (!r.ok) problems.push(`${at}: the model answer fails its own check: ${r.message}`);
+    }
   }
 }
 

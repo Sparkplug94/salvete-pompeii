@@ -60,6 +60,29 @@ kill your server afterwards. For screenshots, use Playwright rather than
 `Google Chrome --headless`. If you must use system Chrome, pass `--mute-audio`
 and a timeout.
 
+## Story continuity: beat scripts and the story check
+
+Flags passing isn't enough. The story must also make sense to the player.
+
+- `tests/script/stage<N>.mjs` is the agreed beat-by-beat spec for each stage.
+  Each beat records where, who speaks, what the player learns, who arrives or
+  leaves, the transition, and the branch. Each quest step records when it may
+  first appear and which facts it assumes. `node tools/script-md.mjs` renders
+  it to `docs/script/stage<N>.md` for the user to review. Whoever changes a
+  stage's story updates its script in the same branch.
+- The playthrough records a transcript (`play/src/core/transcript.js`, on only
+  when `window.__transcript` is an array) to `tools/out/transcript-*.json` and
+  a readable `.md` screenplay.
+- `npm run story-check` runs both playthroughs and checks each transcript
+  against the script. The rules: beat ORDER, the SPEAKER and portrait match,
+  no NPC VANISHing or appearing without a transition, no SPOILER in the quest
+  log (a step appears only after the player could know it), and TALK targets
+  have something to say.
+- Before a merge, the orchestrator also has a reviewer agent read the new
+  transcript `.md` beside the script and `docs/design.txt`, and flag anything
+  a player would find confusing ("how would I know that?", "who is
+  talking?", "where did they go?").
+
 ## Latin content rules
 
 - Words: `lexicon/latinData.js` builds `WORDS` from
@@ -86,7 +109,9 @@ and a timeout.
   branched from `origin/master`, and pushes only to its own branch. Never edit
   the main checkout, and never push to `master`.
 - One orchestrator session does the merging. Before a branch is merged, it is
-  rebased onto `origin/master` and must pass `npm test` and the playthrough.
+  rebased onto `origin/master` and must pass `npm test` and the playthrough,
+  and it must not add `npm run story-check` failures. Stage I still has known
+  failures that are being fixed; once a stage passes, it must stay passing.
   It then goes straight to `master`.
 - Commit messages end with
   `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.

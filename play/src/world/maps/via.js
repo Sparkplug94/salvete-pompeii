@@ -36,6 +36,42 @@ function grid() {
 
 const procession = (s) => s.flags.day2 && !s.flags.sawProcession;
 
+// The Isis procession: Lucius needs a lamp (lucerna), you buy one from the
+// seller (lucerna_emere) and give it to him (lucerna_dare). Then the
+// procession moves off behind a title card, so its people don't just vanish.
+async function luciusProcession(api, world, npc) {
+  const f = world.state.flags;
+  if (!f.needLamp) {
+    await api.encounter('lucerna', npc);
+    return;
+  }
+  if (!f.haveLamp) {
+    await api.say([L('Lūcius', 'Ecce mercātor! Ibi, prope amphorās.', 'There’s the seller! Over there, by the amphorae.')]);
+    return;
+  }
+  const r = await api.encounter('lucerna_dare', npc);
+  if (!r?.success) return;
+  await api.say([N('Lucius lights his lamp from a priest’s torch and takes his place in the line. The priests lift Isis’s little ship onto their shoulders.')]);
+  await api.card({ title: 'Nāvigium Īsidis', sub: 'The procession moves off toward the sea.' }, () => {
+    api.flag('sawProcession');
+    world.refreshNpcs();
+  });
+  api.toast({ icon: '🪔', text: 'Lucius has his lamp. Isis’s ship sails.' });
+}
+
+async function lampSeller(api, world, npc) {
+  const s = world.state;
+  if (procession(s) && s.flags.needLamp && !s.flags.haveLamp) {
+    await api.encounter('lucerna_emere', npc);
+    return;
+  }
+  if (procession(s) && s.flags.haveLamp) {
+    await api.say([L('Mercātor', 'Lucerna tua bona est. Valē!', 'That’s a good lamp you have. Goodbye!')]);
+    return;
+  }
+  await api.say([L('Mercātor', 'Lucernae! Lucernae bonae! Duo assēs!', 'Lamps! Good lamps! Two asses!')]);
+}
+
 async function miloDoor(api, world) {
   const f = world.state.flags;
   if (!f.sawProcession) {
@@ -60,6 +96,7 @@ export default {
   props: [
     { type: 'planeTree', x: 2, y: 5 },
     { type: 'amphorae', x: 19, y: 5, examine: [N('The shopkeeper’s amphorae, stacked against the wall.')] },
+    { type: 'lampStall', x: 22, y: 5, examine: [N('A trestle table of clay oil lamps, each with a little nozzle for the wick. One of them is burning, to show that they work.')] },
     { type: 'cart', x: 28, y: 7, examine: [N('A cart with one wheel off. Its owner is arguing with a carpenter.')] },
   ],
   labels: [
@@ -79,7 +116,8 @@ export default {
       L('Puer', 'Asinum habēs? Ego asinōs amō!', 'Do you have a donkey? I love donkeys!'),
     ], when: (s) => !s.flags.robbed },
     // the Isis procession (5 March)
-    { id: 'lucius', char: 'lucius', x: 24, y: 7, dir: 'left', name: 'Lūcius', when: procession, talk: (api, w, npc) => api.encounter('lucerna', npc) },
+    { id: 'lucius', char: 'lucius', x: 24, y: 7, dir: 'left', name: 'Lūcius', when: procession, talk: (api, w, npc) => luciusProcession(api, w, npc) },
+    { id: 'mercator', char: 'lucernarius', x: 21, y: 5, dir: 'down', name: 'Mercātor', talk: (api, w, npc) => lampSeller(api, w, npc) },
     { id: 'priest1', char: 'priest', x: 27, y: 7, dir: 'left', name: 'Sacerdōs', when: procession, lines: [L('Sacerdōs', 'Īsis nāvēs servat! Rosās spectā!', 'Isis protects the ships! Look at the roses!')] },
     { id: 'priest2', char: 'priest', x: 29, y: 6, dir: 'left', name: 'Sacerdōs', when: procession, lines: [N('A priest of Isis in white linen, carrying a garland of roses and shaking a rattle.')] },
     { id: 'crowd1', char: 'civis1', x: 26, y: 5, dir: 'down', name: 'Cīvis', when: procession, lines: [L('Cīvis', 'Hodiē nāvis Īsidis in mare it!', 'Today Isis’s ship goes out to sea!')] },

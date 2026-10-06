@@ -77,7 +77,9 @@ export const QUESTS = [
   ], { unlock: 'arrived' }),
   Q(1, 's1_isis', 'lucius', 'Nāvigium Īsidis', [
     ['Sleep at Avus’s (the bed in the back room) — tomorrow is Isis’s festival', 'day2'],
-    ['Find Lucius in the procession crowd on the main street and buy him a lamp', 'sawProcession'],
+    ['Find Lucius in the procession crowd on the main street', 'needLamp'],
+    ['Buy a lamp from the lamp seller (his stall is by the amphorae)', 'haveLamp'],
+    ['Give the lamp to Lucius', 'sawProcession'],
   ], { unlock: 'metAvus' }),
   Q(1, 's1_milo', 'lucius', 'Domus Milōnis', [
     ['Knock at Milo’s door (across the street from the fountain)', 'metMilo'],

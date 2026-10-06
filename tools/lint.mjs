@@ -65,7 +65,7 @@ for (const t of Object.values(TASKS)) {
 const { readFile, readdir } = await import('node:fs/promises');
 const src = new URL('../play/src/', import.meta.url);
 const files = [
-  ...(await readdir(new URL('world/maps/', src))).map((f) => `world/maps/${f}`),
+  ...(await readdir(new URL('world/maps/', src), { recursive: true })).filter((f) => f.endsWith('.js')).map((f) => `world/maps/${f}`),
   'story/stageOne.js', 'world/companion.js', 'lexicon/phoneUI.js',
 ];
 for (const f of files) {

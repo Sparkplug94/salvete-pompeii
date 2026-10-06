@@ -4,6 +4,7 @@
 
 import { Painter, makeCanvas, flipH } from './painter.js';
 import { P, shade } from './palette.js';
+import { drawGear, CREATURES } from './romanGear.js';
 
 export const DIRS = ['down', 'up', 'left', 'right'];
 const FW = 16;
@@ -15,6 +16,11 @@ const cache = new Map();
 export function buildCharacter(spec) {
   const key = JSON.stringify(spec);
   if (cache.has(key)) return cache.get(key);
+  if (CREATURES[spec.kind]) {
+    const d = CREATURES[spec.kind](spec);
+    cache.set(key, d);
+    return d;
+  }
   if (spec.kind === 'donkey') {
     const d = buildDonkey(spec);
     cache.set(key, d);
@@ -167,6 +173,7 @@ function drawFront(p, s, c, step, back) {
     hairFront(p, s, c);
   }
   hatFrontBack(p, s, c, back);
+  drawGear(p, s, c, back ? 'back' : 'front', step);
 }
 
 function outfitFront(p, s, c, back) {
@@ -526,6 +533,7 @@ function drawSide(p, s, c, step) {
   }
   hairSide(p, s, c);
   hatSide(p, s, c);
+  drawGear(p, s, c, 'side', step);
 }
 
 function hairSide(p, s, c) {

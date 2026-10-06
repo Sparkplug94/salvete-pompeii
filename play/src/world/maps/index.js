@@ -12,3 +12,7 @@ export const MAPS = Object.fromEntries(
 // Map ids from older saves → their replacements (the saved position is
 // dropped and the new map's spawn is used).
 export const MAP_ALIASES = {};
+
+// Set dressing (townspeople, animals, props, descriptions): ./dressing/
+import { dress } from './dressing/index.js';
+for (const m of Object.values(MAPS)) dress(m);

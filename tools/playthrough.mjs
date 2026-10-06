@@ -296,7 +296,17 @@ await settle();
 await snap('procession');
 await talk(24, 7);
 await playEncounter('lucerna');
+await expectFlag('needLamp');
+await settle();
+await talk(21, 5); // the lamp seller
+await playEncounter('lucerna_emere');
+await expectFlag('haveLamp');
+await settle();
+await talk(24, 7);
+await playEncounter('lucerna_dare');
+await settle(); // narration, then the procession leaves behind a title card
 await expectFlag('sawProcession');
+await snap('procession-gone');
 
 // s1_milo
 await walkTo(13, 10);

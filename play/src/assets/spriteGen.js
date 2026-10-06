@@ -887,6 +887,7 @@ Object.assign(CHARACTERS, {
   civis4: { skin: P.skin1, hair: P.hairGrey, hairStyle: 'perm', ...R('#6a7fa0') },
   puer: { skin: P.skin2, hair: P.hairBlack, hairStyle: 'spiky', ...T('#c9773a') },
   nauta: { skin: P.skin3, hair: P.hairBlack, hairStyle: 'short', ...T('#5a7a9a'), hat: 'petasus', hatColor: '#8a6a3a' },
+  lucernarius: { skin: P.skin2, hair: P.hairGrey, hairStyle: 'short', blush: false, ...T('#8a5a2b', { accent: '#c9a46a' }), topStyle: 'apron', beard: true },
   latro: { skin: P.skin3, hair: '#2a2020', hairStyle: 'spiky', blush: false, ...T('#4a4038', { accent: '#2a201a' }) },
   donkey: { kind: 'donkey' },
 });

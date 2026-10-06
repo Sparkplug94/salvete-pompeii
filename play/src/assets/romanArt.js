@@ -320,6 +320,23 @@ Object.assign(PROP_DEFS, {
     },
     shadow: (p) => p.rect(3, 20, 26, 2, SHADOW),
   },
+  lampStall: { // a trestle table of clay oil lamps, for the lamp seller on the via
+    w: 16, h: 20, ox: 0, foot: [[0, 0]], outline: true,
+    draw(p) {
+      p.rect(1, 8, 14, 3, '#9a6c43');
+      p.hline(1, 14, 8, '#b98a5a');
+      p.vline(2, 11, 19, '#5a3b22');
+      p.vline(13, 11, 19, '#5a3b22');
+      for (const [x, y] of [[2, 5], [7, 4], [11, 5], [5, 1]]) {
+        p.rect(x, y + 1, 4, 2, '#c97c4a'); // the lamp's body
+        p.px(x + 4, y + 1, '#c97c4a'); // its nozzle
+        p.px(x + 1, y, '#a85f35');
+      }
+      p.px(10, 4, '#f2c14e'); // one of them is lit
+      p.px(10, 3, '#fff1b8');
+    },
+    shadow: (p) => p.rect(2, 18, 12, 2, SHADOW),
+  },
   shrine: { // a statue on a plinth, for the forum
     w: 16, h: 40, ox: 0, foot: [[0, 0]], outline: true,
     draw(p) {

@@ -5,6 +5,7 @@
 import { line as toLine } from './dialogueTree.js';
 import { renderHanzi, hideWordPopover } from './hanziText.js';
 import { personalize, playerName } from '../story/profile.js';
+import { recSay } from '../core/transcript.js';
 
 const HZ_RATE = 45; // Latin letters per second
 const EN_RATE = 55; // latin chars per second
@@ -97,6 +98,7 @@ export class DialogueBox {
   showLine() {
     const l = this.lines[this.index];
     const g = this.game;
+    recSay(g, l);
     // Your own lines carry your name (the voice stays the 'You' voice).
     this.$('.dlg-speaker').textContent = l.speaker === 'You' ? playerName(this.game.state) : l.speaker ?? '';
     this.$('.dlg-speaker').classList.toggle('hidden', !l.speaker);

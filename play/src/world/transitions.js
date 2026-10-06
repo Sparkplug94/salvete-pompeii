@@ -4,6 +4,8 @@
 // run() resolves when the transition has fully finished; onMid fires while
 // the screen is covered (swap maps/scenes there).
 
+import { rec } from '../core/transcript.js';
+
 const DUR = {
   fade: [0.3, 0.32],
   stairs: [0.42, 0.38],
@@ -21,6 +23,7 @@ export class Transitions {
   }
 
   run(type, onMid, opts = {}) {
+    rec({ type: 'transition', kind: type === 'battle' ? 'battle' : 'fade', style: type });
     return new Promise((resolve) => {
       if (this.cur) this.cur.resolve();
       this.cur = { type, t: 0, phase: 'out', onMid, resolve, opts, dur: DUR[type] ?? DUR.fade };

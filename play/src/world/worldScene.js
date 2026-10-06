@@ -19,6 +19,7 @@ import { bubbleSprite } from '../assets/propArt.js';
 import { tileBlocked } from './collision.js';
 import { pendingChapter } from '../core/gameState.js';
 import { completeChapter } from '../story/chapter.js';
+import { rec, recNpcs } from '../core/transcript.js';
 
 const LABEL_FONT = '"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Heiti SC",sans-serif';
 
@@ -98,6 +99,7 @@ export class WorldScene {
     s.x = px;
     s.y = py;
     s.dir = this.player.dir;
+    rec({ type: 'map', id: def.id }), recNpcs(this, true);
     this.game.music.play(this.resolve(def.music));
     this.game.hud.banner(def.name);
     this.game.hud.refresh();
@@ -121,6 +123,7 @@ export class WorldScene {
     const { scale } = g.renderer.view('world');
     const cx = (this.player.px + 8 - this.camera.x) * scale;
     const cy = (this.player.py + 4 - this.camera.y) * scale;
+    rec({ type: 'transition', kind: 'warp', to: w.to, style: w.style ?? 'fade' });
     return g.transitions.run(w.style ?? 'fade', () => {
       this.loadMap(w.to, w.tx, w.ty, w.dir);
       if (w.toast) g.bus.emit('toast', w.toast);
@@ -137,6 +140,7 @@ export class WorldScene {
     for (const d of defs) if (!keep.some((n) => n.def === d)) keep.push(new NPC(d));
     this.npcs = keep;
     this.syncFollower(false);
+    recNpcs(this);
   }
 
   // The friend walking behind you (see companion.js), if any.
@@ -223,6 +227,7 @@ export class WorldScene {
     }
     if (t.kind === 'npc') {
       const npc = t.npc;
+      rec({ type: 'interact', npc: npc.id, map: this.map.def.id });
       npc.faceToward(this.player);
       npc.brain.go('talking');
       this.run(async (api) => {
@@ -355,6 +360,7 @@ export class WorldScene {
     const npc = new NPC({ ...def, keepFacing: true, lines: [] });
     npc.chaser = true;
     this.npcs.push(npc);
+    recNpcs(this);
     this.chase = { npc, def, wait: 0.6 };
     npc.say('!', this.time, 1.5);
     this.game.sfx.flash();
@@ -365,6 +371,7 @@ export class WorldScene {
     if (!c) return;
     this.chase = null;
     this.npcs = this.npcs.filter((n) => n !== c.npc);
+    recNpcs(this);
     if (escaped && !this.state.flags.paidForLoaves) {
       this.state.flags.escapedWatch = true;
       this.game.bus.emit('toast', { icon: '💨', text: 'You lost him. Modestus will remember your face, though.' });
@@ -388,7 +395,7 @@ export class WorldScene {
           this.state.infamia = Math.min(100, (this.state.infamia ?? 0) + 5);
           this.state.flags.nightInCell = true;
         }
-      }).then(() => { this.npcs = this.npcs.filter((m) => m !== n); });
+      }).then(() => { this.npcs = this.npcs.filter((m) => m !== n); recNpcs(this); });
       return;
     }
     c.wait -= dt;

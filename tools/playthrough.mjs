@@ -337,9 +337,11 @@ await snap('procession-gone');
 // s1_milo
 await walkTo(13, 10);
 await settle();
-await playEncounter('milo_door');
-await settle();
+await playEncounter('milo_door', STEAL ? { outcome: 'pushedIn' } : {});
+await settle(); // Milo's welcome (angry if you pushed in), Lucius, Photis
 await expectFlag('metMilo');
+await expectFlag('miloWelcome');
+if (STEAL) await expectFlag('pushedIn');
 await snap('milo');
 
 // s1_hilaria: sleep at Avus's, then the Forum

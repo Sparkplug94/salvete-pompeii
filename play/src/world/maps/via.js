@@ -81,6 +81,7 @@ async function miloDoor(api, world) {
   if (!f.metMilo) {
     const r = await api.encounter('milo_door', null);
     if (!r?.success && !r?.outcome) return;
+    if (r.outcome === 'pushedIn') api.flag('pushedIn');
   }
   await api.warp({ to: 'miloDomus', tx: 6, ty: 8, dir: 'up', style: 'fade' });
 }

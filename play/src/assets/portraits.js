@@ -40,6 +40,27 @@ function torso(p, s, c) {
   p.rect(5, 59, 54, 5, c.top);
   p.rect(27, 42, 10, 9, c.skinS);
   switch (s.topStyle) {
+    case 'tunic':
+      // a round neck and, for men of rank, the stripe (clavus)
+      p.ellipse(32, 50, 7, 3, c.topDk);
+      p.rect(27, 49, 10, 2, c.skinS);
+      if (s.clavus) { p.rect(22, 52, 3, 12, s.clavus); p.rect(39, 52, 3, 12, s.clavus); }
+      break;
+    case 'toga':
+      // white wool over a tunic: the fold sweeps from the left shoulder
+      p.ellipse(32, 60, 27, 11, shade(c.accent, -0.12));
+      p.ellipse(31, 59, 26, 10, c.accent);
+      p.rect(5, 59, 54, 5, c.accent);
+      for (let i = 0; i < 4; i++) p.line(8 + i * 3, 52 + i, 44 + i * 3, 64, shade(c.accent, -0.15));
+      if (s.clavus) p.line(10, 50, 40, 64, s.clavus);
+      p.rect(27, 48, 10, 3, c.skinS);
+      break;
+    case 'priest':
+      // white linen, the right shoulder bare
+      p.ellipse(44, 56, 12, 8, c.skin);
+      p.line(20, 50, 46, 64, shade(c.top, -0.12));
+      p.rect(27, 49, 10, 3, c.skinS);
+      break;
     case 'uniform':
       p.line(26, 50, 32, 56, P.red);
       p.line(38, 50, 32, 56, P.red);
@@ -130,6 +151,20 @@ function drawFace(p, s, expr, talking) {
 }
 
 function hair(p, s, c, st) {
+  if (st === 'bald') {
+    p.hline(22, 32, 13, shade(c.skin, 0.25)); // a shine on the shaved head
+    return;
+  }
+  if (st === 'curls') {
+    // a Flavian lady's tower of curls above the forehead
+    for (let row = 0; row < 3; row++) {
+      for (let i = 0; i < 6 - row; i++) p.circle(19 + row * 3 + i * 5, 17 - row * 6, 4, c.hair);
+    }
+    for (let row = 0; row < 3; row++) for (let i = 0; i < 6 - row; i++) p.px(18 + row * 3 + i * 5, 15 - row * 6, c.hairHi);
+    p.rect(15, 18, 5, 16, c.hair);
+    p.rect(44, 18, 5, 16, c.hair);
+    return;
+  }
   if (st === 'perm') {
     for (let i = 0; i <= 12; i++) {
       const a = Math.PI + (i / 12) * Math.PI;
@@ -274,6 +309,13 @@ function hat(p, s, c) {
       p.rect(30, 3, 2, 3, c.hatDk);
       p.hline(16, 30, 9, shade(c.hat, 0.25));
       p.hline(12, 46, 17, c.hatDk);
+      break;
+    case 'petasus':
+      // a traveller's wide-brimmed hat
+      p.ellipse(32, 15, 30, 5, c.hatDk);
+      p.ellipse(32, 14, 29, 4, c.hat);
+      p.ellipse(32, 8, 12, 7, shade(c.hat, 0.1));
+      p.hline(22, 30, 5, shade(c.hat, 0.3));
       break;
     case 'straw':
       p.ellipse(32, 16, 30, 5, '#d9b56a');

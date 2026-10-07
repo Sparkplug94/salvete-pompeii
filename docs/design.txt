@@ -1,4 +1,4 @@
-DESIGN DOCUMENT · DRAFT 2.1 · 6 OCTOBER 2026 · WORKING TITLE
+DESIGN DOCUMENT · DRAFT 2.2 · 6 OCTOBER 2026 · WORKING TITLE
 Salvēte · Pompēiī
 A pixel-art Latin adventure in Pompeii, from March to October AD 79. It runs on the engine and learning loop of Nǐ Hǎo, Shanghai, and its plot comes from Apuleius's comic novel, The Golden Ass.
 LVCIVM · ASINVM · O · V · F
@@ -375,6 +375,56 @@ Sextus and the fleet
 Sextus has the energy of Pullo in Rome. His motto is Fortēs fortūna iuvat, which he shouts at every drill. He wants the spolia opīma, the spoils a Roman commander earns by killing the enemy commander himself; only Romulus, Cossus and Marcellus ever did it. He enlists with you in Stage III and fights beside you as a follower. He also bets the Nucerians a boat race on the Sarno, and the two of you “borrow” two warships from Misenum to win it. His friend Brinno, a Batavian marine, is the “barbarian” of the single-combat quest, and is much nicer than Sextus expected.
 Photis's freedom
 Photis is saving her pecūlium, the money an enslaved person may hold, to buy her freedom from Milo. Small jobs add to it. Milo raises the price every stage. In Stage IV he frees her with a shout as he runs: Lībera estō!
+Mārcus philosophus: a Familia Romana reunion INVENTED
+Iulius's children from Ørberg's Familia Romana are grown up, and Mārcus is still a fraud. He has become famous for his scholarship, every word of it copied from his old classmate Sextus. The new emperor, Titus, has read his “philosophical musings” and invites him to lecture in Rome on the Kalends of November. Under Vespasian, philosophers were banished from Rome, so a bad lecture could cost Marcus more than his reputation. Marcus, callidus puer, nunc callidus vir, comes to Pompeii with his sister Iūlia and her husband Sextus to find his old tutor, Diodōrus, for an emergency crash course in philosophy.
+Diodorus, sick of teaching, has come to Pompeii to drink. At his table sit two glamorous merchants from Alexandria: Medus, once a slave in Iulius's house, and his wife Lydia. They got rich on the start-up capital Medus “borrowed” from Iulius all those years ago. The tone is Ciaphas Cain's: a coward and a fraud who keeps being mistaken for a hero, and the player is the only one who sees the whole joke.
+WHO
+IN FAMILIA ROMANA
+IN AD 79
+Mārcus
+The brat who hits his sister and dodges school
+A celebrated scholar who has never had an original thought. Charming, terrified, and very good at taking credit.
+Iūlia
+The little sister with the rose
+Sharp, married to Sextus, and the only one who can make Marcus do anything. She runs the negotiations.
+Sextus
+Marcus's classmate
+The real philosopher. Quiet, brilliant, never credited. Every answer he gives is attributed to Marcus.
+Diodōrus
+The schoolmaster with the rod
+Retired from teaching, drinking at Salvius's tavern, and owing money at Hedone's bar.
+Medus and Lydia
+The slave who ran away with Lydia and Iulius's money
+Rich linen and glass merchants from Alexandria, with their own ship in the harbour. Nobody recognizes them at first.
+STAGE
+QUEST
+WHAT HAPPENS
+LATIN
+II
+Epistula Caesaris
+After the news that Titus is emperor, Marcus, Iulia and Sextus step off a boat. Marcus reads the emperor's letter aloud, badly, and Sextus quietly corrects every word. You agree to help find Diodorus.
+Reading a letter; dates by the Kalends (the lecture is on the Kalends of November)
+II
+Ubi est Diodōrus?
+A tavern trail. Hedone, the bath attendant and Salvius each remember an old man with a beard and a rod, and each hands you his unpaid tab.
+Ubi?, descriptions, the genitive (tabula Diodōrī)
+II
+Magister ēbrius
+Diodorus refuses: he has sworn never to teach again, least of all Marcus. Iulia bargains. He agrees if Marcus pays all his tabs and says, in front of everyone, that his old teacher was right about him.
+Persuasion, numbers (paying the tabs), the vocative
+II–III
+Medus et Lȳdia
+The merchants at Diodorus's table seem oddly familiar. Iulia nearly places them; Marcus never does. You can expose them, with a bad-idea button in correct Latin (Centum nummōs patris tuī cēpistī!), or keep quiet. Either way, Medus offers his ship to carry Marcus to Rome, as a favour or as hush money.
+The perfect tense (who did what, years ago)
+III
+Cursus celerrimus
+Diodorus's crash course in the tavern: Socrates, Plato and Diogenes in an afternoon. Sextus answers every question right, and Diodorus praises Marcus every time.
+Indirect statement: Sōcratēs dīxit sē nihil scīre. A duel step against Diodorus's questions
+III
+Disputātiō
+A rehearsal lecture at the Great Palaestra. Townspeople heckle. Sextus feeds Marcus his lines from behind a column, Cyrano-style, while you keep the hecklers busy. Marcus is a triumph. Sextus is asked to fetch the wine.
+Indirect statement and questions; a command step for the prompts
+Running jokes. The game already has a Sextus, the fuller's apprentice who enlists with you, so two Sextuses keep being confused, and neither gets credit for anything. Marcus fails to recognize Medus, the man who stole from his father, in every scene, however obvious the clues. Payoffs. Medus's ship is in the harbour on 24 October, waiting to take Marcus to Rome (section IX). Sextus gets an end card (Pyrrhōnēa, Ēventa above). True notes. Vespasian expelled philosophers from Rome (Suetonius, Vespasian 13; Dio 66.13) and founded the first salaried chairs of rhetoric (Suetonius, Vespasian 18). Alexandrian merchant ships put in at Puteoli (Seneca, Letters 77). Familia Romana is still in copyright, so the characters are a fond nod in new Latin: no quoting Ørberg's text.
 Psyche's tasks
 In Stage II the robbers' old housekeeper tells Charite the story of Cupid and Psyche. Each of Venus's four tasks becomes a short side quest.
 	•	The grain. Sort a mixed heap of wheat, barley, millet, poppy seed, chickpeas, lentils and beans before dark. The ants help if you ask the right way. A sorting step that teaches the words.
@@ -416,6 +466,9 @@ Titus sends Berenice away, “he unwilling, she unwilling” (Suetonius, Titus 7
 Ītalia pulchra est
 You tell Brinno how lovely Italy is in the autumn.
 End card, AD 410: a great many people take you at your word.
+Pyrrhōnēa
+Sextus, never once credited, decides that nothing can be known for certain, least of all who said what.
+A century later another Sextus, Sextus Empiricus, writes the Outlines of Pyrrhonism. Nobody credits Marcus.
 Town side quests
 Like the 30 in Nǐ Hǎo's story/sideQuests.js: one person on a street, one short conversation. Many come straight from real wall texts (section VIII).
 WHO
@@ -937,6 +990,10 @@ Fēriae
 Celadus
 The striking gladiators won a holiday on Capri, and their boats are waiting.
 3 boats, and rowers
+Nāvis Alexandrīna
+Marcus, Medus and Lydia
+Medus and Lydia's merchant ship waits to carry Marcus to Rome for his lecture on the Kalends of November.
+1 large merchant ship, and a hold full of linen
 The warning run
 	•	It starts when the cloud goes up. Before that, nobody believes you. Try it in Stage III: Mōns ārdēbit! (“The mountain will burn!”) Et ego sum Iuppiter. (“And I'm Jupiter.”) A few people listen anyway, and they count.
 	•	The town is split into streets. Each Roman hour the pumice gets deeper, some streets close, and the sky gets darker, so you choose your route.
@@ -1255,6 +1312,7 @@ Answered since Draft 1: code reuse is fine, the grammar follows Familia Romana, 
 	•	Vulgarity. Is “a bit vulgar” right as the default, with explicit graffiti behind Vulgāria and a clean Schola setting?
 	•	Title. Keep Salvēte, Pompēiī, which is plural because Pompeii is a plural noun? Other options: Asinus Pompēiānus, or simply Ō!
 	•	Date. 24 October or 24 August?
+	•	Mārcus philosophus. Can Iulius's children plausibly be adults in AD 79, or do we just say “years later” and not count? And the two Sextuses: keep the confusion as a joke, or rename one?
 	•	Citizenship. The player is a non-citizen, which makes the fleet plot work. Should the epilogue skip ahead to AD 105 for the citizenship diploma?
 ·
 Sources

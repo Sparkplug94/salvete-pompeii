@@ -38,13 +38,13 @@ export default {
       next: 'veni',
     },
     veni: {
-      say: ['Bene! Avus tuus tē exspectat. Venī mēcum!', 'Good! Your grandfather is waiting for you. Come with me!'],
+      say: ['Bene! Avus tuus tē exspectat. Fēminam ad fontem rogā.', 'Good! Your grandfather is waiting for you. Ask the woman at the fountain.'],
       mood: 'happy',
       task: 'Answer her.',
       step: {
         type: 'choice',
         options: [
-          { la: 'Grātiās! Veniō.', en: 'Thanks! I’m coming.', correct: true },
+          { la: 'Grātiās, Fulvia!', en: 'Thank you, Fulvia!', correct: true },
           { la: 'Nōn veniō. Hīc habitō.', en: 'I’m not coming. I live here.', react: ['Hīc? In portū? Cum piscibus?', 'Here? In the harbour? With the fish?'] },
         ],
       },

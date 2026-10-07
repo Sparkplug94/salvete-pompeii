@@ -4,7 +4,7 @@ export default {
   id: 'via',
   title: 'Ubi habitat Avus?',
   npc: 'aquaria',
-  npcName: { la: 'Vīcīna', en: 'A woman at the fountain' },
+  npcName: { la: 'Fēmina', en: 'A woman at the fountain' },
   backdrop: 'street',
   start: 'ubi',
   reward: { flag: 'knowsAvus', toast: { icon: '🧭', text: 'Avus lives by the fountain, between the bakery and the shop.' } },

@@ -10,7 +10,7 @@ export const N = (en) => ({ text: en }); // narration
 // you've heard the news.
 const DAYS = [
   { flag: 'day2', after: 'metAvus', woke: 'isisWake', title: 'a.d. III Nōn. Mārt.', sub: '5 March · the Nāvigium Īsidis' },
-  { flag: 'hilariaDay', after: 'miloWelcome', woke: 'trialNews', title: 'a.d. VIII Kal. Apr.', sub: '25 March · the Hilaria' },
+  { flag: 'hilariaDay', after: 'miloWelcome', woke: 'trialNews', title: 'a.d. VIII Kal. Apr.', sub: '25 March, twenty days later · the Hilaria' },
   { flag: 'owlNext', after: 'sawOwl', woke: 'boxNews', title: 'a.d. VII Kal. Apr.', sub: '26 March · evening' },
 ];
 
@@ -58,7 +58,7 @@ export async function transformation(api, world) {
 // At Avus's: the donkey settles into the stable, then the robbers come.
 export async function robbers(api, world) {
   await api.say([
-    L('Avus', 'Asinus? Hic est Lūcius?! Hmm. Mīles multa vīdit... sed hoc numquam.', 'A donkey? This is Lucius?! Hmm. A soldier sees many things… but never this.'),
+    L('Avus', 'Asinus? Hic est Lūcius?! Hmm. Mīles multa vīdit... sed hoc numquam.', 'A donkey? This is Lucius?! Hmm. A soldier has seen many things… but never this.'),
     L('Avus', 'Asinus in stabulō dormit. Nōs quoque dormīmus. Crās rosās quaerimus.', 'The donkey sleeps in the stable. We sleep too. Tomorrow we look for roses.'),
   ]);
   await api.card({ title: 'Nox', sub: 'Night' }, () => {

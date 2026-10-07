@@ -7,10 +7,10 @@ export default {
   npcName: { la: 'Phōtis', en: 'Milo’s maid' },
   backdrop: 'night',
   start: 'miseram',
-  reward: { flag: 'knowsCure', toast: { icon: '🌹', text: 'Roses will cure him. It is March. There are no roses.' } },
+  reward: { flag: 'knowsCure', toast: { icon: '🌹', text: 'Roses will cure him. But Isis’s roses went into the sea with her ship, and in March there are no others.' } },
   nodes: {
     miseram: {
-      say: ['Ō mē miseram! Pyxidem errāvī! Lūcius asinus est!', 'Oh, poor me! I took the wrong box! Lucius is a donkey!'],
+      say: ['Ō mē miseram! Errāvī! Pyxidem malam cēpī! Lūcius asinus est!', 'Oh, poor me! I made a mistake! I took the wrong box! Lucius is a donkey!'],
       mood: 'confused',
       task: 'Say something useful.',
       step: {
@@ -22,7 +22,7 @@ export default {
         ],
       },
       adv: {
-        say: ['Ō mē miseram! Dum dominam imitārī cupiō, pyxidem errāvī, et Lūcius, quem servāre volēbam, in asinum mūtātus est!', 'Oh, poor me! While I was trying to copy my mistress, I took the wrong box, and Lucius, whom I wanted to save, has been turned into a donkey!'],
+        say: ['Ō mē miseram! Dum dominam imitārī cupiō, pyxidem malam cēpī, et Lūcius, quem servāre volēbam, in asinum mūtātus est!', 'Oh, poor me! While I was trying to copy my mistress, I took the wrong box, and Lucius, whom I wanted to save, has been turned into a donkey!'],
         task: 'Ask her to tell you exactly what happened.',
         step: {
           type: 'choice',
@@ -36,7 +36,7 @@ export default {
       next: 'rosae',
     },
     rosae: {
-      say: ['Rosās edere dēbet. Rosae eum servant. Sed nunc Mārtius est: rosae nōn sunt!', 'He must eat roses. Roses will save him. But it is March: there are no roses!'],
+      say: ['Rosās edere dēbet. Rosae eum servant. Sed rosae Īsidis cum nāve in marī sunt, et nunc Mārtius est: rosae nūllae sunt!', 'He must eat roses. Roses will save him. But Isis’s roses are in the sea with her ship, and it is March: there are no others!'],
       listen: true,
       task: 'What will cure Lucius?',
       step: {
@@ -48,7 +48,7 @@ export default {
         ],
       },
       adv: {
-        say: ['Sī rosās ēderit, statim in hominem redībit. Sed cum Mārtius sit, rosae nusquam inveniuntur.', 'If he eats roses, he will turn back into a man at once. But since it is March, there are no roses anywhere.'],
+        say: ['Sī rosās ēderit, statim in hominem redībit. Sed rosae Īsidis cum nāve in marī sunt, et cum Mārtius sit, rosae nusquam inveniuntur.', 'If he eats roses, he will turn back into a man at once. But Isis’s roses are in the sea with her ship, and since it is March, there are no others anywhere.'],
         task: 'Lucius brays in panic and didn’t catch a word. Tell him what Photis says: that he must eat roses. (Phōtis dīcit…)',
         step: {
           type: 'write',

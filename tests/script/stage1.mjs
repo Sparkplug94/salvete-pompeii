@@ -16,6 +16,8 @@
 //               run doesn't take is ignored, so a beat that rejoins after a
 //               fork lists the last beat of every branch.
 //   speaker     npc id whose portrait and name show; null = narration/player
+//   line        optional text fragment that must be said in the beat (by the
+//               speaker, or as narration when speaker is null)
 //   encounter   task id (play/src/dialogue/tasks) when the beat is one
 //   present     npc ids that must be visible on `where` during the beat
 //   learns      fact ids the player learns here (quest `requires` uses them)
@@ -68,7 +70,7 @@ const beats = [
     speaker: null, present: ['fulvia', 'nauta', 'civis'], learns: ['tablet_with_name'],
     appear: [], leave: [], transition: 'none', date: null, flags: ['landed'], branch: null,
   },
-  // Fulvia, Avus's neighbour: say who you are and where you come from. She sends you up through the gate.
+  // Fulvia, Avus's neighbour: say who you are and where you come from. "Fēminam ad fontem rogā." She sends you up through the gate.
   {
     id: 'salve.fulvia', title: 'Tell Fulvia who you are', where: 'portus', after: ['salve.arrive'],
     speaker: 'fulvia', encounter: 'salve', present: ['fulvia'],
@@ -90,7 +92,7 @@ const beats = [
     speaker: null, present: ['aquaria', 'puer', 'lucernarius'], learns: [],
     appear: [], leave: [], transition: 'fade', date: null, flags: ['viaIntro'], branch: null,
   },
-  // Ask the woman at the fountain where Avus lives.
+  // Ask the woman at the fountain (Fēmina) where Avus lives.
   {
     id: 'avus.ask_way', title: 'Ask the way to Avus\'s house', where: 'via', after: ['avus.street'],
     speaker: 'aquaria', encounter: 'via', present: ['aquaria'], learns: ['avus_house_location'],
@@ -104,24 +106,30 @@ const beats = [
     appear: [], leave: [], transition: 'fade', date: null, flags: ['metAvus'], branch: null,
   },
 
-  // ------------------------------------------------------------ Pānis Modestī (optional, any time after arriving)
+  // ------------------------------------------------------------ Pānis Modestī (optional, any time after meeting Avus)
 
+  // Avus gives the errand: "Pānem nōn habeō. Ī ad Modestum, prope domum meam!"
+  {
+    id: 'panis.errand', title: 'Avus: go and get bread', where: 'avusDomus', after: ['avus.meet'],
+    speaker: 'avus', present: ['avus'], learns: ['bakery_next_door'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['breadErrand'], branch: null,
+  },
   // Pay branch: buy two loaves and say goodbye in the vocative.
   {
-    id: 'panis.buy', title: 'Buy two loaves from Modestus', where: 'pistrinumMap', after: ['avus.street'],
+    id: 'panis.buy', title: 'Buy two loaves from Modestus', where: 'pistrinumMap', after: ['panis.errand'],
     speaker: 'baker', encounter: 'pistrinum', present: ['baker'], learns: [],
     appear: [], leave: [], transition: 'none', date: null, flags: ['boughtBread'], branch: 'buy',
   },
   // Steal branch: grab the loaves and run (Infamia +10).
   {
-    id: 'panis.steal', title: 'Grab the loaves and run', where: 'pistrinumMap', after: ['avus.street'],
+    id: 'panis.steal', title: 'Grab the loaves and run', where: 'pistrinumMap', after: ['panis.errand'],
     speaker: 'baker', encounter: 'pistrinum', present: ['baker'], learns: [],
     appear: [], leave: [], transition: 'none', date: null, flags: ['stoleLoaf'], branch: 'steal',
   },
-  // Out in the street, Severus, the aedile's man, sees you ("!") and gives chase.
+  // Out in the street (Severus is there when the fade lifts): narration introduces Severus, the aedile's man; he shouts "Fūr! Siste!" and gives chase. Infamia toast for the theft.
   {
     id: 'panis.chase', title: 'Severus chases you', where: 'via', after: ['panis.steal'],
-    speaker: null, present: ['vigil'], learns: ['watch_chasing'],
+    speaker: 'vigil', line: 'Fūr! Siste!', present: ['vigil'], learns: ['watch_chasing'],
     appear: ['vigil'], leave: [], transition: 'fade', date: null, flags: [], branch: 'steal',
   },
   // Caught: "Cēpī tē!" Talk your way out (Excūsātiō) and pay 4 asses to Modestus and 2 to Severus. Narration: he goes back to his rounds, and a fade covers his exit.
@@ -189,7 +197,7 @@ const beats = [
     speaker: 'lucius', encounter: 'lucerna_dare', present: [...PROCESSION], learns: [],
     appear: [], leave: [], transition: 'none', date: null, flags: ['gaveLamp'], branch: null,
   },
-  // Before he goes, Lucius: "Ad domum Milōnis eō. Venī posteā!" (I'm going to Milo's house. Come later!) You say goodbye, not "Eāmus!".
+  // Before he goes, Lucius: "Nunc nāvem sequor... posteā ad domum Milōnis redeō. Venī posteā!" You say goodbye, not "Eāmus!".
   {
     id: 'isis.lucius_to_milo', title: 'Lucius: see you at Milo\'s', where: 'via', after: ['isis.give_lamp'],
     speaker: 'lucius', present: [...PROCESSION], learns: ['lucius_back_at_milos'],
@@ -204,9 +212,15 @@ const beats = [
 
   // ------------------------------------------------------------ Domus Milōnis
 
-  // Milo's door (across the street from the fountain): who are you, whom do you want (Lūcium quaerō). Lamp oil isn't free: one as.
+  // Later that day: a card (Posteā · 5 March · later that day) when you go to Milo's door.
   {
-    id: 'milo.door', title: 'Milo at the door', where: 'via', after: ['isis.procession_leaves'],
+    id: 'milo.later', title: 'Later that day', where: 'via', after: ['isis.procession_leaves'],
+    speaker: null, present: [], learns: [],
+    appear: [], leave: [], transition: 'card', date: null, flags: ['laterThatDay'], branch: null,
+  },
+  // Milo's door (across the street from the fountain): narration, a thin man with a sour face blocks the doorway. Who are you, whom do you want (Lūcium quaerō). Lamp oil isn't free: one as.
+  {
+    id: 'milo.door', title: 'Milo at the door', where: 'via', after: ['milo.later'],
     speaker: 'milo', encounter: 'milo_door', present: [], learns: ['milo_charges_for_oil'],
     appear: [], leave: [], transition: 'none', date: null, flags: [], branch: null,
   },
@@ -240,7 +254,7 @@ const beats = [
     speaker: 'milo', present: ['milo', 'lucius'], learns: [],
     appear: [], leave: [], transition: 'none', date: null, flags: [], branch: 'pay',
   },
-  // Lucius greets you and introduces Photis: "Ecce Phōtis."
+  // Photis comes out of the kitchen (narration); Lucius greets you and introduces her: "Ecce Phōtis."
   {
     id: 'milo.lucius_greets', title: 'Lucius greets you', where: 'miloDomus', after: ['milo.reaction_angry', 'milo.reaction_grudging'],
     speaker: 'lucius', present: ['milo', 'lucius', 'photis'], learns: ['photis_exists'],
@@ -252,7 +266,7 @@ const beats = [
     speaker: 'photis', encounter: 'photis', present: ['lucius', 'photis'], learns: ['photis_met'],
     appear: [], leave: [], transition: 'none', date: null, flags: ['metPhotis'], branch: null,
   },
-  // Lucius sends you home: "Nunc ad Avum ī et dormī." He is settled here. Nothing yet about a trial.
+  // Lucius sends you home: "Nunc ad Avum ī et dormī. Mox... quis scit?" He is settled here. Nothing yet about a trial.
   {
     id: 'milo.welcome', title: 'Lucius sends you home to sleep', where: 'miloDomus', after: ['milo.meet_photis'],
     speaker: 'lucius', present: ['lucius', 'photis'], learns: ['lucius_settled'],
@@ -261,7 +275,7 @@ const beats = [
 
   // ------------------------------------------------------------ Hilaria (25 March)
 
-  // Sleep at Avus's. Card: a.d. VIII Kal. Apr. · the Hilaria. (In the night Lucius comes home drunk and "kills" three robbers at Milo's door; you don't see it.)
+  // Sleep at Avus's. Card: a.d. VIII Kal. Apr. · 25 March, twenty days later · the Hilaria. (In the night Lucius comes home drunk and "kills" three robbers at Milo's door; you don't see it.)
   {
     id: 'hilaria.sleep', title: 'Sleep through to the Hilaria', where: 'avusDomus', after: ['milo.welcome'],
     speaker: null, present: ['avus'], learns: [],
@@ -279,7 +293,7 @@ const beats = [
     speaker: null, present: [...TRIAL], learns: ['three_bodies'],
     appear: [], leave: [], transition: 'fade', date: null, flags: ['trialIntro'], branch: null,
   },
-  // The mock trial: defend Lucius, lift the sheet (they're wineskins!), tell the crowd he gets a statue.
+  // The mock trial. Narration: the charge (last night Lucius came home drunk and stabbed three "robbers" at Milo's door). Defend him; "Ecce corpora!"; narration: you lift the sheet, three goatskin wineskins with stab holes, leaking wine; "Utrēs sunt!"; "Lūcius statuam habēbit!"
   {
     id: 'hilaria.trial', title: 'Defend Lucius: the robbers are wineskins', where: 'forum', after: ['hilaria.forum'],
     speaker: 'aedilis', encounter: 'iudicium', present: [...TRIAL],
@@ -301,7 +315,7 @@ const beats = [
     speaker: null, present: [], learns: [],
     appear: [], leave: [], transition: 'card', date: null, flags: ['owlEvening'], branch: null,
   },
-  // At Milo's after dark, through a crack in Pamphile's door: she rubs on an ointment and turns into an owl. Lucius wants to fly too. You can't read the label on her box.
+  // At Milo's after dark, through a crack in Pamphile's door: she rubs on an ointment and turns into an owl. You can't read the label on her box. Afterwards Lucius: "Ego quoque volāre volō!"
   {
     id: 'noctua.owl', title: 'Watch Pamphile become an owl', where: 'miloDomus', after: ['noctua.evening'],
     speaker: 'photis', encounter: 'noctua', present: ['photis', 'lucius'],
@@ -329,7 +343,7 @@ const beats = [
     speaker: 'lucius', present: ['lucius', 'photis'], learns: ['lucius_is_donkey'],
     appear: ['donkeyHere'], leave: ['lucius'], transition: 'none', date: null, flags: ['luciusDonkey'], branch: null,
   },
-  // Photis: "Ō mē miseram! Pyxidem errāvī!" Roses will cure him (it's March: no roses). Take him to Avus's before Milo sells him. "Venī, Lūcī!" The encounter's closing fade covers the swap from the standing donkey to the one who follows you.
+  // Photis: "Ō mē miseram! Errāvī! Pyxidem malam cēpī!" Roses will cure him, but Isis's roses went into the sea with her ship, and in March there are no others. Take him to Avus's before Milo sells him. "Venī, Lūcī!" The encounter's closing fade covers the swap from the standing donkey to the one who follows you.
   {
     id: 'asinus.cure', title: 'Photis: roses will cure him', where: 'miloDomus', after: ['asinus.transformation'],
     speaker: 'photis', encounter: 'asinus', present: ['photis', 'donkeyHere'],
@@ -391,7 +405,7 @@ const quests = [
   { id: 's1_asinus', step: 2, text: 'Lead the donkey to Avus’s stable', showAfter: 'asinus.cure', requires: ['lucius_is_donkey', 'take_donkey_to_avus'] },
   { id: 's1_asinus', step: 3, text: '…and keep him safe tonight', showAfter: 'asinus.stable', requires: ['donkey_in_stable'] },
   // s1_panis (optional). Done by buying, or by paying up after being caught.
-  { id: 's1_panis', step: 0, text: 'Buy two loaves at Modestus’s bakery (next to Avus’s house)', showAfter: 'avus.meet', requires: ['avus_house_location'] },
+  { id: 's1_panis', step: 0, text: 'Buy two loaves at Modestus’s bakery (next to Avus’s house)', showAfter: 'panis.errand', requires: ['bakery_next_door'] },
 ];
 
 export default { stage: 1, beats, quests };

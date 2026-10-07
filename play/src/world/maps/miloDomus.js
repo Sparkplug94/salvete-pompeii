@@ -34,16 +34,18 @@ async function welcome(api, world) {
         L('Milō', 'Ūnus as... bene. Sed lucernam nōn accendō!', 'One as… fine. But I’m not lighting a lamp!'),
       ]);
     }
-    await api.say([L('Lūcius', '{NAME}! Salvē! Ecce Phōtis.', '{NAME}! Hello! This is Photis.')]);
+    await api.say([
+      N('A young woman comes out of the kitchen, wiping her hands on her apron, and looks you up and down.'),
+      L('Lūcius', '{NAME}! Salvē! Ecce Phōtis.', '{NAME}! Hello! This is Photis.'),
+    ]);
     api.flag('luciusGreeted');
   }
   if (!f.metPhotis) {
-    await api.say([N('A young woman comes out of the kitchen, wiping her hands on her apron, and looks you up and down.')]);
     const p = world.npcs.find((n) => n.id === 'photis');
     const r = await api.encounter('photis', p);
     if (!r?.success) return;
   }
-  await api.say([L('Lūcius', 'Nunc ad Avum ī et dormī. Crās... nesciō quid crās erit!', 'Now go to Avus and get some sleep. Tomorrow… who knows what tomorrow will bring!')]);
+  await api.say([L('Lūcius', 'Nunc ad Avum ī et dormī. Mox... quis scit?', 'Now go to Avus and get some sleep. Soon… who knows?')]);
   api.flag('miloWelcome');
 }
 
@@ -64,7 +66,7 @@ async function miloTalk(api, world) {
     return;
   }
   if (f.hilaria) {
-    await api.say([L('Milō', 'Lūcius statuam habet? Ego statuam nōn habeō...', 'Lucius has a statue? I don’t have a statue…')]);
+    await api.say([L('Milō', 'Lūcius statuam habēbit? Ego statuam nōn habeō...', 'Lucius will have a statue? I don’t have a statue…')]);
     return;
   }
   if (f.pushedIn) {
@@ -81,7 +83,8 @@ async function photisTalk(api, world, npc) {
     return;
   }
   if (f.trialOver && !f.sawOwl) {
-    await api.encounter('noctua', npc);
+    const r = await api.encounter('noctua', npc);
+    if (r?.success) await api.say([L('Lūcius', 'Ego quoque volāre volō!', 'I want to fly too!')]);
     return;
   }
   if (f.sawOwl && !f.owlNext) {

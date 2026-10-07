@@ -26,6 +26,11 @@ async function talk(api, world, npc) {
   if (r?.outcome === 'stoleLoaf') {
     // Severus is already in the street when the fade lifts.
     await api.warp({ to: 'via', tx: 5, ty: 5, dir: 'down', style: 'fade', mid: () => startChase(world) });
+    await api.say([
+      N('Modestus is shouting behind you. Out in the street, a broad man in a belted tunic, with a club at his side, turns round: Severus, the aedile’s man, who keeps order on the main street.'),
+      L('Sevērus', 'Fūr! Siste!', 'Thief! Stop!'),
+      N('He is coming for you. Run for a door, or stand still and talk your way out.'),
+    ]);
   }
 }
 

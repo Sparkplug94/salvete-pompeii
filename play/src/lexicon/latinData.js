@@ -111,6 +111,7 @@ const ROWS = [
   W('rideo', 'rīdeō', 'rīdeō, -ēre, rīsī', 'v2', 'laugh', 1, 'verb', { stem: 'rīdē', perf: 'rīs', sup: 'rīs' }),
   W('taceo', 'taceō', 'taceō, -ēre, tacuī', 'v2', 'be quiet', 1, 'verb', { stem: 'tacē', perf: 'tacu', sup: 'tacit' }),
   W('debeo', 'dēbeō', 'dēbeō, -ēre, dēbuī', 'v2', 'must; owe', 1, 'verb', { stem: 'dēbē', perf: 'dēbu', sup: 'dēbit' }),
+  W('sisto', 'sistō', 'sistō, -ere, stetī', 'v3', 'stop, stand still', 1, 'verb', { stem: 'sist', perf: 'stet', gl: 'Siste! = Nōlī ambulāre!' }),
   W('quaero', 'quaerō', 'quaerō, -ere, quaesīvī', 'v3', 'look for; ask', 1, 'verb', { stem: 'quaer', perf: 'quaesīv', sup: 'quaesīt' }),
   W('bibo', 'bibō', 'bibō, -ere, bibī', 'v3', 'drink', 1, 'verb', { stem: 'bib', perf: 'bib', sup: 'pōt' }),
   W('dico', 'dīcō', 'dīcō, -ere, dīxī', 'v3', 'say', 1, 'verb', { stem: 'dīc', perf: 'dīx', sup: 'dict', imp: 'dīc' }),
@@ -165,6 +166,7 @@ const ROWS = [
   W('fur', 'fūr', 'fūr, fūris m.', 'n3', 'thief', 1, 'people', { stem: 'fūr' }),
   W('puer', 'puer', 'puer, -ī m.', 'n2r', 'boy', 1, 'people', { stem: 'puer' }),
   W('ancilla', 'ancilla', 'ancilla, -ae f.', 'n1', 'maid, slave girl', 1, 'people', { gl: 'Phōtis ancilla Milōnis est.' }),
+  W('femina', 'fēmina', 'fēmina, -ae f.', 'n1', 'woman', 1, 'people', { gl: 'Fulvia fēmina est.' }),
   W('puella', 'puella', 'puella, -ae f.', 'n1', 'girl', 1, 'people'),
   // places and things
   W('domus', 'domus', 'domus, -ūs f.', 'forms', 'house, home', 1, 'place', { forms: F(['domus', 'n.nom.sg'], ['domūs', 'n.gen.sg'], ['domum', 'n.acc.sg'], ['domō', 'n.abl.sg'], ['domī', 'n.loc']) }),

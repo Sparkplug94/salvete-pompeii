@@ -20,7 +20,7 @@
   --st-mastered: #3f9a4f;
   --shadow: 0 4px 0 var(--ink);
   --radius: 10px;
-  --hz: "Palatino Linotype", "Book Antiqua", Palatino, "URW Palladio L", P052, Georgia, serif; /* Latin text (the var name is from Nǐ Hǎo) */
+  --hz: "Palatino Linotype", "Book Antiqua", Palatino, "URW Palladio L", P052, Georgia, "Times New Roman", serif; /* Latin text (the var name is from Nǐ Hǎo) */
   --ui: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -1405,7 +1405,7 @@ body.touch-mode .hud-led .led-ff { display: inline; }
   border-radius: 10px;
   padding: 6px 10px 8px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 2px 14px;
   box-shadow: 0 3px 0 var(--ink);
 }

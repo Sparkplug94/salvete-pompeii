@@ -4,9 +4,11 @@
 // quest happens to finish.
 
 import { pendingChapter, nextStageReady } from '../core/gameState.js';
+import { startStageTwo } from './stageTwo.js';
 
-// Stage II onward is not built yet (MAX_STAGE in gameState.js).
-export function startStage() {
+// Stage III onward is not built yet (MAX_STAGE in gameState.js).
+export function startStage(api, n, world) {
+  if (n === 2) return startStageTwo(api, world);
   return null;
 }
 
@@ -16,11 +18,11 @@ export async function completeChapter(api, world) {
   api.flag(`chapter${L}Shown`);
   await api.wait(300);
   const choice = await api.stageComplete(L);
-  if (choice === 'next') await startStage(api, L + 1);
+  if (choice === 'next') await startStage(api, L + 1, world);
 }
 
 // "Start the next stage" from the tablet.
 export async function startNextStage(api, world) {
   const n = nextStageReady(world.state);
-  if (n) await startStage(api, n);
+  if (n) await startStage(api, n, world);
 }

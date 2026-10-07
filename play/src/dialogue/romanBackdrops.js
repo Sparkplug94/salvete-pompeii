@@ -64,8 +64,12 @@ function column(ctx, x, top, bottom) {
   rect(ctx, x - 8, bottom - 2, 16, 3, '#ddd5c4');
 }
 
+// Backdrops added by other files (stageTwoBackdrops.js): kind → draw(ctx, W, H, floorY).
+export const EXTRA_BACKDROPS = {};
+
 export function drawRomanBackdrop(ctx, W, H, panelTop, kind) {
   const floorY = Math.round(panelTop * 0.58);
+  if (EXTRA_BACKDROPS[kind]) return EXTRA_BACKDROPS[kind](ctx, W, H, floorY);
   switch (kind) {
     case 'harbour': {
       sky(ctx, W, floorY, '#8cc6e6', '#f2e6cc');

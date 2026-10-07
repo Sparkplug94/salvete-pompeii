@@ -17,6 +17,8 @@ const chromium = pw.chromium ?? pw.default.chromium;
 const url = process.argv.find((a) => a.startsWith('http')) ?? 'http://localhost:4180/play/';
 const STEAL = process.argv.includes('--steal');
 const PUSH = process.argv.includes('--push');
+// Stage II: earn at the fullery before the auction, win it, and get the goat.
+const RICH = process.argv.includes('--rich');
 const OUT = new URL('./out/', import.meta.url).pathname;
 await mkdir(OUT, { recursive: true });
 
@@ -32,12 +34,12 @@ await page.addInitScript(() => {
 await page.addInitScript(() => {
   window.__transcript = [];
 });
-const BRANCH = STEAL ? 'steal' : PUSH ? 'push' : 'normal';
+const BRANCH = STEAL ? 'steal' : PUSH ? 'push' : RICH ? 'rich' : 'normal';
 async function saveTranscript(error = null) {
   try {
     const events = await ev(() => window.__transcript ?? []);
     await writeFile(`${OUT}transcript-${BRANCH}.json`, JSON.stringify({ branch: BRANCH, ok: !error, error, events }, null, 1));
-    await writeFile(`${OUT}transcript-${BRANCH}.md`, screenplay(events, `Stage I playthrough · ${BRANCH}${error ? ' (FAILED)' : ''}`));
+    await writeFile(`${OUT}transcript-${BRANCH}.md`, screenplay(events, `Stages I–II playthrough · ${BRANCH}${error ? ' (FAILED)' : ''}`));
     console.log(`transcript: ${events.length} events → tools/out/transcript-${BRANCH}.json/.md`);
   } catch (err) {
     console.error('could not save the transcript:', err.message);
@@ -235,6 +237,22 @@ async function playEncounter(name, { outcome = null, wrongFirst = false } = {}) 
         await wait(100);
       }
       await page.click('.step-pay [data-a="pay"]');
+      await wait(2200);
+    } else if (info.type === 'menu') {
+      // key n adds one of item n; Enter orders (the menu's own keyboard controls)
+      for (const [i, it] of s.items.entries()) {
+        for (let n = 0; n < (s.want[it.id] ?? 0); n++) {
+          await page.keyboard.press(String(i + 1));
+          await wait(150);
+        }
+      }
+      await snap(`${name}-menu`);
+      await page.keyboard.press('Enter');
+      await wait(2200);
+    } else if (info.type === 'mappick') {
+      // candidates are the lowercase cells, in reading order
+      const cands = s.grid.join('').split('').filter((ch) => /[a-z]/.test(ch));
+      await page.click(`.mp-cand >> nth=${cands.indexOf(s.answer)}`);
       await wait(2200);
     } else {
       await page.keyboard.press('Space');
@@ -434,6 +452,147 @@ await walkTo(11, 4);
 await settle();
 await expectFlag('robbed');
 await snap('end');
+
+// ------------------------------------------------------------ Stage II
+// The Stage I complete screen's primary button starts Stage II (settle()
+// clicks it): three months later, at Avus's house.
+await expectFlag('stage2');
+await snap('stage2');
+
+// Via Spartacī: Avus's news and the map to the cave
+await talk(3, 3);
+await playEncounter('spartacus');
+await expectFlag('knowsCave');
+
+async function fulleryJob() {
+  await talk(31, 5);
+  await playEncounter('fullonica');
+  await expectFlag('earnedFullery');
+}
+
+await walkTo(5, 9);
+await settle();
+if (RICH) await fulleryJob();
+
+// Up the side street to the Vesuvius Gate, and the mountain
+await walkTo(28, 0);
+await settle();
+await snap('mons');
+await talk(5, 5);
+await playEncounter('haemus');
+await expectFlag('metHaemus');
+// vouch for "Haemus" to the robbers' lookout in front of the cave
+await talk(4, 4);
+await playEncounter('tiro');
+await expectFlag('haemusJoined');
+await talk(20, 14);
+await playEncounter('caupona');
+await expectFlag('boughtWine');
+
+// Into the cave with Haemus: the feast starts on entry
+await talk(5, 5);
+await settle(); // Haemus's line, the warp, the cave's line, then the feast
+await playEncounter('convivium');
+await expectFlag('robbersAsleep');
+await snap('spelunca');
+await talk(11, 3);
+await expectFlag('rescued');
+
+// The wedding at Avus's house, then the auction morning
+await talk(6, 3);
+await playEncounter('nuptiae');
+await expectFlag('auctionDay');
+
+await walkTo(5, 9);
+await settle();
+await walkTo(39, 7);
+await settle();
+await talk(15, 8);
+if (RICH) {
+  await playEncounter('auctio_dives');
+  await expectFlag('wonAuction');
+  await playEncounter('miraculum');
+  await expectFlag('goatMiracle');
+} else {
+  await playEncounter('auctio');
+}
+await expectFlag('auctionDone');
+await snap('auction');
+
+// Dea Syria: the priests' cart on the main street
+await walkTo(0, 10);
+await settle();
+await talk(25, 6); // Photis, by the cart
+await settle();
+await talk(27, 7);
+await playEncounter('oraculum');
+await expectFlag('caughtPriests');
+
+// The Vestalia at Sabinus's mill
+await walkTo(11, 4);
+await settle();
+await sleepInBed();
+await expectFlag('vestaliaDay');
+await walkTo(5, 9);
+await settle();
+await walkTo(32, 10);
+await settle();
+await talk(6, 3);
+await playEncounter('vestalia');
+await expectFlag('knowsPrice');
+await snap('mill');
+await walkTo(4, 7);
+await settle();
+// Forty sesterces: --rich works two more days at the fullery (the auction
+// emptied the purse); otherwise Avus sells his centurion's vine stick.
+if (RICH) {
+  for (let day = 0; day < 4 && !(await settle()).flags.hasMillMoney; day++) {
+    await talk(31, 5);
+    await playEncounter('fullonica_iterum');
+  }
+  await expectFlag('hasMillMoney');
+  await walkTo(11, 4);
+  await settle();
+} else {
+  await walkTo(11, 4);
+  await settle();
+  await talk(3, 3);
+  await playEncounter('vitis');
+  await expectFlag('hasMillMoney');
+}
+
+// 26 June: the town crier in the Forum
+await sleepInBed();
+await expectFlag('newsDay');
+await walkTo(5, 9);
+await settle();
+await walkTo(39, 7);
+await settle();
+await talk(15, 8);
+await playEncounter('praeco');
+await expectFlag('heardNews');
+
+// Home to tell Avus: Vespasian's last joke
+await walkTo(0, 10);
+await settle();
+await walkTo(11, 4);
+await settle();
+await talk(3, 3);
+await playEncounter('vespasianus');
+await expectFlag('heardJoke');
+
+// The mill: sold to a Greek gardener
+await walkTo(5, 9);
+await settle();
+await walkTo(32, 10);
+await settle();
+await talk(6, 3);
+await expectFlag('millSold');
+await talk(31, 8);
+await playEncounter('hortulanus');
+await expectFlag('gardenerLeft');
+await expectFlag('chapter2Shown');
+await snap('stage2-end');
 
 } catch (err) {
   await saveTranscript(String(err?.message ?? err));

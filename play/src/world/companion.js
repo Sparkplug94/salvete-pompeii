@@ -15,6 +15,8 @@ export function companionOf(state) {
   if (f.nightWalk && !f.nightDone) return 'lucius';
   // Lucius the donkey, from Milo's house to Avus's stable.
   if (f.knowsCure && !f.donkeyHome) return 'donkey';
+  // Stage II: Lucius, just bought at auction, until the priests' "blessing".
+  if (f.wonAuction && !f.goatMiracle) return 'donkey';
   return null;
 }
 
@@ -24,6 +26,9 @@ const TALK = {
     return api.say([L('Lūcius', 'Lūna... duae lūnae sunt! Hahae! Ubi est domus Milōnis?', 'The moon… there are two moons! Ha! Where is Milo’s house?'), { text: 'He leans on you heavily. Milo’s house is down the street, across from the fountain.' }]);
   },
   donkey(api, world) {
+    if (world.state.flags.wonAuction) {
+      return api.say([L('Asinus', 'Ō!', 'O!'), { text: 'He nudges you with his nose, then looks nervously at the men in saffron robes.' }]);
+    }
     if (world.map.def.id === 'miloDomus') {
       return api.say([L('Asinus', 'Ō!', 'O!'), { text: 'He nods toward the door. He would like to leave before Milo sees him.' }]);
     }

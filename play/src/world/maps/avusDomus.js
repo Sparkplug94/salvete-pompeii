@@ -1,14 +1,18 @@
 // Avus's house: a small atrium house with a pool for rainwater, the household
 // shrine, his magpie Cicero, a bed in the back, and a straw-floored stable.
 
-import { L, N, sleep, robbers } from '../../story/stageOne.js';
+import { L, N, robbers } from '../../story/stageOne.js';
+import { sleep, avusTalk, afterWedding } from '../../story/stageTwo.js';
 import { companionOf } from '../companion.js';
 
 const W = 12;
+// Stage II: back from the cave, before the wedding.
+const guests = (s) => s.flags.rescued && !s.flags.married;
 
 async function talk(api, world, npc) {
   const s = world.state;
   const f = s.flags;
+  if (await avusTalk(api, world, npc)) return;
   if (!f.metAvus) {
     const r = await api.encounter('avus', npc);
     if (r?.success) {
@@ -61,7 +65,18 @@ export default {
   ],
   npcs: [
     { id: 'avus', char: 'avus', x: 3, y: 3, dir: 'down', name: 'Avus', talk },
-    { id: 'donkey', char: 'donkey', x: 9, y: 7, dir: 'left', name: 'Asinus', when: (s) => s.flags.donkeyHome && !s.flags.robbed, lines: [L('Asinus', 'Ō!', 'O!')] },
+    { id: 'donkey', char: 'donkey', x: 9, y: 7, dir: 'left', name: 'Asinus', when: (s) => (s.flags.donkeyHome && !s.flags.robbed) || guests(s), lines: [L('Asinus', 'Ō!', 'O!')] },
+    { id: 'charite', char: 'charite', x: 6, y: 3, dir: 'down', name: 'Charitē', when: guests, talk: async (api, w, npc) => {
+      const r = await api.encounter('nuptiae', npc);
+      if (r?.success) await afterWedding(api, w);
+    } },
+    // Photis, come over from Milo's for the homecoming (and to stop the roses)
+    { id: 'photis', char: 'photis', x: 2, y: 5, dir: 'right', name: 'Phōtis', when: guests, lines: [
+      L('Phōtis', 'Rosae? Nōn hīc! Locum sacrum quaerimus, et auxilium Īsidis.', 'Roses? Not here! We’re looking for a sacred place, and the help of Isis.'),
+    ] },
+    { id: 'tlepolemus', char: 'tlepolemus', x: 7, y: 3, dir: 'down', name: 'Tlēpolemus', when: guests, lines: [
+      L('Tlēpolemus', 'Nōmen meum vērum est Tlēpolemus. Haemus nōmen latrōnis erat!', 'My real name is Tlepolemus. Haemus was a robber’s name!'),
+    ] },
   ],
   warps: [{ x: 5, y: 9, to: 'via', tx: 11, ty: 5, dir: 'down', style: 'fade' }],
   examine: {

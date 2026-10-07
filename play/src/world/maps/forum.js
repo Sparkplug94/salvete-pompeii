@@ -4,6 +4,7 @@
 
 import { createGrid } from './mapBuilder.js';
 import { L, N } from '../../story/stageOne.js';
+import { auction, miracle } from '../../story/stageTwo.js';
 
 const W = 30;
 
@@ -46,6 +47,11 @@ async function afterTrial(api, world) {
   });
 }
 
+// Stage II: the auction (6 June), the priests' "blessing", the town crier (26 June).
+const sale = (s) => s.flags.auctionDay && !s.flags.auctionDone;
+const blessing = (s) => s.flags.wonAuction && !s.flags.goatMiracle;
+const crier = (s) => s.flags.newsDay && !s.flags.heardJoke; // still crying the news until you leave
+
 export default {
   id: 'forum',
   name: { zh: 'Forum', py: 'the town square', en: 'Pompeii · the Forum' },
@@ -72,6 +78,16 @@ export default {
       const r = await api.encounter('iudicium', npc);
       if (r?.success) await afterTrial(api, w);
     } },
+    { id: 'praeco', char: 'praeco', x: 15, y: 8, dir: 'down', name: 'Praecō', when: (s) => sale(s) || blessing(s), talk: (api, w, npc) => auction(api, w, npc) },
+    { id: 'donkeyAuction', char: 'donkey', x: 13, y: 8, dir: 'down', name: 'Asinus', when: sale, lines: [N('Lucius stands on the auction block with a price tag round his neck. He does not look happy about the price.'), L('Asinus', 'Ō!', 'O!')] },
+    { id: 'philebus', char: 'philebus', x: 18, y: 10, dir: 'left', name: 'Philēbus', when: (s) => sale(s) || blessing(s), talk: async (api, w) => {
+      if (blessing(w.state)) await miracle(api, w);
+      else await api.say([L('Philēbus', 'Dea Syria asinum vult! Dea Syria omnia vult!', 'The Syrian goddess wants the donkey! The Syrian goddess wants everything!')]);
+    } },
+    { id: 'gallusForum', char: 'gallus', x: 19, y: 11, dir: 'left', name: 'Sacerdōs', when: (s) => sale(s) || blessing(s), lines: [N('He bangs a tambourine and winks at you.')] },
+    { id: 'praeco', char: 'praeco', x: 15, y: 8, dir: 'down', name: 'Praecō', when: crier, talk: (api, w, npc) => api.encounter('praeco', npc) },
+    { id: 'crowdNews1', char: 'civis1', x: 12, y: 11, dir: 'up', name: 'Cīvis', when: crier, lines: [L('Cīvis', 'Vespasiānus mortuus est? Vērē?', 'Vespasian is dead? Really?')] },
+    { id: 'crowdNews2', char: 'civis4', x: 18, y: 11, dir: 'up', name: 'Cīvis', when: crier, lines: [L('Cīvis', 'Titus imperātor! Fīlius bonus est... crēdō.', 'Titus is emperor! He’s a good son… I think.')] },
     { id: 'lucius', char: 'lucius', x: 13, y: 9, dir: 'down', name: 'Lūcius', when: trial, lines: [L('Lūcius', 'Iuvā mē! Trēs latrōnēs necāvī... crēdō.', 'Help me! I killed three robbers… I think.')] },
     // Photis has come to watch, at the back of the crowd.
     { id: 'photis', char: 'photis', x: 19, y: 13, dir: 'up', name: 'Phōtis', when: trial, lines: [L('Phōtis', 'Ō mē miseram...', 'Oh, poor me…')] },

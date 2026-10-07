@@ -6,6 +6,7 @@
 // extra: { stem, perf, imp, forms, extra, gl (Latin gloss shown before English), ex: [la, en] }
 
 import { DRESSING_ROWS } from './dressingWords.js';
+import { STAGE2_ROWS } from './latinDataStage2.js';
 
 const W = (id, lemma, dict, par, en, level, cat, x = {}) => ({ id, lemma, dict, par, en, level, cat, ...x });
 const F = (...pairs) => pairs; // explicit [form, cell] pairs
@@ -306,7 +307,7 @@ const ROWS = [
   W('sericus', 'Sēricus', 'Sēricus, -a, -um', 'a12', 'Seric, from the Land of Silk', 0, 'place'),
 ];
 
-export const WORDS = [...ROWS, ...DRESSING_ROWS].map((w) => ({
+export const WORDS = [...ROWS, ...DRESSING_ROWS, ...STAGE2_ROWS].map((w) => ({
   ...w,
   // The UI was written for Chinese: `hanzi` is the headword, `pinyin` the dictionary entry.
   hanzi: w.lemma,

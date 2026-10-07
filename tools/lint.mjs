@@ -14,7 +14,8 @@ const unknown = new Map();
 
 function check(where, text) {
   if (typeof text !== 'string') return;
-  for (const tok of tokenize(fill(text), index)) {
+  // Greek on purpose (the gardener in Stage II): drop it before parsing
+  for (const tok of tokenize(fill(text).replace(/\p{Script=Greek}+/gu, ' '), index)) {
     if (tok.id || !/\p{L}/u.test(tok.text) || tok.text === 'Marcus') continue;
     if (/^[Α-ω]+$/.test(tok.text)) continue; // Greek on purpose
     if (!unknown.has(tok.text)) unknown.set(tok.text, where);
@@ -72,6 +73,12 @@ for (const f of files) {
   const text = await readFile(new URL(f, src), 'utf8');
   for (const m of text.matchAll(/L\(\s*'[^']*',\s*'((?:[^'\\]|\\.)*)'/g)) check(f, m[1]);
   for (const m of text.matchAll(/\['((?:[^'\\]|\\.)*)', '', '/g)) check(f, m[1]);
+}
+
+// Stage II story code (same L() lines).
+{
+  const text = await readFile(new URL('story/stageTwo.js', src), 'utf8');
+  for (const m of text.matchAll(/L\(\s*'[^']*',\s*'((?:[^'\\]|\\.)*)'/g)) check('story/stageTwo.js', m[1]);
 }
 
 for (const [w, at] of unknown) problems.push(`unknown word "${w}" (${at})`);

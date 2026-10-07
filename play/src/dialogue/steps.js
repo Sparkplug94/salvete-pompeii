@@ -189,7 +189,7 @@ function payStep(step, ctx) {
     let gift = 0;
     while (state.money + gift < step.price) gift += 16;
     state.money += gift;
-    game.bus.emit('toast', { icon: '🪙', text: `Avus slipped you some coins: +${asses(gift)}` });
+    game.bus.emit('toast', { icon: '🪙', text: `You find coins Avus slipped into your purse: +${asses(gift)}` });
   }
   let tray = [];
   const el = document.createElement('div');

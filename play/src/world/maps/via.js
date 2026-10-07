@@ -5,9 +5,12 @@
 import { createGrid } from './mapBuilder.js';
 import { questActive } from '../../core/gameState.js';
 import { L, N } from '../../story/stageOne.js';
+import { fullery, fulleryHiring, gardener, priestsCaught } from '../../story/stageTwo.js';
 
 const W = 40;
-export const DOORS = { bakery: 5, avus: 11, milo: 13 };
+export const DOORS = { bakery: 5, avus: 11, milo: 13, sabinus: 32 };
+// Stage II: a side street north to the Vesuvius Gate.
+const GATE_ST = [28, 29];
 
 function grid() {
   const g = createGrid(W, 16, 'β');
@@ -20,6 +23,7 @@ function grid() {
   g.set(DOORS.bakery, 4, 'δ').set(6, 4, 'ξ').set(7, 4, 'ξ');
   g.set(DOORS.avus, 4, 'δ');
   for (const x of [16, 17, 18, 22, 23, 26, 27, 31, 32, 36, 37]) g.set(x, 4, 'ξ');
+  g.fill(GATE_ST[0], 0, 2, 5, 'β');
   g.fill(0, 5, W, 1, 'π');
   g.set(13, 5, 'φ');
   // the street (rows 6–8) with stepping stones
@@ -29,6 +33,7 @@ function grid() {
   g.fill(0, 10, W, 3, 'ω');
   g.fill(9, 10, 8, 3, 'ρ');
   g.set(DOORS.milo, 10, 'δ');
+  g.set(DOORS.sabinus, 10, 'δ');
   for (const x of [3, 4, 19, 20, 24, 25, 29, 30, 35]) g.set(x, 10, 'ξ');
   g.fill(0, 13, W, 3, 'Q');
   return g.toStrings();
@@ -37,6 +42,26 @@ function grid() {
 const procession = (s) => s.flags.day2 && !s.flags.sawProcession;
 // Evening of the 25th (the owl) and of the 26th (the donkey), until the robbers.
 const evening = (s) => s.flags.owlEvening && !s.flags.robbed;
+// Stage II: the priests of the Syrian goddess at their cart, after the auction.
+const priestsOut = (s) => s.flags.auctionDone && (!s.flags.wonAuction || s.flags.goatMiracle);
+const priests = (s) => priestsOut(s) && !s.flags.caughtPriests;
+// Photis stays after the arrest to tell you where Lucius has gone.
+const photisAtCart = (s) => priestsOut(s) && !s.flags.photisLeft;
+const millShut = (s) => s.flags.caughtPriests && !s.flags.vestaliaDay;
+const gardenerHere = (s) => s.flags.millSold && !s.flags.gardenerLeft;
+
+async function gateStreet(api, world) {
+  if (!world.state.flags.stage2) {
+    await api.say([N('A side street up to the Vesuvius Gate. Beyond it: vineyards, and the mountain. Avus says the hills are full of robbers.')]);
+    return;
+  }
+  await api.warp({ to: 'mons', tx: 14, ty: 20, dir: 'up', style: 'fade' });
+}
+
+async function oracle(api, world, npc) {
+  const r = await api.encounter('oraculum', npc);
+  if (r?.success) await priestsCaught(api, world);
+}
 
 // The Isis procession: Lucius needs a lamp (lucerna), you buy one from the
 // seller (lucerna_emere) and give it to him (lucerna_dare). Then the
@@ -185,6 +210,8 @@ export default {
     { text: 'PISTRĪNUM', x: 4.2, y: 2.3, w: 3.6, h: 0.5, color: '#efe6d2', bg: '#7c2420' },
     { text: 'TABERNA', x: 15.6, y: 2.3, w: 3, h: 0.5, color: '#efe6d2', bg: '#7c2420' },
     { text: 'O·V·F', x: 21, y: 2.5, w: 2.6, h: 0.5, color: '#a8332b', bg: '#efe6d2' },
+    { text: '↑ PORTA·VESVVINA', x: 30.1, y: 2.3, w: 4.6, h: 0.5, color: '#efe6d2', bg: '#7c2420' },
+    { text: 'PISTRINVM·SABINI', x: 29.6, y: 12.3, w: 4.8, h: 0.5, color: '#efe6d2', bg: '#7c2420' },
   ],
   npcs: [
     { id: 'aquaria', char: 'aquaria', x: 14, y: 5, dir: 'down', name: 'Fēmina', talk: async (api, w, npc) => {
@@ -209,6 +236,19 @@ export default {
     { id: 'crowd1', char: 'civis1', x: 26, y: 5, dir: 'down', name: 'Cīvis', when: procession, lines: [L('Cīvis', 'Hodiē nāvis Īsidis in mare it!', 'Today Isis’s ship goes out to sea!')] },
     { id: 'crowd2', char: 'civis3', x: 22, y: 9, dir: 'up', name: 'Cīvis', when: procession, lines: [L('Cīvis', 'Quot rosae! Pulchrum est!', 'So many roses! It’s beautiful!')] },
     { id: 'crowd3', char: 'civis4', x: 30, y: 9, dir: 'up', name: 'Cīvis', when: procession, lines: [L('Cīvis', 'Spectā sacerdōtēs!', 'Look at the priests!')] },
+    // ---- Stage II
+    { id: 'pullus', char: 'pullus', x: 31, y: 5, dir: 'down', name: 'Pullus', when: (s) => s.flags.stage2, talk: async (api, w, npc) => {
+      if (fulleryHiring(w.state.flags)) {
+        await fullery(api, w, npc);
+        return;
+      }
+      await api.say([L('Pullus', 'Mox mīles erō! Mīlitēs nōn olent... fortasse.', 'Soon I’ll be a soldier! Soldiers don’t smell… maybe.')]);
+    } },
+    { id: 'philebus', char: 'philebus', x: 27, y: 7, dir: 'right', name: 'Philēbus', when: priests, talk: (api, w, npc) => oracle(api, w, npc) },
+    { id: 'gallus', char: 'gallus', x: 29, y: 8, dir: 'up', name: 'Sacerdōs', when: priests, lines: [N('A priest of the Syrian goddess in a saffron robe, whirling and banging a tambourine. Under the cart, something gold glints.')] },
+    { id: 'photis', char: 'photis', x: 25, y: 6, dir: 'right', name: 'Phōtis', when: photisAtCart, lines: [L('Phōtis', 'Rogā illōs aliquid! Ōrāculum illōrum rīdiculum est.', 'Ask them something! Their oracle is ridiculous.')] },
+    { id: 'hortulanus', char: 'hortulanus', x: 31, y: 8, dir: 'left', name: 'Hortulānus', when: gardenerHere, talk: (api, w, npc) => gardener(api, w, npc) },
+    { id: 'donkeyGarden', char: 'donkey', x: 30, y: 8, dir: 'right', name: 'Asinus', when: gardenerHere, lines: [L('Asinus', 'Ō! Ō!', 'O! O!')] },
   ],
   warps: [
     ...[6, 7, 8].map((y) => ({ x: 0, y, to: 'portus', tx: 14, ty: 2, dir: 'down', style: 'fade' })),
@@ -218,6 +258,13 @@ export default {
     { x: DOORS.bakery, y: 4, to: 'pistrinumMap', tx: 4, ty: 6, dir: 'up', style: 'fade' },
     { x: DOORS.avus, y: 4, to: 'avusDomus', tx: 5, ty: 8, dir: 'up', style: 'fade', when: (w) => w.state.flags.knowsAvus || w.state.flags.metAvus },
     { x: DOORS.milo, y: 10, script: (api, world) => miloDoor(api, world) },
+    ...GATE_ST.map((x) => ({ x, y: 0, script: (api, world) => gateStreet(api, world) })),
+    // Sabinus lets nobody in until the Vestalia.
+    { x: DOORS.sabinus, y: 10, when: (w) => millShut(w.state), script: (api) => api.say([
+      N('The mill door is barred. Inside, a millstone creaks round and round, and someone says, very tiredly: “Ō…”'),
+      L('Sabīnus', 'Abī! Nēminem admittō! Venī Vestālibus!', 'Go away! I let nobody in! Come at the Vestalia!'),
+    ]) },
+    { x: DOORS.sabinus, y: 10, to: 'sabiniPistrinum', tx: 4, ty: 6, dir: 'up', style: 'fade' },
   ],
   examine: {
     [`${DOORS.avus},4`]: [N('A plain door. Behind it, someone is whistling a marching song.')],

@@ -64,6 +64,7 @@ export const WHO = {
   photis: { zh: 'Phōtis', icon: '👩' },
   avus: { zh: 'Avus', icon: '👴' },
   you: { zh: 'Tū', icon: '🎒' },
+  charite: { zh: 'Charitē', icon: '👰' },
 };
 
 export const QUESTS = [
@@ -115,11 +116,57 @@ export const QUESTS = [
   Q(1, 's1_panis', 'you', 'Pānis Modestī', [
     ['Buy two loaves at Modestus’s bakery (next to Avus’s house)', (s) => Boolean(s.flags.boughtBread || s.flags.paidForLoaves)],
   ], { unlock: 'breadErrand', optional: true }),
+
+  // ------------------------------------------------------------ Stage II · Aestās
+  // (story beats in story/stageTwo.js; agreed beats in tests/script/stage2.mjs)
+  // The tablet lists every step of a quest as soon as it opens, so each quest
+  // opens only when the player knows everything its steps mention.
+  Q(2, 's2_vesuvius', 'avus', 'Via Spartacī', [
+    ['Talk to Avus: he has news of Lucius', 'knowsCave'],
+    ['Find the robbers’ cave on Vesuvius (Avus knows the way)', 'metHaemus'],
+  ], { unlock: 'stage2' }),
+  Q(2, 's2_haemus', 'lucius', 'Haemus', [
+    ['Vouch for “Haemus” to the robbers’ lookout at the cave mouth', 'haemusJoined'],
+  ], { unlock: 'metHaemus' }),
+  Q(2, 's2_convivium', 'lucius', 'Convīvium', [
+    ['Buy wine and a sleeping herb at Vibius’s inn, on the slope', 'boughtWine'],
+    ['Bring them to Haemus at the cave', 'robbersAsleep'],
+    ['Get Charite and Lucius out while the robbers sleep', 'rescued'],
+  ], { unlock: 'haemusJoined' }),
+  Q(2, 's2_nuptiae', 'charite', 'Nūptiae', [
+    ['Charite wants to marry Tlepolemus at once: talk to Charite at Avus’s house', 'married'],
+  ], { unlock: 'rescued' }),
+  Q(2, 's2_auctio', 'lucius', 'Quis emit asinum?', [
+    ['Go to the auction in the Forum: the farm is selling Lucius', (s) => Boolean(s.flags.auctionDone && (!s.flags.wonAuction || s.flags.goatMiracle))],
+  ], { unlock: 'auctionDay' }),
+  Q(2, 's2_dea', 'photis', 'Dea Syria', [
+    ['Find Photis by the priests’ cart on the main street, and catch the priests out', 'caughtPriests'],
+  ], { unlock: 'photisCart' }),
+  Q(2, 's2_pistrinum', 'lucius', 'Pistrīnum', [
+    ['Sleep at Avus’s until the Vestalia (9 June)', 'vestaliaDay'],
+    ['Find Sabinus’s mill (east end of the main street, south side) and ask the price', 'knowsPrice'],
+  ], { unlock: 'caughtPriests' }),
+  Q(2, 's2_pecunia', 'avus', 'Quadrāgintā sēstertiī', [
+    ['Fill your purse to forty sesterces (160 asses; the 🪙 counter shows what you have): ask Avus, or work at the fullery by the side street', 'hasMillMoney'],
+    ['Sleep at Avus’s until the day you promised Sabinus', 'newsDay'],
+  ], { unlock: 'knowsPrice' }),
+  // These two titles would give the story away, so they open only once it has happened.
+  Q(2, 's2_imperator', 'you', 'Imperātor mortuus est', [
+    ['The town crier is shouting in the Forum', 'heardNews'],
+    ['Tell Avus the news', 'heardJoke'],
+    ['Take the money to Sabinus’s mill', 'millSold'],
+  ], { unlock: 'newsDay' }),
+  Q(2, 's2_hortulanus', 'lucius', 'Hortulānus', [
+    ['Talk to the Greek gardener outside the mill: he has Lucius', 'gardenerLeft'],
+  ], { unlock: 'millSold' }),
+  Q(2, 's2_fullonica', 'you', 'Pecūnia nōn olet', [
+    ['A fuller’s apprentice by the side street to the Vesuvius Gate is hiring', 'earnedFullery'],
+  ], { unlock: 'stage2', optional: true }),
 ];
 
-export const LEVELS = [1];
+export const LEVELS = [1, 2];
 // The last stage that exists so far (the design has four).
-export const MAX_STAGE = 1;
+export const MAX_STAGE = 2;
 export const questById = (id) => QUESTS.find((q) => q.id === id);
 export const questDone = (state, q) => q.steps.every((st) => st.done(state));
 export const questOpen = (state, q) => (!q.stage || Boolean(state.flags[`stage${q.stage}`])) && (!q.unlock || Boolean(state.flags[q.unlock]));
@@ -165,6 +212,7 @@ export function currentObjective(state) {
     const step = q.steps.find((st) => !st.done(state));
     if (step) return step.text;
   }
-  if (state.flags.robbed) return 'Stage I complete! The robbers took Lucius up Vesuvius. (Stage II is not built yet. Explore, or practise in the tablet’s Trainer.)';
+  if (state.flags.gardenerLeft) return 'Stage II complete! A Greek gardener has Lucius now. (Stage III is not built yet. Explore, or practise in the tablet’s Trainer.)';
+  if (state.flags.robbed && !state.flags.stage2) return 'Stage I complete! The robbers took Lucius up Vesuvius. Open the tablet: Avus’s page has a button to start Stage II.';
   return 'Explore Pompeii.';
 }

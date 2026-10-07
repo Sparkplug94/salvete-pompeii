@@ -143,8 +143,35 @@ Stage-complete text: “Gradus secundus perfectus! …”, then Stage III opens 
 **Words for directions:** sinistrōrsum, dextrōrsum, sursum, deorsum, prīmum, deinde, prope, procul.
 **Numbers:** decem to centum by tens, duodecim, quīndecim, vīgintī, trīgintā, quadrāgintā.
 
-## Questions for you
+## Decisions (answered 6 October 2026)
 
-- Is the oracle joke (same answer to every question) funny enough to carry a whole task?
-- Should the auction be lost no matter what (story), or winnable with enough money (then the priests steal him)?
-- The Greek gardener scene: keep his lines in Greek letters, or transliterate (“Chaire!”)?
+- **The oracle:** keep it. One answer fits every question, and that joke carries the whole quest.
+- **The auction:** winnable. With 25 sesterces or more (the optional fullery job pays 20, and Avus gives you 15 on the morning of the auction), you outbid the priests and pay 100 asses (`auctio_dives`). The priests then offer to bless your new donkey for free. You close your eyes and pray while they dance and chant *asinum mūtā!*, and when you open them a goat is wearing Lucius’s garland and the cart is rattling off, saying “Ō! Ō!” (`miraculum`). Without the money you lose as scripted (`auctio`). Both paths end in the same state (`auctionDone`) and lead into *Dea Syria*.
+- **The gardener:** his lines stay in Greek letters (Χαῖρε! … Λατινιστὶ οὐ λαλῶ), with the English shown as usual. The Latin font stack falls back to Times New Roman for polytonic Greek.
+
+### After checking the build against the design document (6 October 2026)
+
+- **Auction:** keep it winnable, with the goat miracle. The design document is updated.
+- **Money for the mill:** the fullery stays in Stage II and is optional. There are two ways to raise the forty sesterces, and both set `hasMillMoney`:
+  - Ask Avus. He sells his centurion’s vine stick, the *vītis* that marked a centurion’s rank (`vitis`). He covers whatever you are short.
+  - Work at Pullus’s fullery. He pays twenty sesterces for the first day, and twenty for each day while you are saving for Sabinus, so the fullery alone can raise the price.
+
+  Avus no longer tops up your purse automatically on the news day.
+- **The town crier:** stays on 26 June (a.d. VI Kal. Iūl.), announcing that Vespasian died on the 23rd. The design document is updated.
+- **Vespasian’s last joke** is now a step of *Imperātor mortuus est*. After the crier, you tell Avus the news (`vespasianus`), and he tells you what Vespasian said when he was dying: *Vae, putō deus fīō.*
+- **Haemus joins the gang**, as in the design document. Outside the cave, Tlepolemus tells you he will join as “Haemus”. You vouch for him to the robbers’ lookout (`tiro`). The lookout argues about grammar (is it *Haeme* or *Haemus*?). If you tell him Haemus loves roses (a wrong answer), he admits he loves roses too. The robbers then send you for wine, and Haemus whispers that you should add a sleeping herb.
+- **Added beyond the design document’s quest table**, now added to the doc too:
+  - the wedding (`s2_nuptiae`)
+  - the optional fullery quest (`s2_fullonica`)
+  - the bridging beats: Lucius eats the farm’s garden, the aedile sells the priests’ goods to Sabinus, and Avus helps with the money
+- **Deferred:** the optional content listed in the design document. This covers Psyche’s four tasks, Photis’s freedom fund, the baths, the games notice, Celadus, and Publius’s sparrow and dinner. It also covers the boy who dresses Lucius in hats, the baker’s wife at the mill, and the robbers crying at the Psyche story.
+- **No spoilers in the tablet:** *Imperātor mortuus est* opens on the news day, and *Hortulānus* opens once Sabinus admits he has sold the donkey.
+
+### After a first-time player’s read of the screenplay (7 October 2026)
+
+- **Roses in June:** at the homecoming Avus brings an armful of roses (June is rose season), and Photis, there for the homecoming, stops Lucius: *Nōn hīc! Tē necābunt!* If a donkey turns into a man in public, the neighbours will burn him as a sorcerer, so he needs a sacred place and Isis’s help (design doc §VIII). She leaves after the wedding.
+- **Won auction:** the auctioneer hands you a bill of sale; the goat eats it. After the arrest you protest (*Sed asinus meus est!*), the aedile says *Ostende tabulam!*, doesn’t believe the goat story, and sells Lucius with the priests’ goods anyway. No refund: the twenty-five sesterces are gone.
+- **Dates:** Stage II opens on *Nōn. Iūn.* (5 June); the auction is on the 6th, the Vestalia on the 9th, Vespasian dies on the 23rd, and the crier comes on the 26th.
+- **The oracle:** a farmer runs up with the aedile’s men behind him, shouting *Calix aureus ē templō abest!*; the right answer is now *Sub carrō est!* (the priest’s cart has the gold under it). Sabinus buys Lucius at the aedile’s sale on the spot; Photis explains the sale is done and *Sabīnus nēminem in pistrīnum admittit* until the Vestalia (the mill door is barred till then).
+- **Small fixes:** the mill reunion at the Vestalia (Lucius in his garland: *Ō!*); Avus didn’t hear the crier’s words; Photis’s *patria*, Thessaly; Charite says *Ubi tū Gāius, ego Gāia* herself and you shout *Fēlīciter!*; Charite calls him *asinus tuus*; Haemus stays outside as lookout (*Intrā! Ego hīc maneō*); *spōnsa* is “fiancée”; *Olface!*; *ūrīna*; repeat paid days at the fullery are a short task (`fullonica_iterum`, *Iterum? Optimē!*); the money step says how much more you need.
+

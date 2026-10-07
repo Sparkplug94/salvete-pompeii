@@ -13,9 +13,28 @@ import excusatio from './excusatio.js';
 import photis from './photis.js';
 import pistrinumSolvere from './pistrinumSolvere.js';
 import capillus from './capillus.js';
+// Stage II
+import spartacus from './spartacus.js';
+import haemus from './haemus.js';
+import caupona from './caupona.js';
+import convivium from './convivium.js';
+import nuptiae from './nuptiae.js';
+import auctio, { auctioDives } from './auctio.js';
+import miraculum from './miraculum.js';
+import oraculum from './oraculum.js';
+import vestalia from './vestalia.js';
+import fullonica from './fullonica.js';
+import fullonicaIterum from './fullonicaIterum.js';
+import praeco from './praeco.js';
+import hortulanus from './hortulanus.js';
+import tiro from './tiro.js';
+import vitis from './vitis.js';
+import vespasianus from './vespasianus.js';
 
 export const TASKS = Object.fromEntries(
-  [salve, via, avus, lucerna, lucernaEmere, lucernaDare, miloDoor, iudicium, noctua, asinus, pistrinum, excusatio, photis, pistrinumSolvere, capillus].map((t) => [t.id, t]),
+  [salve, via, avus, lucerna, lucernaEmere, lucernaDare, miloDoor, iudicium, noctua, asinus, pistrinum, excusatio, photis, pistrinumSolvere, capillus,
+    spartacus, haemus, tiro, caupona, convivium, nuptiae, auctio, auctioDives, miraculum, oraculum, vestalia, fullonica, fullonicaIterum, vitis,
+    praeco, vespasianus, hortulanus].map((t) => [t.id, t]),
 );
 
 export const TASK_LABELS = {
@@ -34,6 +53,23 @@ export const TASK_LABELS = {
   photis: '👩 Photis',
   pistrinum_solvere: '🍞 Paying Modestus back',
   capillus: '🐐 Photis’s errand',
+  spartacus: '🗺️ Spartacus’s mountain',
+  haemus: '🗡️ Haemus',
+  caupona: '🍷 The inn',
+  convivium: '😴 The robbers’ feast',
+  nuptiae: '💍 The wedding',
+  auctio: '🔨 The auction',
+  auctio_dives: '🔨 The auction (winning)',
+  miraculum: '🐐 A miracle',
+  oraculum: '🔮 The Syrian goddess',
+  vestalia: '🌸 The Vestalia',
+  fullonica: '🪣 Pecūnia nōn olet',
+  fullonica_iterum: '🪣 Another day at the fullery',
+  praeco: '📣 The emperor is dead',
+  hortulanus: '🥬 The gardener',
+  tiro: '🗡️ A new robber',
+  vitis: '🌿 Avus’s vine stick',
+  vespasianus: '🏛️ Vespasian’s last joke',
 };
 
 // Advanced mode (settings.advanced, “Prōvectus”): a node's `adv` block

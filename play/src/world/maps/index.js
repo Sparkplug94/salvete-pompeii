@@ -4,9 +4,12 @@ import forum from './forum.js';
 import avusDomus from './avusDomus.js';
 import miloDomus from './miloDomus.js';
 import pistrinumMap from './pistrinumMap.js';
+import mons from './mons.js';
+import spelunca from './spelunca.js';
+import sabiniPistrinum from './sabiniPistrinum.js';
 
 export const MAPS = Object.fromEntries(
-  [portus, via, forum, avusDomus, miloDomus, pistrinumMap].map((m) => [m.id, m]),
+  [portus, via, forum, avusDomus, miloDomus, pistrinumMap, mons, spelunca, sabiniPistrinum].map((m) => [m.id, m]),
 );
 
 // Map ids from older saves → their replacements (the saved position is

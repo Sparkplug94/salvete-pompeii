@@ -296,7 +296,13 @@ export function tokenize(text, index) {
     // On its own, “ne” is the conjunction nē, never the enclitic -ne.
     const all = index.get(formKey(word));
     const solo = all?.filter((h) => !ENCLITIC_IDS.has(h.id));
-    const hits = solo?.length ? solo : all;
+    let hits = solo?.length ? solo : all;
+    // Macrons decide between words that differ only by them: hic “this” is
+    // not hīc “here”, māne “in the morning” is not manē “stay!”.
+    if (hits) {
+      const exact = hits.filter((h) => h.form.toLowerCase() === word.toLowerCase());
+      if (exact.length && exact.length < hits.length) hits = [...exact, ...hits.filter((h) => !exact.includes(h))];
+    }
     if (hits) {
       out.push({ text: word, id: hits[0].id, hits });
     } else {

@@ -1,11 +1,13 @@
 // Stage 2 encounter steps:
-//   mappick – follow spoken directions and tap the right building on a
-//             little street diagram (往前走 / 往右拐 / 旁边 / 对面 …)
-//   menu    – read a Chinese menu and order exact quantities
+//   mappick – follow spoken directions and tap the right place on a little
+//             map (prīmum… deinde sinistrōrsum… sursum…)
+//   menu    – read a painted price list and order exact quantities
 //   shoot   – basketball timing mini-game (misses are "soft": no patience lost)
 // Same contract as steps.js: return { el, hint(), onKey(e), update?(dt) }.
 
 import { renderHanzi } from './hanziText.js';
+
+const asses = (n) => `${n} ${n === 1 ? 'as' : 'assēs'}`;
 
 // ------------------------------------------------------------- mappick ---
 // step.grid rows use: '=' / '|' road, '+' junction, 'Y' you, '.' greenery,
@@ -47,7 +49,7 @@ export function mappickStep(step, ctx) {
         cell = document.createElement('div');
         const kind = { '=': 'mp-road h', '|': 'mp-road v', '+': 'mp-road x', Y: 'mp-road v mp-you' }[ch] ?? 'mp-green';
         cell.className = `mp-cell ${kind}`;
-        if (ch === 'Y') cell.innerHTML = '<span class="mp-me">你</span><span class="mp-arrow">↑</span>';
+        if (ch === 'Y') cell.innerHTML = '<span class="mp-me">Tū</span><span class="mp-arrow">↑</span>';
       }
       cell.style.gridRow = String(y + 1);
       cell.style.gridColumn = `${x + 1} / span ${span}`;
@@ -63,8 +65,8 @@ export function mappickStep(step, ctx) {
     game.sfx.select(i);
     if (c.id === step.answer) {
       c.el.classList.add('right');
-      c.el.querySelector('.mp-q').textContent = '饭馆';
-      ctx.answer({ correct: true, playerLine: step.playerLine ?? { zh: '在那儿！', py: 'zài nàr!', en: 'It’s over there!' } });
+      c.el.querySelector('.mp-q').textContent = step.answerLabel ?? '✓';
+      ctx.answer({ correct: true, playerLine: step.playerLine ?? { zh: 'Ibi est!', py: '', en: 'It’s over there!' } });
     } else {
       c.el.classList.add('wrong');
       setTimeout(() => c.el.classList.remove('wrong'), 700);
@@ -94,10 +96,6 @@ export function mappickStep(step, ctx) {
 
 // ---------------------------------------------------------------- menu ---
 
-const NUM_PY = ['líng', 'yì', 'liǎng', 'sān', 'sì', 'wǔ', 'liù', 'qī', 'bā', 'jiǔ'];
-const NUM_ZH = ['零', '一', '两', '三', '四', '五', '六', '七', '八', '九'];
-const MW = { wan: ['碗', 'wǎn'], bei: ['杯', 'bēi'], ge: ['个', 'ge'] };
-
 export function menuStep(step, ctx) {
   const { game } = ctx;
   const lex = game.lexicon;
@@ -109,20 +107,20 @@ export function menuStep(step, ctx) {
   if (step.note) {
     const note = document.createElement('div');
     note.className = 'l2-note';
-    note.innerHTML = `<span class="l2-from">📱 ${step.note.from ?? ''}</span><span class="l2-msg"></span><span class="l2-py py">${step.note.py}</span>`;
+    note.innerHTML = `<span class="l2-from">📜 ${step.note.from ?? ''}</span><span class="l2-msg"></span><span class="l2-py py">${step.note.py}</span>`;
     renderHanzi(note.querySelector('.l2-msg'), step.note.zh, game);
     el.appendChild(note);
   }
 
   const card = document.createElement('div');
   card.className = 'menu-card';
-  const [head, sub] = step.title ?? ['菜单', 'càidān · menu'];
+  const [head, sub] = step.title ?? ['TABERNA', 'price list · in asses'];
   card.innerHTML = `<div class="menu-head"><span class="zh">${head}</span><small>${sub}</small></div>`;
   const rows = step.items.map((it, i) => {
     const w = lex.get(it.id);
     const row = document.createElement('div');
     row.className = 'menu-row';
-    row.innerHTML = `<kbd>${i + 1}</kbd><span class="m-hz">${w.hanzi}</span><span class="m-py py">${w.pinyin}</span><span class="m-price">¥${it.price}${it.per ? `<small>/${it.per}</small>` : ''}</span>
+    row.innerHTML = `<kbd>${i + 1}</kbd><span class="m-hz">${it.label ?? w.hanzi}</span><span class="m-py py">${w.pinyin}</span><span class="m-price">${asses(it.price)}${it.per ? `<small>/${it.per}</small>` : ''}</span>
       <span class="m-step"><button data-d="-1" aria-label="less">−</button><b>0</b><button data-d="1" aria-label="more">+</button></span>`;
     row.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => change(it.id, Number(b.dataset.d))));
     card.appendChild(row);
@@ -131,7 +129,7 @@ export function menuStep(step, ctx) {
   el.appendChild(card);
   const foot = document.createElement('div');
   foot.className = 'menu-foot';
-  foot.innerHTML = '<span class="menu-total"></span><button class="btn ghost" data-a="clear">Clear</button><button class="btn primary" data-a="order">点菜 Order <kbd>Enter</kbd></button>';
+  foot.innerHTML = '<span class="menu-total"></span><button class="btn ghost" data-a="clear">Clear</button><button class="btn primary" data-a="order">Order <kbd>Enter</kbd></button>';
   el.appendChild(foot);
   foot.querySelector('[data-a="clear"]').addEventListener('click', () => {
     for (const k of Object.keys(counts)) counts[k] = 0;
@@ -147,7 +145,7 @@ export function menuStep(step, ctx) {
       rows[i].querySelector('b').textContent = counts[it.id];
       rows[i].classList.toggle('on', counts[it.id] > 0);
     });
-    foot.querySelector('.menu-total').innerHTML = `一共 <b>¥${total()}</b>`;
+    foot.querySelector('.menu-total').innerHTML = `Summa <b>${asses(total())}</b>`;
   }
 
   function change(id, d) {
@@ -159,7 +157,8 @@ export function menuStep(step, ctx) {
       history.push(id);
       game.sfx.select(history.length);
       const w = lex.get(id);
-      if (game.state.settings.speakTiles) game.speech.speak(w.hanzi, w.pinyin);
+      const item = step.items.find((it) => it.id === id);
+      if (game.state.settings.speakTiles) game.speech.speak(item?.label ?? w.hanzi, w.pinyin);
       lex.discover([id]);
     } else {
       game.sfx.deselect();
@@ -174,16 +173,9 @@ export function menuStep(step, ctx) {
       ctx.answer({ correct: false, react: step.react });
       return;
     }
-    const parts = step.items.filter((it) => counts[it.id] > 0).map((it) => {
-      const n = counts[it.id];
-      const [mz, mp] = MW[it.mw ?? 'ge'];
-      const w = lex.get(it.id);
-      return { zh: `${NUM_ZH[n]}${mz}${w.hanzi}`, py: `${NUM_PY[n]} ${mp} ${w.pinyin}` };
-    });
-    ctx.answer({
-      correct: true,
-      playerLine: { zh: `${parts.map((p) => p.zh).join('，')}。`, py: `${parts.map((p) => p.py).join(', ')}.`, en: step.en ?? '' },
-    });
+    // Latin needs the right case and number for each item, so the step gives
+    // the full order as a line (step.playerLine).
+    ctx.answer({ correct: true, playerLine: step.playerLine ?? { zh: 'Haec, quaesō.', py: '', en: step.en ?? 'These, please.' } });
   }
 
   render();

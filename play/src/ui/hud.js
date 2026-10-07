@@ -12,10 +12,18 @@ const STAGES = {
     title: 'Gradus prīmus perfectus!',
     sub: 'Stage I complete · the harbour · the main street · the Forum · Milo’s house',
     blurb: 'You stepped off the boat, found your grandfather, bought a lamp at Isis’s festival, talked your way past a miser, defended Lucius at the Hilaria and watched a witch turn into an owl, all in Latin. Then Lucius tried the wrong box. Bene fēcistī!',
-    next: '<b>Stage II · Aestās</b> (not built yet): up Vesuvius after the robbers, a kidnapped bride, an auction, fake priests and a bakery mill.',
+    next: '<b>Stage II · Aestās</b>: up Vesuvius after the robbers, a kidnapped bride, an auction, fake priests and a bakery mill.',
+    buttons: [{ label: 'Start Stage II ▶', value: 'next', primary: true }, { label: 'Keep exploring Pompeii', value: 'stay' }],
+  },
+  2: {
+    title: 'Gradus secundus perfectus!',
+    sub: 'Stage II complete · Vesuvius · the robbers’ cave · the Forum · Sabinus’s mill',
+    blurb: 'You climbed Spartacus’s mountain, drugged a cave full of robbers, witnessed a wedding, bid at an auction, caught a fake oracle red-handed, earned your money the way Vespasian did, and heard that the emperor is dead. Then a Greek gardener walked off with Lucius. Optimē!',
+    next: '<b>Stage III · Autumnus</b> (not built yet): a marine, the fleet at Misenum, Pliny the Elder, a duel for a donkey, and roses from Paestum.',
     buttons: [{ label: 'Keep exploring Pompeii ▶', value: 'stay', primary: true }],
   },
 };
+const ROMAN = ['', 'I', 'II', 'III', 'IV'];
 
 export class Hud {
   constructor(game, parent) {
@@ -212,7 +220,7 @@ export class Hud {
           <div><b>${stars}</b><span>task stars</span></div>
           <div><b>${mins}′</b><span>play time</span></div>
         </div>
-        <p class="sc-levels">Gradus I words <b>${lv(1).known}/${lv(1).total}</b> · names and places <b>${lv(0).known}/${lv(0).total}</b></p>
+        <p class="sc-levels">Gradus ${ROMAN[stage]} words <b>${lv(stage).known}/${lv(stage).total}</b> · names and places <b>${lv(0).known}/${lv(0).total}</b></p>
         <p>${S.blurb}</p>
         <p class="sc-next">${S.next}</p>
         <p class="sc-tip">Tip: replay tasks without hints to push words to <b>Mastered</b>.</p>`,

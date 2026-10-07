@@ -11,6 +11,7 @@
 
 import { mkdir, writeFile } from 'node:fs/promises';
 import { screenplay } from './screenplay.mjs';
+import { acquireRunLock } from './runlock.mjs';
 
 const pw = await import(process.env.PLAYWRIGHT_MODULE_PATH ?? '/tmp/fieldnotes-browser/node_modules/playwright/index.js');
 const chromium = pw.chromium ?? pw.default.chromium;
@@ -22,6 +23,7 @@ const RICH = process.argv.includes('--rich');
 const OUT = new URL('./out/', import.meta.url).pathname;
 await mkdir(OUT, { recursive: true });
 
+await acquireRunLock(); // one playthrough at a time on this machine
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1100, height: 720 } });
 // Silence the game's text-to-speech: macOS speaks through the system voice

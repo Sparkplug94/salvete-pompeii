@@ -57,8 +57,9 @@ imports it from there by default.
 **Playthroughs must be silent.** The game speaks through `speechSynthesis`,
 which macOS plays via its system voice service, and Chromium's `--mute-audio`
 doesn't stop it. `tools/playthrough.mjs` hides all voices with
-`page.addInitScript`. Keep that in place. Run one playthrough at a time, and
-kill your server afterwards. For screenshots, use Playwright rather than
+`page.addInitScript`. Keep that in place. Only one playthrough runs at a time
+on this machine: `tools/runlock.mjs` makes the next one wait, because parallel
+runs fail at random. Kill your server afterwards. For screenshots, use Playwright rather than
 `Google Chrome --headless`. If you must use system Chrome, pass `--mute-audio`
 and a timeout.
 

@@ -296,7 +296,7 @@ const beats = [
     speaker: null, present: ['photis'], learns: [],
     appear: ['photis'], leave: [], transition: 'warp', date: null, flags: [], branch: null,
   },
-  // Photis's errand, her own encounter. Pamphile wants a young man's hair for a love spell. At the barber's (tōnsor) she grabs at the clippings and gets chased out ("Fuge, Phōtis!"). Round the corner she snips three locks off a wineskin maker's drying goatskins (uter, capillus caprīnus), and swears you to secrecy: "Tacē! Nēminī dīc!"
+  // Photis's errand, her own encounter. Pamphile wants a young man's hair for a love spell. At the barber's (tōnsor) she creeps in and scoops up the clippings ("Tacē, Phōtis!"); then "Ō! Tōnsor mē videt!": he shouts "Fūr! Abī!" (glossed), snatches the hair back, and chases her out ("Fuge, Phōtis!"). "Capillum āmīsī!" Round the corner she snips three locks off a wineskin maker's drying goatskins (uter, capillus caprīnus); only then "Ecce capillus! Pamphilē nihil videt…", and she swears you to secrecy: "Tacē! Nēminī dīc!"
   {
     id: 'errand.hair', title: 'Photis\'s errand: goat hair for Pamphile', where: 'via', after: ['errand.photis_street'],
     speaker: 'photis', encounter: 'capillus', present: ['photis'],
@@ -336,7 +336,7 @@ const beats = [
     speaker: null, line: 'three big dark shapes', present: ['follow_lucius', 'umbra1', 'umbra2', 'umbra3'], learns: ['shapes_at_door'],
     appear: [], leave: [], transition: 'none', date: null, flags: ['sawShapes'], branch: null,
   },
-  // Lucius draws his sword and stabs all three; they collapse. "Trēs latrōnēs necāvī!" A fade: he is inside, the shapes are gone, the street is dark. Something drips.
+  // Lucius draws his sword and stabs all three; they collapse. You: "Lūcī! Quid fēcistī?!" The street smells of wine. "Trēs latrōnēs necāvī!" A fade: he is inside, the shapes are gone, the street is dark. Something drips.
   {
     id: 'night.stab', title: 'Lucius stabs all three', where: 'via', after: ['night.shapes'],
     speaker: 'follow_lucius', line: 'Trēs latrōnēs necāvī', present: ['follow_lucius', 'umbra1', 'umbra2', 'umbra3'], learns: ['lucius_stabbed_three'],
@@ -351,7 +351,7 @@ const beats = [
     speaker: null, present: ['avus'], learns: [],
     appear: [], leave: [], transition: 'card', date: 'hilariaDay', flags: ['hilariaDay'], branch: null,
   },
-  // Avus wakes you: "Surge! Lūcius in forō est! Hodiē Hilaria sunt, et aedīlis eum accūsat!" Only now may anything mention the trial. From now until the verdict, Lucius is in the Forum and not at Milo's.
+  // Avus wakes you: "Surge! Lūcius in forō est! Hodiē Hilaria sunt, et aedīlis eum accūsat!" and "Hilaria sunt: fēstum rīsūs!", with a line of narration on the festival of laughter (anyone may wear any disguise). Only now may anything mention the trial. From now until the verdict, Lucius is in the Forum and not at Milo's.
   {
     id: 'hilaria.wake', title: 'Avus: Lucius is on trial in the Forum', where: 'avusDomus', after: ['hilaria.sleep'],
     speaker: 'avus', present: ['avus'], learns: ['lucius_on_trial'],

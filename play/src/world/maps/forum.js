@@ -84,6 +84,8 @@ export default {
       if (blessing(w.state)) await miracle(api, w);
       else await api.say([L('Philēbus', 'Dea Syria asinum vult! Dea Syria omnia vult!', 'The Syrian goddess wants the donkey! The Syrian goddess wants everything!')]);
     } },
+    // The priests' "miracle" (won auction): a goat on Lucius's rope, until it wanders off.
+    { id: 'caper', char: 'caper', x: 13, y: 9, dir: 'down', name: 'Caper', when: (s) => s.flags.goatMiracle && !s.flags.goatGone, lines: [N('The goat chews thoughtfully, looking at your bill of sale.')] },
     { id: 'gallusForum', char: 'gallus', x: 19, y: 11, dir: 'left', name: 'Sacerdōs', when: (s) => sale(s) || blessing(s), lines: [N('He bangs a tambourine and winks at you.')] },
     { id: 'praeco', char: 'praeco', x: 15, y: 8, dir: 'down', name: 'Praecō', when: crier, talk: (api, w, npc) => api.encounter('praeco', npc) },
     { id: 'crowdNews1', char: 'civis1', x: 12, y: 11, dir: 'up', name: 'Cīvis', when: crier, lines: [L('Cīvis', 'Vespasiānus mortuus est? Vērē?', 'Vespasian is dead? Really?')] },

@@ -124,6 +124,7 @@ const ROWS = [
   W('capio', 'capiō', 'capiō, -ere, cēpī', 'v3io', 'take, grab', 1, 'verb', { stem: 'capi', perf: 'cēp', sup: 'capt' }),
   W('facio', 'faciō', 'faciō, -ere, fēcī', 'v3io', 'do, make', 1, 'verb', { stem: 'faci', perf: 'fēc', sup: 'fact' }),
   W('fugio', 'fugiō', 'fugiō, -ere, fūgī', 'v3io', 'run away', 1, 'verb', { stem: 'fugi', perf: 'fūg', sup: 'fugit' }),
+  W('amitto', 'āmittō', 'āmittō, -ere, āmīsī', 'v3', 'lose', 1, 'verb', { stem: 'āmitt', perf: 'āmīs' }),
   W('mox', 'mox', 'mox', 'inv', 'soon', 1, 'time'),
   W('tum', 'tum', 'tum', 'inv', 'then', 1, 'time'),
   W('vesperi', 'vesperī', 'vesperī', 'inv', 'in the evening', 1, 'time', { gl: 'māne… vesperī' }),
@@ -199,6 +200,7 @@ const ROWS = [
   W('pecunia', 'pecūnia', 'pecūnia, -ae f.', 'n1', 'money', 1, 'money'),
   W('as', 'as', 'as, assis m.', 'n3', 'as (copper coin)', 1, 'money', { stem: 'ass', gl: 'Quattuor assēs = ūnus sēstertius.' }),
   W('festum', 'fēstum', 'fēstum, -ī n.', 'n2n', 'festival', 1, 'time'),
+  W('risus', 'rīsus', 'rīsus, -ūs m.', 'n4', 'laughter', 1, 'time', { gl: 'rīsus ← rīdeō' }),
   W('luna', 'lūna', 'lūna, -ae f.', 'n1', 'moon', 1, 'thing'),
   // food and drink
   W('panis', 'pānis', 'pānis, -is m.', 'n3', 'bread, loaf', 1, 'food', { stem: 'pān' }),

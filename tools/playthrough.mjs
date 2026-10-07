@@ -183,8 +183,8 @@ async function talk(tx, ty) {
 
 // Play an encounter to the end, answering right (or taking an outcome).
 async function playEncounter(name, { outcome = null, wrongFirst = false } = {}) {
-  // The encounter opens after a flash and a transition.
-  for (let i = 0; i < 40 && (await state()).scene !== 'EncounterScene'; i++) await wait(100);
+  // The encounter opens after a flash and a transition (or a day card first).
+  for (let i = 0; i < 80 && (await state()).scene !== 'EncounterScene'; i++) await wait(100);
   if ((await state()).scene !== 'EncounterScene') throw new Error(`encounter ${name} never started`);
   for (let i = 0; i < 60; i++) {
     const info = await ev(() => {

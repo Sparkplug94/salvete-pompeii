@@ -33,7 +33,7 @@ export default {
         options: [
           { la: 'Vae, putō deus fīō.', en: 'Oh dear, I think I’m becoming a god.', correct: true },
           { la: 'Pecūnia nōn olet.', en: 'Money doesn’t smell.', react: ['Hoc quoque dīxit! Sed nōn prope mortem.', 'He said that too! But not when he was dying.'] },
-          { la: 'Fēlīciter!', en: 'Good luck!', react: ['Fēlīciter? Mortuus est, nōn fēlīx!', 'Good luck? He’s dead, not lucky!'] },
+          { la: 'Fēlīciter!', en: 'Congratulations!', react: ['Fēlīciter? Mortuus est, nōn fēlīx!', 'Congratulations? He’s dead, not lucky!'] },
         ],
       },
       next: 'deus',

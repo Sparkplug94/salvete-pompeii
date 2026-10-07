@@ -58,7 +58,29 @@ async function gateStreet(api, world) {
   await api.warp({ to: 'mons', tx: 14, ty: 20, dir: 'up', style: 'fade' });
 }
 
+// Photis by the cart. If you bought Lucius at the auction, you go for the
+// priests first; it gets you nowhere, and Photis has a better idea.
+async function photisCart(api, world) {
+  const f = world.state.flags;
+  if (f.wonAuction && !f.confrontedPriests) {
+    api.flag('confrontedPriests');
+    await api.say([
+      N('Lucius is tied to the back of the cart. You march straight past Photis to the priests.'),
+      L('Tū', 'Asinum meum habētis!', 'You’ve got my donkey!'),
+      L('Philēbus', 'Asinum? Quem asinum? Dea tibi caprum dedit! Mīrāculum erat!', 'A donkey? What donkey? The goddess gave you a goat! It was a miracle!'),
+      N('Philebus steps in front of the donkey and smiles at you. The other priest bangs his tambourine louder.'),
+      N('Photis pulls you back by the sleeve.'),
+    ]);
+  }
+  await api.say([L('Phōtis', 'Rogā illōs aliquid! Ōrāculum illōrum rīdiculum est.', 'Ask them something! Their oracle is ridiculous.')]);
+}
+
 async function oracle(api, world, npc) {
+  const f = world.state.flags;
+  if (f.wonAuction && !f.confrontedPriests) {
+    await photisCart(api, world);
+    return;
+  }
   const r = await api.encounter('oraculum', npc);
   if (r?.success) await priestsCaught(api, world);
 }
@@ -139,6 +161,8 @@ async function shapesAtDoor(api, world) {
   api.sfx('flash');
   await api.say([
     N('He stabs the first, then the second, then the third. Each one sags with a long, wet sigh and sinks to the paving.'),
+    L('Tū', 'Lūcī! Quid fēcistī?!', 'Lucius! What have you done?!'),
+    N('Something dark spreads across the stones. The whole street suddenly smells of wine, but then, so does Lucius.'),
     L('Lūcius', 'Trēs latrōnēs necāvī! Nunc... dormiō.', 'I’ve killed three robbers! Now… I sleep.'),
   ]);
   await api.fade(() => {
@@ -246,7 +270,9 @@ export default {
     } },
     { id: 'philebus', char: 'philebus', x: 27, y: 7, dir: 'right', name: 'Philēbus', when: priests, talk: (api, w, npc) => oracle(api, w, npc) },
     { id: 'gallus', char: 'gallus', x: 29, y: 8, dir: 'up', name: 'Sacerdōs', when: priests, lines: [N('A priest of the Syrian goddess in a saffron robe, whirling and banging a tambourine. Under the cart, something gold glints.')] },
-    { id: 'photis', char: 'photis', x: 25, y: 6, dir: 'right', name: 'Phōtis', when: photisAtCart, lines: [L('Phōtis', 'Rogā illōs aliquid! Ōrāculum illōrum rīdiculum est.', 'Ask them something! Their oracle is ridiculous.')] },
+    // Lucius, tied behind the priests' cart until Sabinus buys him at the sale.
+    { id: 'donkeyCart', char: 'donkey', x: 30, y: 7, dir: 'left', name: 'Asinus', when: (s) => priestsOut(s) && !s.flags.donkeySold, lines: [N('Lucius, tied to the back of the priests’ cart. He gives you a long look.'), L('Asinus', 'Ō!', 'O!')] },
+    { id: 'photis', char: 'photis', x: 25, y: 6, dir: 'right', name: 'Phōtis', when: photisAtCart, talk: (api, w) => photisCart(api, w) },
     { id: 'hortulanus', char: 'hortulanus', x: 31, y: 8, dir: 'left', name: 'Hortulānus', when: gardenerHere, talk: (api, w, npc) => gardener(api, w, npc) },
     { id: 'donkeyGarden', char: 'donkey', x: 30, y: 8, dir: 'right', name: 'Asinus', when: gardenerHere, lines: [L('Asinus', 'Ō! Ō!', 'O! O!')] },
   ],

@@ -1,6 +1,7 @@
 // Gradus I · 24 March, the day before the Hilaria: Photis's errand.
-// Pamphile wants a lock of a young man's hair for a love spell. The barber
-// chases Photis out, so she snips goat hair from a wineskin maker's drying
+// Pamphile wants a lock of a young man's hair for a love spell. At the
+// barber's she scoops some up, but the barber catches her, takes it back and
+// chases her out, so she snips goat hair from a wineskin maker's drying
 // goatskins instead, and swears you to secrecy. (Apuleius, Met. 3.15–18:
 // the player sees the mix-up that the trial will pay off.)
 // The barber and the wineskin maker are narrated, not encounters of their own.
@@ -29,24 +30,50 @@ export default {
       next: 'tonsor',
     },
     tonsor: {
+      say: ['Ecce taberna tōnsōris! Ibi multus capillus est.', 'Here’s the barber’s shop! There’s lots of hair in there.'],
+      narrate: 'At the barber’s, a young man sits under the razor, and his hair lies all over the floor. The barber, the tōnsor, has his back to the door. Photis creeps in and bends to scoop up a handful.',
+      task: 'Tell Photis to be quiet.',
+      step: {
+        type: 'choice',
+        options: [
+          { la: 'Tacē, Phōtis!', en: 'Quiet, Photis!', correct: true },
+          { la: 'Clāmā, Phōtis!', en: 'Shout, Photis!', react: ['Clāmāre? Nōn! Tōnsor mē audiet!', 'Shout? No! The barber will hear me!'] },
+          { la: 'Ego tōnsor sum.', en: 'I am the barber.', react: ['Tū? Tū nōn tōnsor es! Tōnsor ibi est. Sst!', 'You? You’re not the barber! The barber is over there. Shh!'] },
+        ],
+      },
+      adv: {
+        say: ['Ecce taberna tōnsōris! Ibi multus capillus est, et tōnsor nōn spectat.', 'Here’s the barber’s shop! There’s lots of hair in there, and the barber isn’t looking.'],
+        task: 'Tell Photis to be quiet, or the barber will turn round.',
+        step: {
+          type: 'choice',
+          options: [
+            { la: 'Tacē, Phōtis! Tōnsor tē audiet!', en: 'Quiet, Photis! The barber will hear you!', correct: true },
+            { la: 'Clāmā, Phōtis! Tōnsor nōn audit!', en: 'Shout, Photis! The barber can’t hear!', react: ['Nōn audit? Aurēs habet, {AMICE}! Sst!', 'Can’t hear? He has ears, my friend! Shh!'] },
+            { la: 'Exspectā, Phōtis! Tōnsor tē iuvābit!', en: 'Wait, Photis! The barber will help you!', react: ['Iuvābit? Tōnsor capillum nōn dat. Tōnsor capillum vēndit!', 'Help me? Barbers don’t give hair away. They sell it!'] },
+          ],
+        },
+      },
+      next: 'fuge',
+    },
+    fuge: {
       say: ['Ō! Tōnsor mē videt!', 'Oh! The barber has seen me!'],
       mood: 'confused',
-      narrate: 'At the barber’s, a young man sits under the razor, and his hair lies all over the floor. Photis bends to scoop up a handful. The barber, the tōnsor, sees her and waves his razor: “Fūr! Abī!”',
+      narrate: 'The barber spins round and waves his razor: “Fūr! Abī!” (Thief! Get out!) He snatches the hair out of Photis’s fist and throws it back on the floor.',
       task: 'Tell Photis to run.',
       step: {
         type: 'choice',
         options: [
           { la: 'Fuge, Phōtis!', en: 'Run, Photis!', correct: true },
           { la: 'Salvē, tōnsor!', en: 'Hello, barber!', react: ['Salvē? Tōnsor nōn salūtat, clāmat!', 'Hello? The barber isn’t greeting us, he’s shouting!'] },
-          { la: 'Capillum cape!', en: 'Grab the hair!', react: ['Capere? Tōnsor nōs spectat! Fuge!', 'Grab it? The barber is watching us! Run!'] },
+          { la: 'Capillum cape!', en: 'Grab the hair!', react: ['Capere? Tōnsor capillum habet! Fuge!', 'Grab it? The barber has got the hair! Run!'] },
         ],
       },
       next: 'caper',
     },
     caper: {
-      say: ['Ecce capillus! Pamphilē nihil videt...', 'Here’s some hair! Pamphile won’t see a thing…'],
-      mood: 'happy',
-      narrate: 'You run until the barber gives up. Round the corner, outside a wineskin maker’s shop, black goatskins hang drying on a rack, shaggy and already stitched into fat wineskins. Photis takes a little knife from her belt and snips off three locks.',
+      say: ['Ō mē miseram! Capillum āmīsī! Quid nunc?', 'Oh, poor me! I’ve lost the hair! What now?'],
+      mood: 'confused',
+      narrate: 'You run until the barber gives up. Round the corner, outside a wineskin maker’s shop, black goatskins hang drying on a rack, shaggy and already stitched into fat wineskins. Photis looks at them, and slowly smiles. She takes a little knife from her belt and snips off three locks.',
       task: 'Whose hair is it really?',
       step: {
         type: 'choice',
@@ -59,7 +86,8 @@ export default {
       next: 'tace',
     },
     tace: {
-      say: ['Sst! Tacē! Pamphilē nihil scit. Nēminī dīc!', 'Shh! Quiet! Pamphile knows nothing. Tell nobody!'],
+      say: ['Ita. Sed ecce capillus! Pamphilē nihil videt... Sst! Tacē! Nēminī dīc!', 'Yes. But here’s some hair! Pamphile won’t notice a thing… Shh! Quiet! Tell nobody!'],
+      mood: 'happy',
       task: 'Promise to keep quiet.',
       step: {
         type: 'choice',

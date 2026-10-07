@@ -43,9 +43,9 @@ const ROBBERS = ['latroDux', 'latro1', 'latro2', 'latro3', 'anus'];
 const beats = [
   // ------------------------------------------------------------ Nōn. Iūn. (5 June)
 
-  // From the Stage I complete screen: a card, three months later, at Avus's.
+  // From the Stage I complete screen: a card, two months later (about ten weeks), at Avus's.
   {
-    id: 'start.card', title: 'Three months later', where: 'avusDomus', after: [],
+    id: 'start.card', title: 'Two months later', where: 'avusDomus', after: [],
     speaker: null, present: ['avus'], learns: ['avus_has_news', 'robbers_on_vesuvius'],
     appear: [], leave: [], transition: 'card', date: 'stage2', flags: ['stage2'], branch: null,
   },
@@ -106,19 +106,19 @@ const beats = [
     speaker: 'avus', present: ['avus', 'charite', 'tlepolemus', 'donkey', 'photis'], learns: [],
     appear: [], leave: [], transition: 'none', date: null, flags: [], branch: null,
   },
-  // June is rose season. Avus brings an armful; Photis stops Lucius: "Nōn hīc! Tē necābunt!" The neighbours would burn a donkey who turns into a man as a sorcerer: he needs a sacred place and Isis's help. Avus eats a rose.
+  // June is rose season. Avus brings an armful; Photis stops Lucius: "Nōn hīc! Tē necābunt!" Cicero the magpie repeats everything ("Pīca omnia dīcit!"; he tries out "MAGUS!"), so the street would know by morning: "Sī asinus hīc homō fiet, vīcīnī 'Magus!' clāmābunt et eum cremābunt." He needs a sacred place and Isis's help. Avus eats a rose.
   {
     id: 'home.roses', title: 'Nōn hīc!', where: 'avusDomus', after: ['home.return'], line: 'Nōn hīc! Tē necābunt!',
     speaker: 'photis', present: ['avus', 'photis', 'donkey', 'charite', 'tlepolemus'], learns: ['roses_not_in_public'],
     appear: [], leave: [], transition: 'none', date: null, flags: [], branch: null,
   },
-  // Witness, Charite's "Ubi tū Gāius, ego Gāia" to Tlepolemus, your "Fēlīciter!", and Lucius's reward: the farm.
+  // Witness, Charite's "Ubi tū Gāius, ego Gāia" to Tlepolemus (narration: the Roman wedding formula), your "Fēlīciter!" (Congratulations!), and Lucius's reward: the farm.
   {
     id: 'wedding', title: 'Nūptiae', where: 'avusDomus', after: ['home.roses'], encounter: 'nuptiae',
     speaker: 'charite', present: ['charite', 'tlepolemus', 'avus', 'donkey', 'photis'], learns: ['lucius_to_farm'],
     appear: [], leave: [], transition: 'none', date: null, flags: ['married'], branch: null,
   },
-  // Tlepolemus leads the donkey out, Photis goes home across the street; a card; next morning Lucius has eaten the farm's garden and is for sale. Avus gives you fifteen sesterces.
+  // Tlepolemus leads the donkey out; Photis whispers "Bene: in vīllā tūtus est, dum locum sacrum quaerimus." and goes home across the street; a card; next morning Lucius has eaten the farm's garden and is for sale. Avus gives you fifteen sesterces.
   {
     id: 'wedding.after', title: 'The next morning', where: 'avusDomus', after: ['wedding'],
     speaker: 'avus', present: ['avus'], learns: ['farm_selling_lucius'],
@@ -138,29 +138,41 @@ const beats = [
     speaker: 'praeco', present: ['praeco', 'donkeyAuction', 'philebus', 'gallusForum'], learns: [],
     appear: ['follow_donkey'], leave: ['donkeyAuction'], transition: 'none', date: null, flags: ['auctionDone'], branch: 'win',
   },
-  // The priests' free blessing: eyes shut, "asinum mūtā!", and a goat on Lucius's rope. The cart rattles off; the goat eats the rope and the bill of sale.
+  // A priest hurries over (no second "Ō fēlīx emptor!": the encounter opens with it). The priests' free blessing: eyes shut, "asinum mūtā!", and a goat (sprite) on Lucius's rope, in plain sight with narration. The cart rattles off.
   {
     id: 'auction.miracle', title: 'Mīrāculum', where: 'forum', after: ['auction.win'], encounter: 'miraculum',
     speaker: 'philebus', present: ['philebus', 'gallusForum', 'praeco', 'follow_donkey'], learns: ['priests_have_lucius'],
-    appear: [], leave: ['philebus', 'gallusForum', 'praeco', 'follow_donkey'], transition: 'none', date: null, flags: ['goatMiracle'], branch: 'win',
+    appear: ['caper'], leave: ['philebus', 'gallusForum', 'praeco', 'follow_donkey'], transition: 'none', date: null, flags: ['goatMiracle'], branch: 'win',
+  },
+  // The goat eats the rope and the middle of the bill of sale, then wanders off between the columns (narrated as it goes).
+  {
+    id: 'auction.goat', title: 'The goat wanders off', where: 'forum', after: ['auction.miracle'], line: 'wanders off',
+    speaker: null, present: ['caper'], learns: [],
+    appear: [], leave: ['caper'], transition: 'none', date: null, flags: ['goatGone'], branch: 'win',
   },
   // Photis grabs your arm: the priests are thieves, their cart is on the main street. She runs off.
   {
-    id: 'photis.arrives', title: 'Photis', where: 'forum', after: ['auction.lose', 'auction.miracle'],
+    id: 'photis.arrives', title: 'Photis', where: 'forum', after: ['auction.lose', 'auction.goat'],
     speaker: 'photis', present: [], learns: ['priests_are_thieves', 'cart_on_main_street'],
     appear: [], leave: [], transition: 'none', date: null, flags: ['photisCart'], branch: null,
   },
 
   // ------------------------------------------------------------ Dea Syria
-  // One oracle for every question. A farmer runs up with the aedile's men behind him: “Calix aureus ē templō abest!” The cup is “not under the cart”.
-  // The aedile's men march the priests off (under the encounter's fade) and he sells their goods on the spot: Sabinus buys Lucius and leads him away.
+  // (won the auction) You go for the priests first: “Asinum meum habētis!” Philebus: “Quem asinum? Dea tibi caprum dedit!” Photis pulls you back: “Rogā illōs aliquid!”
+  {
+    id: 'dea.confront', title: 'Asinum meum habētis!', where: 'via', after: ['photis.arrives'], line: 'Quem asinum',
+    speaker: 'philebus', present: ['philebus', 'gallus', 'photis', 'donkeyCart'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['confrontedPriests'], branch: 'win',
+  },
+  // Lucius is tied behind the priests' cart (sprite donkeyCart). One oracle for every question. Then a temple attendant (aedituus) runs up with the aedile's men behind him and accuses first: “Calix aureus ē templō abest!” You ask “Habētisne calicem?”; only then Philebus denies it: the cup is “not under the cart”, and you echo “Sub carrō est!”.
+  // The aedile's men march the priests off (under the encounter's fade) and he sells their goods on the spot: Sabinus buys the donkey tied behind the cart and leads him away (he leaves in plain sight, with the narration).
   // Photis: the sale is done, Sabinus lets nobody into his mill, but at the Vestalia (9 June) you'll see him. She runs home.
   {
-    id: 'dea.oracle', title: 'Dea Syria', where: 'via', after: ['photis.arrives'], encounter: 'oraculum',
-    speaker: 'philebus', present: ['philebus', 'gallus', 'photis'], learns: ['sabinus_bought_lucius', 'vestalia', 'mill_shut'],
-    appear: [], leave: ['philebus', 'gallus', 'photis'], transition: 'none', date: null, flags: ['caughtPriests'], branch: null,
+    id: 'dea.oracle', title: 'Dea Syria', where: 'via', after: ['photis.arrives', 'dea.confront'], encounter: 'oraculum',
+    speaker: 'philebus', present: ['philebus', 'gallus', 'photis', 'donkeyCart'], learns: ['sabinus_bought_lucius', 'vestalia', 'mill_shut'],
+    appear: [], leave: ['philebus', 'gallus', 'photis', 'donkeyCart'], transition: 'none', date: null, flags: ['caughtPriests'], branch: null,
   },
-  // (won the auction) “But he's mine!” The aedile: “Ostende tabulam!” The goat ate the bill of sale; he doesn't believe you, and the twenty-five sesterces are gone.
+  // (won the auction) “But he's mine!” The aedile: “Ostende tabulam!” You: “Caper tabulam ēdit!” The aedile: “Caper tabulam ēdit? Nōn crēdō.” The twenty-five sesterces are gone.
   {
     id: 'dea.aedile', title: 'Ostende tabulam!', where: 'via', after: ['dea.oracle'], line: 'Ostende tabulam',
     speaker: 'aedilis', present: ['photis'], learns: [],
@@ -191,7 +203,7 @@ const beats = [
     speaker: 'avus', present: ['avus'], learns: [],
     appear: [], leave: [], transition: 'none', date: null, flags: ['hasMillMoney'], branch: 'vitis',
   },
-  // ...or the other: more days at Pullus's fullery (after the first day, the short fullonica_iterum: “Iterum? Optimē!”).
+  // ...or the other: more days at Pullus's fullery (after the first day, the short fullonica_iterum: seven jars, “Iterum? Optimē!”; a second paid day comes after a “Postrīdiē” card, as fullonica_tertium: ten jars and a different joke).
   {
     id: 'money.fullery', title: 'More days at the fullery', where: 'via', after: ['vestalia.price'], encounter: 'fullonica_iterum',
     speaker: 'pullus', present: ['pullus'], learns: [],

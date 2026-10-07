@@ -22,5 +22,7 @@ Object.assign(CHARACTERS, {
   sabinus: { skin: P.skin1, hair: P.hairBrown, hairStyle: 'short', beard: true, ...T('#e9e1d0', { accent: '#7a5332' }), topStyle: 'apron' },
   pullus: { skin: P.skin2, hair: P.hairBlack, hairStyle: 'spiky', ...T('#9ab0c4', { accent: '#5a7a9a' }) },
   hortulanus: { skin: P.skin3, hair: P.hairGrey, hairStyle: 'short', beard: true, top: '#7a9a4f', topStyle: 'chiton', accent: '#d6b86a', bottom: '#7a9a4f', bottomStyle: 'tunic', shoes: SANDAL, hat: 'straw', hatColor: '#d6b86a' },
+  // the goat from the priests' "miracle" (Stage II, the won auction)
+  caper: { kind: 'goat', coat: '#e6dfd0' },
   anus: { skin: P.skin2, hair: P.hairGrey, hairStyle: 'bun', ...R('#5a4a40', { accent: '#3a2a1a' }) },
 });

@@ -1,5 +1,6 @@
 // Gradus II · The begging priests of the Syrian goddess have one oracle that
-// fits every question (Apuleius 9.8). Then a golden cup goes missing.
+// fits every question (Apuleius 9.8). Then a temple attendant arrives with
+// the aedile: a golden cup is missing, and the priests protest too much.
 
 export default {
   id: 'oraculum',
@@ -37,20 +38,45 @@ export default {
           { la: 'Dē pecūniā.', en: 'About money.', react: ['Pecūnia? Ita, ita! Dā nōbīs pecūniam!', 'Money? Yes, yes! Give us money!'] },
         ],
       },
+      next: 'fur',
+    },
+    fur: {
+      say: ['Vidēs? Dea omnia scit! Nunc dā nōbīs ūnum assem!', 'You see? The goddess knows everything! Now give us one as!'],
+      mood: 'happy',
+      narrate: 'A temple attendant, an aedituus, comes running up the street, red in the face, with the aedile and his men behind him. He points at the priests and shouts: “Calix aureus ē templō abest! Sacerdōtēs fūrēs sunt!” (A golden cup is missing from the temple! The priests are thieves!) Everyone turns to look at Philebus.',
+      task: 'Ask the priests if they have the cup.',
+      step: {
+        type: 'choice',
+        options: [
+          { la: 'Habētisne calicem?', en: 'Have you got the cup?', correct: true },
+          { la: 'Ego calicem habeō.', en: 'I have the cup.', react: ['Tū? Ecce fūr! Capite illum! ... Aedīlis nōn rīdet.', 'You? There’s the thief! Seize him! … The aedile isn’t laughing.'] },
+          { la: 'Ōrāculum rogā!', en: 'Ask the oracle!', react: ['Ita! Ideō coniūnctī terram... Aedituus: “Tacē!”', 'Yes! Yoked oxen plough the… The attendant: “Shut up!”'] },
+        ],
+      },
+      adv: {
+        task: 'Ask the priests, all of them, whether they have the golden cup.',
+        step: {
+          type: 'choice',
+          options: [
+            { la: 'Sacerdōtēs, habētisne calicem aureum?', en: 'Priests, have you got the golden cup?', correct: true },
+            { la: 'Sacerdōtēs, habēsne calicem aureum?', en: 'Priests, have you (one of you) got the golden cup?', react: ['Habēs? Nōs multī sumus, {AMICE}! Sed... calicem nōn habēmus!', 'Have YOU? There are lots of us, my friend! But… we don’t have a cup!'] },
+            { la: 'Sacerdōtēs, ubi est templum?', en: 'Priests, where is the temple?', react: ['Templum? Ibi est! ... Cūr omnēs mē spectant?', 'The temple? Over there! … Why is everyone looking at me?'] },
+          ],
+        },
+      },
       next: 'calix',
     },
     calix: {
-      narrate: 'A farmer comes running up the street, red in the face, with the aedile and his men behind him. He points at the priests and shouts: “Calix aureus ē templō abest!” (A golden cup is missing from the temple!)',
       say: ['Calix? Nōs calicem nōn habēmus! Nōn in carrō est! Nōn sub carrō est!', 'A cup? We don’t have a cup! It isn’t in the cart! It isn’t under the cart!'],
       mood: 'confused',
-      task: 'The priest protests a little too much. You saw something gold glint under the cart. Tell the farmer where the cup is.',
+      task: 'The priest protests a little too much. You saw something gold glint under the cart. Tell the attendant where the cup is.',
       step: {
         type: 'choice',
         options: [
           { la: 'Sub carrō est!', en: 'It’s under the cart!', correct: true },
-          { la: 'In carrō est!', en: 'It’s in the cart!', react: ['Agricola in carrum spectat: nihil. “Ubi?” Sed sub carrō aliquid aureum est...', 'The farmer looks in the cart: nothing. “Where?” But under the cart there is something gold…'] },
+          { la: 'In carrō est!', en: 'It’s in the cart!', react: ['Aedituus in carrum spectat: nihil. “Ubi?” Sed sub carrō aliquid aureum est...', 'The attendant looks in the cart: nothing. “Where?” But under the cart there is something gold…'] },
           { la: 'In asinō est!', en: 'It’s on the donkey!', react: ['Asinus: “Ō! Ō!”', 'The donkey brays, deeply offended.'] },
-          { la: 'In templō est.', en: 'It’s in the temple.', react: ['Agricola: “Nōn in templō est! Abest!”', 'The farmer: “It’s not in the temple! It’s gone!”'] },
+          { la: 'In templō est.', en: 'It’s in the temple.', react: ['Aedituus: “Nōn in templō est! Abest!”', 'The attendant: “It’s not in the temple! It’s gone!”'] },
         ],
       },
       next: 'end',

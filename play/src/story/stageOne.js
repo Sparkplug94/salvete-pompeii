@@ -32,7 +32,11 @@ export async function sleep(api, world) {
     await api.say([L('Avus', 'Surge! Phōtis ad portam est. Tē quaerit!', 'Get up! Photis is at the door. She’s looking for you!')]);
   }
   if (next.flag === 'hilariaDay') {
-    await api.say([L('Avus', 'Surge! Lūcius in forō est! Hodiē Hilaria sunt, et aedīlis eum accūsat!', 'Get up! Lucius is in the forum! It’s the Hilaria today, and the aedile is accusing him!')]);
+    await api.say([
+      L('Avus', 'Surge! Lūcius in forō est! Hodiē Hilaria sunt, et aedīlis eum accūsat!', 'Get up! Lucius is in the forum! It’s the Hilaria today, and the aedile is accusing him!'),
+      L('Avus', 'Hilaria sunt: fēstum rīsūs! Sed Lūcius nōn rīdet.', 'The Hilaria: the festival of laughter! But Lucius isn’t laughing.'),
+      N('The Hilaria is the spring festival of laughter: a day of jokes and games, when anyone may wear any disguise and nobody is quite sure what is serious.'),
+    ]);
   }
   if (next.flag === 'owlNext') {
     await api.say([N('Evening. Photis sends a boy with a message: Lucius has the box, and he is going to try it. Tonight.')]);

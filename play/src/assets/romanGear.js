@@ -310,4 +310,49 @@ function cat(spec) {
   });
 }
 
-export const CREATURES = { dog, hen, cat };
+// A billy goat (caper): shaggy, with a beard and horns swept back. Stage II's
+// "miracle" leaves one on Lucius's rope.
+function goat(spec) {
+  const body = spec.coat ?? '#e6dfd0', dk = shade(body, -0.24), horn = '#8a7a5a', hoof = '#3a302a';
+  return sheetFrom((p, dir, f) => {
+    const lift = (i) => (f && (i + f) % 2 ? 1 : 0);
+    if (dir === 'left') {
+      for (const [x, i] of [[4, 0], [6, 1], [11, 2], [13, 3]]) {
+        p.rect(x, 26 - lift(i), 1, 4, i % 2 ? dk : body);
+        p.px(x, 29 - lift(i), hoof);
+      }
+      p.rect(4, 21, 11, 6, body);
+      p.hline(5, 13, 26, dk); // shaggy fringe
+      p.rect(14, 19, 1, 3, dk); // tail up
+      p.rect(1, 18, 5, 4, body); // head
+      p.rect(0, 20, 2, 2, body);
+      p.px(0, 20, P.ink); // nose
+      p.px(3, 19, P.ink); // eye
+      p.rect(1, 22, 2, 3, dk); // beard
+      p.px(5, 17, horn); p.px(6, 16, horn); p.px(7, 16, horn); p.px(8, 17, horn); // horns swept back
+      p.px(5, 19, dk); // ear
+      return;
+    }
+    const back = dir === 'up';
+    for (const [x, i] of [[5, 0], [10, 1]]) {
+      p.rect(x, 26 - lift(i), 2, 4, body);
+      p.hline(x, x + 1, 29 - lift(i), hoof);
+    }
+    p.rect(4, 21, 8, 6, body);
+    p.hline(4, 11, 26, dk);
+    p.px(5, 15, horn); p.px(4, 14, horn); p.px(10, 15, horn); p.px(11, 14, horn);
+    if (back) {
+      p.rect(5, 16, 6, 5, body);
+      p.rect(7, 19, 2, 2, dk); // tail
+    } else {
+      p.rect(5, 16, 6, 6, body);
+      p.px(4, 17, dk); p.px(11, 17, dk); // ears
+      p.px(6, 18, P.ink);
+      p.px(9, 18, P.ink);
+      p.rect(7, 20, 2, 1, dk);
+      p.rect(7, 22, 2, 2, dk); // beard
+    }
+  });
+}
+
+export const CREATURES = { dog, hen, cat, goat };

@@ -1,4 +1,4 @@
-DESIGN DOCUMENT · DRAFT 2.4 · 6 OCTOBER 2026 · WORKING TITLE
+DESIGN DOCUMENT · DRAFT 2.5 · 7 OCTOBER 2026 · WORKING TITLE
 Salvēte · Pompēiī
 A pixel-art Latin adventure in Pompeii, from March to October AD 79. It runs on the engine and learning loop of Nǐ Hǎo, Shanghai, and its plot comes from Apuleius's comic novel, The Golden Ass.
 LVCIVM · ASINVM · O · V · F
@@ -115,11 +115,11 @@ WHEN
 WHERE LUCIUS IS
 ENDS WHEN
 I · Vēr
-5–31 March
+4–26 March
 At Milo's, then a donkey
-Robbers drive him off
+Robbers take him from Avus's stable
 II · Aestās
-June–July
+5–26 June
 With robbers, then priests, then a baker
 He is sold to a gardener
 III · Autumnus
@@ -130,10 +130,10 @@ IV · Ultimus diēs
 24–25 October
 Human again
 The boats reach Surrentum
-		5 MARCH Nāvigium Īsidis: Isis's ship is launched to open the sailing season. You arrive. A priest walks past carrying roses. I 25 MARCH Hilaria: a day when anyone may wear any disguise. Pompeii's version of Apuleius's Festival of Laughter. I 9 JUNE Vestālia: the millers' donkeys wear garlands and get the day off (Ovid, Fasti 6.311–318). II 23 JUNE The emperor Vespasian dies at Aquae Cutiliae. Titus is emperor. II 26 JUNE The news reaches Pompeii, and the town crier announces it. II 23 AUGUST Vulcānālia: Pliny starts his winter habit of working by lamplight before dawn (Pliny the Younger, Letters 3.5.8). III SEPT.–OCT. The grape harvest on the slopes of Vesuvius. Wells run dry. Small tremors. III 24 OCTOBER a.d. IX Kal. Nov. The roses at dawn. Boats keep arriving for Isis's autumn festival, due to start on the 28th. The cloud at about the seventh hour. IV
+		4 MARCH You arrive at the river harbour and find Avus. I 5 MARCH Nāvigium Īsidis: Isis's ship is launched to open the sailing season. A priest walks past carrying roses. I 25 MARCH Hilaria: the festival of laughter, a day when anyone may wear any disguise. Pompeii's version of Apuleius's Festival of Laughter. I 26 MARCH Lucius tries the wrong ointment. That night robbers take the donkey from Avus's stable. I 5 JUNE Ten weeks later, Avus finds out where the robbers are. II 9 JUNE Vestālia: the millers' donkeys wear garlands and get the day off (Ovid, Fasti 6.311–318). II 23 JUNE The emperor Vespasian dies at Aquae Cutiliae. Titus is emperor. II 26 JUNE The news reaches Pompeii, and the town crier announces it. II 23 AUGUST Vulcānālia: Pliny starts his winter habit of working by lamplight before dawn (Pliny the Younger, Letters 3.5.8). III SEPT.–OCT. The grape harvest on the slopes of Vesuvius. Wells run dry. Small tremors. III 24 OCTOBER a.d. IX Kal. Nov. The roses at dawn. Boats keep arriving for Isis's autumn festival, due to start on the 28th. The cloud at about the seventh hour. IV
 I · Vēr
 MARCH AD 79 · GRADUS I
-The game opens on the Nāvigium Īsidis. You step off a boat into a crowd watching Isis's ship go out, and a priest walks past with a garland of roses. Lucius says that is a lot of roses for one goddess. He is staying with Milo, who greets guests by asking who will pay for the lamp oil. Before the Hilaria, Photis drags you along on an errand: Pamphile wants a lock of a young man's hair for a love spell. The barber chases Photis out, so she snips goat hair from a wineskin maker's drying goatskins instead, and swears you to secrecy. On the night before the Hilaria you walk a very drunk Lucius home, and at Milo's door three dark shapes are banging to get in. Lucius stabs all three. Next morning he is on trial in the Forum, and under the sheet the “robbers” are wineskins: the spell made them come looking for Pamphile. The player knows why before anyone explains. The whole town turns the trial into the festival's joke. That night you and Lucius watch Pamphile rub on an ointment and fly off as an owl. Lucius wants to try it. Photis brings the wrong box.
+You step off a boat at the river harbour on 4 March and find your grandfather. Next morning is the Nāvigium Īsidis: the main street fills with the procession taking Isis's ship down to the sea, a priest walks past with a garland of roses, and you buy Lucius a lamp so he can walk in it. He is staying with Milo, who greets guests by asking who will pay for the lamp oil. On the day before the Hilaria, Photis drags you along on an errand: Pamphile wants a lock of a young man's hair for a love spell. At the barber's Photis scoops some off the floor, but the barber catches her, snatches it back and chases her out, so she snips goat hair from a wineskin maker's drying goatskins instead, and swears you to secrecy. On the night before the Hilaria you walk a very drunk Lucius home, and at Milo's door three dark shapes are banging to get in. Lucius stabs all three. Next morning he is on trial in the Forum, and under the sheet the “robbers” are wineskins: the spell made them come looking for Pamphile. The player knows why before anyone explains. The whole town turns the trial into the festival's joke. That night you and Lucius watch Pamphile rub on an ointment and fly off as an owl. Lucius wants to try it. The next evening he gets hold of a box, the wrong one, and turns into a donkey. Photis says roses will cure him; you lead him across the street to Avus's stable, and that night robbers break in and take him off toward Vesuvius.
 QUEST
 WITH
 TITLE
@@ -176,13 +176,14 @@ Noctua
 s1_asinus
 Lucius
 Asinus!
-	•	Photis brings the box
-	•	Lucius turns into a donkey
-	•	Robbers break in and drive him off with Milo's money
+	•	Lucius gets hold of the box (the wrong one)
+	•	Lucius turns into a donkey; Photis says roses will cure him
+	•	Lead the donkey to Avus's stable
+	•	Robbers break in at night and take him from the stable, off toward Vesuvius
 Optional. Buy bread at the bakery (and maybe steal a second loaf). Paint a spring election notice. Order from Hedone's price list. Start Publius's chain. Latin. Familia Romana I–VIII (Imperium Rōmānum to Taberna Rōmāna): the cases of the first two declensions, third-person verbs, imperatives, prices. You also use sum, es, volō and quaerō as set phrases from the first conversation.
 II · Aestās
-JUNE–JULY AD 79 · GRADUS II
-Avus knows the old paths up Vesuvius, where Spartacus hid in 73 BC, and the robbers use the same caves. You rescue Lucius and a kidnapped bride, Charite, with the help of her fiancé, who joins the gang under a false name. Then Lucius's luck turns. Charite marries Tlepolemus, with you as a witness. Lucius is “rewarded” with farm work, eats the farm's garden, and is put up for auction. You can outbid the begging priests of the Syrian goddess, but they get him anyway with a “goat miracle”. When their con is exposed, the aedile sells their goods, Lucius included, to Sabinus, a baker whose donkeys turn the mill. On 26 June the town crier announces that Vespasian died three days before. You raise the money to buy Lucius back, with Avus topping it up, and you arrive at the mill just as a Greek gardener leads him away.
+JUNE AD 79 · GRADUS II
+Two months later, on 5 June, Avus finds out where the robbers are. He knows the old paths up Vesuvius, where Spartacus hid in 73 BC, and the robbers use the same caves. You rescue Lucius and a kidnapped bride, Charite, with the help of her fiancé, who joins the gang under a false name. June is rose season, and Avus brings an armful home, but Photis stops Lucius: Cicero the magpie repeats everything, a donkey who turns into a man in town would be burned as a sorcerer, and the change needs a sacred place and Isis's help. Then Lucius's luck turns. Charite marries Tlepolemus, with you as a witness, and Lucius goes to their farm, where he is safe while you look for that place. Lucius is “rewarded” with farm work, eats the farm's garden, and is put up for auction. You can outbid the begging priests of the Syrian goddess, but they get him anyway with a “goat miracle”. When a temple attendant finds his golden cup under their cart, the aedile sells their goods on the spot, Lucius included, to Sabinus, a baker whose donkeys turn the mill. At the Vestalia (9 June) Sabinus lets you in and names his price, forty sesterces. You raise it at the fullery, or Avus sells his old centurion's vine stick to top up your purse. On 26 June, the day you promised Sabinus, the town crier announces that Vespasian died three days before, and you arrive at the mill just after Sabinus has sold Lucius to a Greek gardener, who leads him away.
 QUEST
 WITH
 TITLE
@@ -211,9 +212,9 @@ Quis emit asinum?
 s2_dea
 Photis
 Dea Syria
-	•	Follow the priests' cart
+	•	Find Photis by the priests' cart
 	•	Hear their one oracle, which fits every question
-	•	Catch them with a golden cup stolen from a temple
+	•	Catch them with a golden cup stolen from a temple, when its attendant comes looking for it
 s2_pistrinum
 Lucius
 Pistrīnum

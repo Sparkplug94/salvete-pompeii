@@ -24,7 +24,7 @@ import miraculum from './miraculum.js';
 import oraculum from './oraculum.js';
 import vestalia from './vestalia.js';
 import fullonica from './fullonica.js';
-import fullonicaIterum from './fullonicaIterum.js';
+import fullonicaIterum, { fullonicaTertium } from './fullonicaIterum.js';
 import praeco from './praeco.js';
 import hortulanus from './hortulanus.js';
 import tiro from './tiro.js';
@@ -33,7 +33,7 @@ import vespasianus from './vespasianus.js';
 
 export const TASKS = Object.fromEntries(
   [salve, via, avus, lucerna, lucernaEmere, lucernaDare, miloDoor, iudicium, noctua, asinus, pistrinum, excusatio, photis, pistrinumSolvere, capillus,
-    spartacus, haemus, tiro, caupona, convivium, nuptiae, auctio, auctioDives, miraculum, oraculum, vestalia, fullonica, fullonicaIterum, vitis,
+    spartacus, haemus, tiro, caupona, convivium, nuptiae, auctio, auctioDives, miraculum, oraculum, vestalia, fullonica, fullonicaIterum, fullonicaTertium, vitis,
     praeco, vespasianus, hortulanus].map((t) => [t.id, t]),
 );
 
@@ -65,6 +65,7 @@ export const TASK_LABELS = {
   vestalia: '🌸 The Vestalia',
   fullonica: '🪣 Pecūnia nōn olet',
   fullonica_iterum: '🪣 Another day at the fullery',
+  fullonica_tertium: '🪣 The busiest day at the fullery',
   praeco: '📣 The emperor is dead',
   hortulanus: '🥬 The gardener',
   tiro: '🗡️ A new robber',

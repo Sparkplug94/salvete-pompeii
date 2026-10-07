@@ -28,14 +28,15 @@ function checkMillMoney(api, world) {
   api.toast({ icon: '💰', text: 'You have the forty sesterces for Sabinus. Sleep until the day you promised him.' });
 }
 
-// From the Stage I complete screen (or the tablet): three months later.
+// From the Stage I complete screen (or the tablet): two months later (26
+// March to 5 June, about ten weeks).
 export async function startStageTwo(api, world) {
-  await api.card({ title: 'Nōn. Iūn.', sub: '5 June AD 79 · three months later', stage: 'Gradus II · Aestās' }, () => {
+  await api.card({ title: 'Nōn. Iūn.', sub: '5 June AD 79 · two months later', stage: 'Gradus II · Aestās' }, () => {
     api.flag('stage2');
     api.loadMap('avusDomus', 5, 6, 'up');
   });
   await api.say([
-    N('Three months. You have searched every street, every stable and every market in Pompeii. No donkey has said “Ō!” to you.'),
+    N('Two months. You have searched every street, every stable and every market in Pompeii. No donkey has said “Ō!” to you.'),
     N('Then, one morning in June, Avus comes home early. He is grinning.'),
   ]);
 }
@@ -121,9 +122,12 @@ export async function rescue(api, world) {
     L('Asinus', 'Ō!', 'O!'),
     N('Lucius lunges for the roses. Photis jumps between them.'),
     L('Phōtis', 'Nōn hīc! Tē necābunt!', 'Not here! They’ll kill you!'),
-    L('Phōtis', 'Sī asinus hīc homō fit, vīcīnī “Magus!” clāmābunt et eum cremābunt.', 'If a donkey turns into a man here, the neighbours will shout “Sorcerer!” and burn him.'),
+    N('She points at the birdcage. Cicero the magpie has his head on one side, listening hard.'),
+    L('Phōtis', 'Pīca omnia dīcit! Crās “Magus!” clāmābit, et tōta via audiet.', 'The magpie repeats everything! Tomorrow he’ll shout “Sorcerer!”, and the whole street will hear.'),
+    N('From the cage, Cicero tries the new word out: “MAGUS! MAGUS!” Avus throws a cloth over him.'),
+    L('Phōtis', 'Sī asinus hīc homō fiet, vīcīnī “Magus!” clāmābunt et eum cremābunt.', 'If a donkey turns into a man here, the neighbours will shout “Sorcerer!” and burn him.'),
     L('Phōtis', 'Locum sacrum quaerere dēbēmus, et auxilium Īsidis.', 'We have to find a sacred place, and the help of Isis.'),
-    N('Photis is right. A donkey who turns into a naked man in a crowded street can only be a sorcerer’s work, and sorcerers are burned. Lucius must change somewhere safe and sacred, with the goddess Isis’s help.'),
+    N('Photis is right. By breakfast the whole street would know that a donkey turned into a naked man in Avus’s house, and people who do magic get burned. Lucius must change in a sacred place, with the goddess Isis’s help, where it will look like a miracle and not a spell.'),
     N('Avus looks at the roses, sighs, and eats one himself.'),
     L('Asinus', 'Ō...', 'O…'),
     L('Charitē', 'Tlēpolemus et ego nūptiās facere volumus. Statim!', 'Tlepolemus and I want to get married. Right away!'),
@@ -135,6 +139,8 @@ export async function afterWedding(api, world) {
   await api.say([
     N('Tlepolemus leads the donkey out to the farm cart. At the door Lucius looks back at you, with the face of a donkey who knows exactly how much hay there is on a farm.'),
     L('Asinus', 'Ō!', 'O!'),
+    N('Photis leans over and whispers to you:'),
+    L('Phōtis', 'Bene: in vīllā tūtus est, dum locum sacrum quaerimus.', 'Good: he’s safe on the farm while we look for a sacred place.'),
     N('Photis hugs Charite and hurries back across the street, before Pamphile misses her.'),
   ]);
   await api.card({ title: 'a.d. VIII Īd. Iūn.', sub: '6 June · the next morning' }, () => {
@@ -171,7 +177,7 @@ export async function auction(api, world, npc) {
   world.refreshNpcs();
   await api.say([
     N('Lucius trots over and stands behind you, looking very pleased with himself.'),
-    L('Philēbus', 'Ō fēlīx emptor! Exspectā!', 'Oh lucky buyer! Wait!'),
+    N('A priest in a saffron robe hurries over to you, all smiles.'),
   ]);
   await miracle(api, world);
 }
@@ -182,11 +188,15 @@ export async function miracle(api, world) {
   const npc = world.npcs.find((n) => n.id === 'philebus');
   const r = await api.encounter('miraculum', npc);
   if (!r?.success) return;
-  world.refreshNpcs();
+  world.refreshNpcs(); // the priests, the crier and Lucius are gone; the goat is here
   await api.say([
-    N('The goat finishes Lucius’s rope and starts on your bill of sale.'),
+    N('Where Lucius stood, a goat is chewing the end of his rope. The priests are gone.'),
     N('Far down the main street, a cart rattles off with a cloud of saffron robes on top. From inside it: “Ō! Ō! Ō!”'),
+    N('The goat finishes Lucius’s rope and starts on your bill of sale. You snatch it back, but the middle is gone.'),
   ]);
+  api.flag('goatGone');
+  world.refreshNpcs();
+  await api.say([N('The goat wanders off between the columns, looking for something else to eat.')]);
   await photisArrives(api, world);
 }
 
@@ -205,17 +215,23 @@ async function photisArrives(api) {
 export async function priestsCaught(api, world) {
   const f = world.state.flags;
   await api.say([
-    N('The farmer pulls a golden cup out from under the priests’ cart. Then another. Then a silver plate. Then a small statue of Jupiter.'),
+    N('The temple attendant pulls a golden cup out from under the priests’ cart. Then another. Then a silver plate. Then a small statue of Jupiter.'),
     N('The aedile’s men march the priests away. They are still dancing. The aedile stays, and starts counting what is in the cart.'),
     ...(f.wonAuction ? [
       // You paid for him: but can you prove it?
       L('Tū', 'Sed asinus meus est! Eum ēmī!', 'But the donkey is mine! I bought him!'),
       L('Aedīlis', 'Tuus? Ostende tabulam!', 'Yours? Show me the bill of sale!'),
       N('You hold out the bill of sale. Or what is left of it: the goat ate the middle, where it said who bought the donkey.'),
+      L('Tū', 'Caper tabulam ēdit!', 'A goat ate it!'),
       L('Aedīlis', 'Hahae! Caper tabulam ēdit? Nōn crēdō. Asinus cum bonīs sacerdōtum vēnditur!', 'Ha! A goat ate it? I don’t believe you. The donkey is sold with the priests’ goods!'),
       N('Twenty-five sesterces, gone. You paid for a donkey and you own a goat, and the goat has wandered off.'),
     ] : []),
-    N('The aedile sells the priests’ goods on the spot, to the crowd. A man covered in flour buys the donkey tied behind the cart, and leads him off down the street before you can push through. From far away: “Ō!”'),
+    N('The aedile sells the priests’ goods on the spot, to the crowd. A man covered in flour pushes to the front and buys the donkey tied behind the cart.'),
+  ]);
+  api.flag('donkeySold');
+  world.refreshNpcs();
+  await api.say([
+    N('He unties Lucius and leads him off down the street before you can push through. From far away: “Ō!”'),
     L('Phōtis', 'Ille erat Sabīnus pistor! Asinum ēmit!', 'That was Sabinus the baker! He bought the donkey!'),
     L('Phōtis', 'Vēnditus est: nunc asinus Sabīnī est. Et Sabīnus nēminem in pistrīnum admittit.', 'The sale is done: now he is Sabinus’s donkey. And Sabinus lets nobody into his mill.'),
     L('Phōtis', 'Pistrīnum Sabīnī in fīne viae est. Sed Vestālibus asinī nōn labōrant, et Sabīnus omnēs admittit: tum eum vidēbis.', 'Sabinus’s mill is at the end of the street. But at the Vestalia the donkeys don’t work, and Sabinus lets everyone in: you’ll see him then.'),
@@ -235,10 +251,14 @@ export async function fullery(api, world, npc) {
   const paid = fulleryHiring(f);
   // Pullus's intro and Vespasian's joke once; after that, a short day's work.
   const again = f.earnedFullery && paid;
-  const r = await api.encounter(again ? 'fullonica_iterum' : 'fullonica', npc);
+  // A second paid day while saving for Sabinus: the next day, and a
+  // different count (fullonica_tertium).
+  const nextDay = again && f.fulleryAgain;
+  if (nextDay) await api.card({ title: 'Postrīdiē', sub: 'The next day · back to the fullery' });
+  const r = await api.encounter(!again ? 'fullonica' : nextDay ? 'fullonica_tertium' : 'fullonica_iterum', npc);
   if (!r?.success || !paid) return;
   addMoney(world, 20 * SESTERTIUS);
-  if (again) api.toast({ icon: '🪙', text: 'Another day at the fullery: twenty sesterces.' });
+  if (again) api.toast({ icon: '🪙', text: nextDay ? 'Your busiest day at the fullery: twenty sesterces.' : 'Another day at the fullery: twenty sesterces.' });
   api.flag('fulleryPaid');
   checkMillMoney(api, world);
 }

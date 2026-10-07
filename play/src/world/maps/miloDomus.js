@@ -13,7 +13,8 @@ const lucius = (s) => F(s).sawProcession && !F(s).luciusDonkey && !trialMorning(
 // until the robbers he is asleep, not in the atrium.
 const miloAwake = (s) => !(F(s).owlEvening && !F(s).robbed);
 // Photis is at the trial too (forum.js).
-const photis = (s) => F(s).metMilo && !trialMorning(F(s));
+// On the morning of the 24th she is out in the street (via.js) for the errand.
+const photis = (s) => F(s).metMilo && !trialMorning(F(s)) && !(F(s).errandDay && !F(s).errandOver);
 
 // The first time inside: Milo remembers how you came in, Lucius greets you,
 // you meet Photis (her own encounter), and Lucius sends you home to sleep.

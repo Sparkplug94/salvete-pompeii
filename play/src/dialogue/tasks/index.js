@@ -12,9 +12,10 @@ import pistrinum from './pistrinum.js';
 import excusatio from './excusatio.js';
 import photis from './photis.js';
 import pistrinumSolvere from './pistrinumSolvere.js';
+import capillus from './capillus.js';
 
 export const TASKS = Object.fromEntries(
-  [salve, via, avus, lucerna, lucernaEmere, lucernaDare, miloDoor, iudicium, noctua, asinus, pistrinum, excusatio, photis, pistrinumSolvere].map((t) => [t.id, t]),
+  [salve, via, avus, lucerna, lucernaEmere, lucernaDare, miloDoor, iudicium, noctua, asinus, pistrinum, excusatio, photis, pistrinumSolvere, capillus].map((t) => [t.id, t]),
 );
 
 export const TASK_LABELS = {
@@ -32,6 +33,7 @@ export const TASK_LABELS = {
   excusatio: '⚖️ Caught!',
   photis: '👩 Photis',
   pistrinum_solvere: '🍞 Paying Modestus back',
+  capillus: '🐐 Photis’s errand',
 };
 
 // Advanced mode (settings.advanced, “Prōvectus”): a node's `adv` block

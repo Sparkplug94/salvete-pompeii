@@ -10,7 +10,8 @@ export const N = (en) => ({ text: en }); // narration
 // you've heard the news.
 const DAYS = [
   { flag: 'day2', after: 'metAvus', woke: 'isisWake', title: 'a.d. III Nōn. Mārt.', sub: '5 March · the Nāvigium Īsidis' },
-  { flag: 'hilariaDay', after: 'miloWelcome', woke: 'trialNews', title: 'a.d. VIII Kal. Apr.', sub: '25 March, twenty days later · the Hilaria' },
+  { flag: 'errandDay', after: 'miloWelcome', woke: 'photisCalls', title: 'a.d. IX Kal. Apr.', sub: '24 March, nineteen days later · the day before the Hilaria' },
+  { flag: 'hilariaDay', after: 'errandOver', woke: 'trialNews', title: 'a.d. VIII Kal. Apr.', sub: '25 March · the Hilaria' },
   { flag: 'owlNext', after: 'sawOwl', woke: 'boxNews', title: 'a.d. VII Kal. Apr.', sub: '26 March · evening' },
 ];
 
@@ -26,6 +27,9 @@ export async function sleep(api, world) {
   await api.card({ title: next.title, sub: next.sub }, () => api.flag(next.flag));
   if (next.flag === 'day2') {
     await api.say([L('Avus', 'Surge! Lūcius in viā est, cum sacerdōtibus Īsidis. Ī!', 'Get up! Lucius is out in the street with the priests of Isis. Go!')]);
+  }
+  if (next.flag === 'errandDay') {
+    await api.say([L('Avus', 'Surge! Phōtis ad portam est. Tē quaerit!', 'Get up! Photis is at the door. She’s looking for you!')]);
   }
   if (next.flag === 'hilariaDay') {
     await api.say([L('Avus', 'Surge! Lūcius in forō est! Hodiē Hilaria sunt, et aedīlis eum accūsat!', 'Get up! Lucius is in the forum! It’s the Hilaria today, and the aedile is accusing him!')]);

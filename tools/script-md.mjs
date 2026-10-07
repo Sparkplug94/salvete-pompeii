@@ -47,6 +47,8 @@ const SECTIONS = {
   panis: 'Pānis Modestī · the bakery (optional side quest)',
   isis: 'Nāvigium Īsidis · the procession (5 March)',
   milo: 'Domus Milōnis · Milo’s house',
+  errand: 'Capillus · Photis’s hair errand (24 March)',
+  night: 'Nox · the night before the Hilaria (24 March)',
   hilaria: 'Hilaria · the trial (25 March)',
   noctua: 'Noctua · the owl (night of the 25th)',
   asinus: 'Asinus! · the donkey and the robbers (26 March)',

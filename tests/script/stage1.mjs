@@ -273,11 +273,45 @@ const beats = [
     appear: [], leave: [], transition: 'none', date: null, flags: ['miloWelcome'], branch: null,
   },
 
+  // ------------------------------------------------------------ Capillus (24 March, the day before the Hilaria)
+
+  // Sleep at Avus's. Card: a.d. IX Kal. Apr. · 24 March, nineteen days later · the day before the Hilaria.
+  {
+    id: 'errand.sleep', title: 'Sleep through to the 24th', where: 'avusDomus', after: ['milo.welcome'],
+    speaker: null, present: ['avus'], learns: [],
+    appear: [], leave: [], transition: 'card', date: 'errandDay', flags: ['errandDay'], branch: null,
+  },
+  // Avus wakes you: "Surge! Phōtis ad portam est. Tē quaerit!" Photis has come over from Milo's while you slept.
+  {
+    id: 'errand.wake', title: 'Avus: Photis is at the door', where: 'avusDomus', after: ['errand.sleep'],
+    speaker: 'avus', line: 'Phōtis ad portam est', present: ['avus'], learns: ['photis_waiting'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['photisCalls'], branch: null,
+  },
+  // Out in the street Photis is waiting by Avus's door (she arrived while you were inside).
+  {
+    id: 'errand.photis_street', title: 'Photis waits in the street', where: 'via', after: ['errand.wake'],
+    speaker: null, present: ['photis'], learns: [],
+    appear: ['photis'], leave: [], transition: 'warp', date: null, flags: [], branch: null,
+  },
+  // Photis's errand, her own encounter. Pamphile wants a young man's hair for a love spell. At the barber's (tōnsor) she grabs at the clippings and gets chased out ("Fuge, Phōtis!"). Round the corner she snips three locks off a wineskin maker's drying goatskins (uter, capillus caprīnus), and swears you to secrecy: "Tacē! Nēminī dīc!"
+  {
+    id: 'errand.hair', title: 'Photis\'s errand: goat hair for Pamphile', where: 'via', after: ['errand.photis_street'],
+    speaker: 'photis', encounter: 'capillus', present: ['photis'],
+    learns: ['pamphile_love_spell', 'barber_chased_photis', 'goat_hair_from_wineskins', 'sworn_to_secrecy'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['hairErrand'], branch: null,
+  },
+  // Photis: "Hodiē vesperī Lūcius prope forum cum amīcīs est. Multum vīnum bibet! Tū eum domum dūc!" Narration: she hurries back across the street to Milo's; a fade covers her going.
+  {
+    id: 'errand.photis_leaves', title: 'Photis: bring Lucius home tonight', where: 'via', after: ['errand.hair'],
+    speaker: 'photis', line: 'Tū eum domum dūc', present: ['photis'], learns: ['lucius_dinner_tonight'],
+    appear: [], leave: ['photis'], transition: 'fade', date: null, flags: ['errandOver'], branch: null,
+  },
+
   // ------------------------------------------------------------ Hilaria (25 March)
 
-  // Sleep at Avus's. Card: a.d. VIII Kal. Apr. · 25 March, twenty days later · the Hilaria. (In the night Lucius comes home drunk and "kills" three robbers at Milo's door; you don't see it.)
+  // Sleep at Avus's. Card: a.d. VIII Kal. Apr. · 25 March · the Hilaria.
   {
-    id: 'hilaria.sleep', title: 'Sleep through to the Hilaria', where: 'avusDomus', after: ['milo.welcome'],
+    id: 'hilaria.sleep', title: 'Sleep through to the Hilaria', where: 'avusDomus', after: ['errand.photis_leaves'],
     speaker: null, present: ['avus'], learns: [],
     appear: [], leave: [], transition: 'card', date: 'hilariaDay', flags: ['hilariaDay'], branch: null,
   },
@@ -396,7 +430,9 @@ const quests = [
   { id: 's1_milo', step: 2, text: 'Meet Photis', showAfter: 'milo.lucius_greets', requires: ['photis_exists'] },
   // s1_hilaria: the trial is news only after Avus wakes you.
   { id: 's1_hilaria', step: 0, text: 'Go back to Avus’s and sleep', showAfter: 'milo.welcome', requires: ['lucius_settled'] },
-  { id: 's1_hilaria', step: 1, text: 'Go to the Forum: Lucius is on trial at the Hilaria', showAfter: 'hilaria.wake', requires: ['lucius_on_trial'] },
+  { id: 's1_hilaria', step: 1, text: 'Go out to the street: Photis is waiting for you', showAfter: 'errand.wake', requires: ['photis_waiting'] },
+  { id: 's1_hilaria', step: 2, text: 'Go home to Avus’s and get some sleep before the morning', showAfter: 'errand.photis_leaves', requires: ['goat_hair_from_wineskins'] },
+  { id: 's1_hilaria', step: 3, text: 'Go to the Forum: Lucius is on trial at the Hilaria', showAfter: 'hilaria.wake', requires: ['lucius_on_trial'] },
   // s1_noctua (the doc's "try to read the label" happens inside the noctua encounter)
   { id: 's1_noctua', step: 0, text: 'Meet Photis in Milo’s house after dark', showAfter: 'hilaria.crowd_disperses', requires: ['photis_met', 'owl_meeting_tonight'] },
   // s1_asinus: nothing about a donkey until there is one.

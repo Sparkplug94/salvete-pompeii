@@ -92,8 +92,12 @@ export const QUESTS = [
     ['Meet Photis', 'metPhotis'],
   ], { unlock: 'sawProcession' }),
   Q(1, 's1_hilaria', 'lucius', 'Hilaria', [
+    // photisCalls: Avus has woken you on the 24th; Photis is outside.
+    ['Go back to Avus’s and sleep', 'photisCalls'],
+    // errandOver: the hair errand is done and Photis has gone back to Milo's.
+    ['Go out to the street: Photis is waiting for you', 'errandOver'],
     // trialNews: Avus has woken you with the news of the trial.
-    ['Go back to Avus’s and sleep', 'trialNews'],
+    ['Go home to Avus’s and get some sleep before the morning', 'trialNews'],
     ['Go to the Forum: Lucius is on trial at the Hilaria', 'hilaria'],
   ], { unlock: 'miloWelcome' }),
   Q(1, 's1_noctua', 'photis', 'Noctua', [

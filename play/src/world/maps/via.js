@@ -62,6 +62,27 @@ async function luciusProcession(api, world, npc) {
   api.toast({ icon: '🪔', text: 'Lucius has his lamp. Isis’s ship sails.' });
 }
 
+// 24 March: Photis waits outside Avus's door for the hair errand (capillus),
+// then tells you to fetch Lucius from dinner tonight and goes back to Milo's
+// under a fade.
+const errand = (s) => s.flags.errandDay && !s.flags.errandOver;
+
+async function photisErrand(api, world, npc) {
+  if (!world.state.flags.hairErrand) {
+    const r = await api.encounter('capillus', npc);
+    if (!r?.success) return;
+  }
+  await api.say([
+    L('Phōtis', 'Grātiās! Nunc ad Pamphilēn eō.', 'Thanks! Now I’m going to Pamphile.'),
+    L('Phōtis', 'Et hodiē vesperī Lūcius prope forum cum amīcīs est. Multum vīnum bibet! Tū eum domum dūc!', 'And this evening Lucius is at a dinner near the Forum with friends. He’ll drink a lot of wine! You bring him home!'),
+    N('Photis hurries back across the street to Milo’s house, the goat hair hidden in her fist.'),
+  ]);
+  await api.fade(() => {
+    api.flag('errandOver');
+    world.refreshNpcs();
+  });
+}
+
 async function lampSeller(api, world, npc) {
   const s = world.state;
   if (procession(s) && s.flags.needLamp && !s.flags.haveLamp) {
@@ -128,6 +149,8 @@ export default {
     { id: 'puer', char: 'puer', x: 24, y: 9, dir: 'down', name: 'Puer', wander: 3, lines: [
       L('Puer', 'Asinum habēs? Ego asinōs amō!', 'Do you have a donkey? I love donkeys!'),
     ], when: (s) => !s.flags.robbed },
+    // the hair errand (24 March)
+    { id: 'photis', char: 'photis', x: 12, y: 6, dir: 'left', name: 'Phōtis', when: errand, talk: (api, w, npc) => photisErrand(api, w, npc) },
     // the Isis procession (5 March)
     { id: 'lucius', char: 'lucius', x: 24, y: 7, dir: 'left', name: 'Lūcius', when: procession, talk: (api, w, npc) => luciusProcession(api, w, npc) },
     { id: 'lucernarius', char: 'lucernarius', x: 21, y: 5, dir: 'down', name: 'Mercātor', talk: (api, w, npc) => lampSeller(api, w, npc) },

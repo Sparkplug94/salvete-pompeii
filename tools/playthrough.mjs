@@ -361,9 +361,23 @@ if (PUSH) {
   await expectFlag('paidMiloDouble');
 }
 
-// s1_hilaria: sleep at Avus's, then the Forum
+// s1_hilaria: sleep at Avus's; on the 24th Photis's hair errand
 await walkTo(6, 9);
 await settle();
+await walkTo(11, 4);
+await settle();
+await sleepInBed();
+await expectFlag('errandDay');
+await walkTo(5, 9);
+await settle();
+await talk(12, 6); // Photis outside Avus's door
+await playEncounter('capillus', { wrongFirst: true });
+await expectFlag('hairErrand');
+await settle(); // she points you at tonight's dinner and goes back under a fade
+await expectFlag('errandOver');
+await snap('errand');
+
+// then sleep through to the Hilaria and the Forum
 await walkTo(11, 4);
 await settle();
 await sleepInBed();

@@ -10,7 +10,7 @@ export default {
   start: 'quid',
   reward: { flag: 'boughtBread', item: 'panis', toast: { icon: '🍞', text: 'Two loaves of Modestus’s bread.' } },
   outcomes: {
-    stoleLoaf: { flag: 'stoleLoaf', item: 'panis', infamia: 10, toast: { icon: '🏃', text: 'FŪR! Modestus shouts for the watch!' } },
+    stoleLoaf: { flag: 'stoleLoaf', item: 'panis', infamia: 10, toast: { icon: '🏃', text: 'FŪR! Modestus shouts for the watch! Infamia +10' } },
   },
   nodes: {
     quid: {

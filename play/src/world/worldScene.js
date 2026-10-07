@@ -411,6 +411,7 @@ export class WorldScene {
           this.state.flags.nightInCell = true;
           this.game.hud.refresh();
         });
+        this.game.bus.emit('toast', { icon: '🔒', text: 'A night in the cell. Infamia +5' });
         await api.say([{ text: 'Morning. Severus unlocks the cell, yawns, and sends you back up the main street. Modestus is still waiting for his four asses.' }]);
       }).then(gone);
       return;

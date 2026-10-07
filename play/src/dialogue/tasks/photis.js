@@ -63,7 +63,7 @@ export default {
       next: 'gratias',
     },
     gratias: {
-      say: ['Bene! Mīlō avārus est, sed ego nōn. Salvē in domō Milōnis!', 'Good! Milo is a miser, but I’m not. Welcome to Milo’s house!'],
+      say: ['Bene! Mīlō avārus est, sed ego nōn. Salvē! Intrā!', 'Good! Milo is a miser, but I’m not. Welcome! Come in!'],
       mood: 'happy',
       task: 'Thank her.',
       step: {

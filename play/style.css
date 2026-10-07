@@ -836,6 +836,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outl
 .enc-task { font-size: 14px; font-weight: 700; margin: 10px 2px 8px; color: var(--ink-soft); }
 .enc-task::before { content: "🎯 "; }
 .enc-task:empty { display: none; }
+.enc-narr { font-size: 14px; font-style: italic; margin: 10px 2px 0; color: var(--ink-soft); }
+.enc-narr:empty { display: none; }
 
 .enc-cmds { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 2px dashed var(--paper-3); }
 .enc-cmds button {
@@ -850,7 +852,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outl
 .enc-cmds button:hover { border-color: var(--ink); color: var(--ink); background: #fff; }
 .enc-cmds button[data-cmd="leave"] { margin-left: auto; }
 .enc.used-hint .enc-cmds button[data-cmd="hint"] { border-color: var(--gold-dk); }
-.is-result .enc-line, .is-result .enc-me, .is-result .enc-task, .is-result .enc-step, .is-result .enc-cmds { display: none; }
+.is-result .enc-line, .is-result .enc-me, .is-result .enc-narr, .is-result .enc-task, .is-result .enc-step, .is-result .enc-cmds { display: none; }
 
 /* steps */
 .step-choice { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }

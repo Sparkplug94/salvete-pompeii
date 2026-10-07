@@ -10,7 +10,11 @@ async function talk(api, world, npc) {
   const s = world.state;
   const f = s.flags;
   if (!f.metAvus) {
-    await api.encounter('avus', npc);
+    const r = await api.encounter('avus', npc);
+    if (r?.success) {
+      await api.say([L('Avus', 'Pānem nōn habeō. Ī ad Modestum, prope domum meam!', 'I have no bread. Go to Modestus, next door!')]);
+      api.flag('breadErrand');
+    }
     return;
   }
   if (f.robbed) {

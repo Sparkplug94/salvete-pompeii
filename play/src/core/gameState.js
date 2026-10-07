@@ -108,7 +108,7 @@ export const QUESTS = [
   ], { unlock: 'sawOwl' }),
   Q(1, 's1_panis', 'you', 'Pānis Modestī', [
     ['Buy two loaves at Modestus’s bakery (next to Avus’s house)', (s) => Boolean(s.flags.boughtBread || s.flags.paidForLoaves)],
-  ], { unlock: 'metAvus', optional: true }),
+  ], { unlock: 'breadErrand', optional: true }),
 ];
 
 export const LEVELS = [1];

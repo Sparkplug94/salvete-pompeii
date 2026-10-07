@@ -53,7 +53,7 @@ async function luciusProcession(api, world, npc) {
   }
   const r = await api.encounter('lucerna_dare', npc);
   if (!r?.success) return;
-  await api.say([L('Lūcius', 'Ad domum Milōnis eō. Venī posteā!', 'I’m going to Milo’s house. Come later!')]);
+  await api.say([L('Lūcius', 'Nunc nāvem sequor... posteā ad domum Milōnis redeō. Venī posteā!', 'Now I follow the ship… afterwards I’m going back to Milo’s house. Come later!')]);
   await api.say([N('Lucius lights his lamp from a priest’s torch and takes his place in the line. The priests lift Isis’s little ship onto their shoulders.')]);
   await api.card({ title: 'Nāvigium Īsidis', sub: 'The procession moves off toward the sea.' }, () => {
     api.flag('sawProcession');
@@ -82,6 +82,11 @@ async function miloDoor(api, world) {
     return;
   }
   if (!f.metMilo) {
+    if (!f.laterThatDay) {
+      await api.card({ title: 'Posteā', sub: '5 March · later that day' }, () => api.flag('laterThatDay'));
+    }
+    // 5: Milo opens the door himself; he doesn't appear from nowhere.
+    await api.say([N('You knock. The door opens a crack, and a thin man with a sour face blocks the doorway. This must be Milo.')]);
     const r = await api.encounter('milo_door', null);
     if (!r?.success && !r?.outcome) return;
     api.flag(r.outcome === 'pushedIn' ? 'pushedIn' : 'paidMilo');
@@ -113,12 +118,12 @@ export default {
     { text: 'O·V·F', x: 21, y: 2.5, w: 2.6, h: 0.5, color: '#a8332b', bg: '#efe6d2' },
   ],
   npcs: [
-    { id: 'aquaria', char: 'aquaria', x: 14, y: 5, dir: 'down', name: 'Vīcīna', talk: async (api, w, npc) => {
+    { id: 'aquaria', char: 'aquaria', x: 14, y: 5, dir: 'down', name: 'Fēmina', talk: async (api, w, npc) => {
       if (!w.state.flags.knowsAvus) {
         await api.encounter('via', npc);
         return;
       }
-      await api.say([L('Vīcīna', 'Aqua bona est! Ex monte venit.', 'The water is good! It comes from the mountains.')]);
+      await api.say([L('Fēmina', 'Aqua bona est! Ex monte venit.', 'The water is good! It comes from the mountains.')]);
     } },
     { id: 'puer', char: 'puer', x: 24, y: 9, dir: 'down', name: 'Puer', wander: 3, lines: [
       L('Puer', 'Asinum habēs? Ego asinōs amō!', 'Do you have a donkey? I love donkeys!'),

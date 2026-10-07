@@ -13,6 +13,7 @@ export default {
     crimen: {
       say: ['Iste homō trēs cīvēs necāvit! Quid dīcis?', 'That man killed three citizens! What do you say?'],
       mood: 'annoyed',
+      narrate: 'The aedile reads out the charge: last night Lucius came home to Milo’s very drunk, found three big men at the door in the dark, and stabbed all three with his sword.',
       task: 'Defend your friend.',
       step: {
         type: 'choice',
@@ -26,6 +27,7 @@ export default {
     },
     corpora: {
       say: ['Ecce corpora! Spectā!', 'Here are the bodies! Look!'],
+      narrate: 'You lift the sheet. Underneath lie three fat goatskin wineskins, each with a stab hole in its side, slowly leaking wine onto the paving.',
       task: 'Look at the “bodies”. What are they really?',
       step: {
         type: 'choice',
@@ -40,15 +42,16 @@ export default {
     statua: {
       say: ['Hahae! Hodiē Hilaria sunt, et tōta urbs rīdet. Lūcius statuam habēbit!', 'Ha! Today is the Hilaria, and the whole town is laughing. Lucius will get a statue!'],
       mood: 'happy',
-      task: 'Tell the crowd the good news: Lucius has a statue. (Statue = object.)',
+      task: 'Tell the crowd the good news: Lucius will have a statue. (Statue = object; “will have” = habēbit.)',
       step: {
         type: 'build',
-        target: ['Lūcius', 'statuam', 'habet'],
-        distractors: ['Lūcium', 'statua'],
+        target: ['Lūcius', 'statuam', 'habēbit'],
+        distractors: ['Lūcium', 'statua', 'habet'],
         order: 'free',
         punct: '!',
-        en: 'Lucius has a statue!',
+        en: 'Lucius will have a statue!',
         reacts: {
+          'habet': ['Habet? Nōndum! Mox habēbit!', 'Has? Not yet! Soon he will!'],
           'Lūcium': ['Statua Lūcium habet? Statuae nihil habent!', 'The statue has Lucius? Statues don’t have things!'],
           'statua': ['Quis statuam habet? Dīc clārē!', 'Who has the statue? Say it clearly!'],
         },

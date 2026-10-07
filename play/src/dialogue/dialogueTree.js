@@ -62,6 +62,8 @@ export function parseTask(def, lexicon) {
       mood: raw.mood ?? 'neutral',
       listen: Boolean(raw.listen),
       task: raw.task ?? '',
+      // narrate: English narration shown above the task (what you see happen)
+      narrate: raw.narrate ?? '',
       step,
       next: raw.next ?? 'end',
       words: stepWords(step, lexicon),

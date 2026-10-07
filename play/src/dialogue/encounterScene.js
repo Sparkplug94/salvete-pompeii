@@ -125,6 +125,7 @@ export class EncounterScene {
           <div class="enc-en"></div>
         </div>
         <div class="enc-me hidden"><span class="enc-me-tag">Tū</span><span class="enc-me-hz"></span><span class="enc-me-py py"></span></div>
+        <div class="enc-narr"></div>
         <div class="enc-task"></div>
         <div class="enc-step"></div>
         <div class="enc-cmds">
@@ -143,6 +144,7 @@ export class EncounterScene {
     this.$en = $('.enc-en');
     this.$speaker = $('.enc-speaker');
     this.$task = $('.enc-task');
+    this.$narr = $('.enc-narr');
     this.$step = $('.enc-step');
     this.$me = $('.enc-me');
     this.$patBar = $('.npc .bar i');
@@ -177,6 +179,8 @@ export class EncounterScene {
     this.setMood(node.mood, 0);
     this.$me.classList.add('hidden');
     this.sayLine(node.say);
+    this.$narr.textContent = node.narrate;
+    if (node.narrate) rec({ type: 'say', mode: 'encounter', speaker: null, name: null, text: node.narrate, en: null });
     this.$task.textContent = node.task;
     this.mountStep(node);
   }

@@ -3,6 +3,7 @@
 // with Haemus starts the feast (convivium); after it, everyone snores.
 
 import { L, N, rescue } from '../../story/stageTwo.js';
+import { anusTalk, psycheOpen } from '../../story/psyche.js'; // Psyche
 
 const W = 14;
 const asleep = (s) => s.flags.robbersAsleep;
@@ -32,9 +33,8 @@ export default {
     { id: 'latro1', char: 'latro', x: 4, y: 4, dir: 'right', name: 'Latrō', when: (s) => !s.flags.rescued, lines: snore },
     { id: 'latro2', char: 'latro', x: 8, y: 4, dir: 'left', name: 'Latrō', when: (s) => !s.flags.rescued, lines: [N('This one is asleep with a wine cup still balanced on his nose.')] },
     { id: 'latro3', char: 'latro', x: 7, y: 6, dir: 'up', name: 'Latrō', when: (s) => !s.flags.rescued, lines: snore },
-    { id: 'anus', char: 'anus', x: 2, y: 2, dir: 'down', name: 'Anus', when: (s) => !s.flags.rescued, lines: [
-      L('Anus', 'Fābulam tibi nārrābō, dē Psȳchē... sed nōn hodiē. Hodiē dormiō.', 'I’ll tell you a story, about Psyche… but not today. Today I’m sleeping.'),
-    ] },
+    // Psyche: she tells the story (story/psyche.js), and stays after the rescue until it is finished
+    { id: 'anus', char: 'anus', x: 2, y: 2, dir: 'down', name: 'Anus', when: (s) => !s.flags.rescued || psycheOpen(s.flags), talk: anusTalk },
     { id: 'charite', char: 'charite', x: 11, y: 3, dir: 'down', name: 'Charitē', when: (s) => !s.flags.rescued, talk: async (api, w) => {
       if (!asleep(w.state)) {
         await api.say([L('Charitē', 'Sst! Nōndum!', 'Shh! Not yet!')]);

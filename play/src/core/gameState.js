@@ -162,6 +162,12 @@ export const QUESTS = [
   Q(2, 's2_fullonica', 'you', 'Pecūnia nōn olet', [
     ['A fuller’s apprentice by the side street to the Vesuvius Gate is hiring', 'earnedFullery'],
   ], { unlock: 'stage2', optional: true }),
+  // Psyche (optional): the robbers' housekeeper's story (story/psyche.js). It
+  // opens once she has told it, and so named the tasks.
+  Q(2, 's2_psyche', 'you', 'Psȳchē', [
+    ['Sort the robbers’ grain heap for the old housekeeper in the cave, as Psyche did', 'psycheGrana'],
+    ['Hear how Psyche got the golden wool (the old housekeeper in the cave)', 'psycheLana'],
+  ], { unlock: 'psycheStory', optional: true }),
 ];
 
 export const LEVELS = [1, 2];

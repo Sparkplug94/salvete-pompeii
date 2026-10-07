@@ -52,6 +52,17 @@ for (const t of Object.values(TASKS)) {
     for (const f of [...(s.target ?? []), ...(s.distractors ?? [])]) check(at, f);
     for (const r of [s.react, ...Object.values(s.reacts ?? {})]) if (r) check(at, la(r));
     if (s.type === 'choice' && !(s.options ?? []).some((o) => o.correct)) problems.push(`${at}: no correct option`);
+    // Psyche: the sort step (dialogue/sortStep.js)
+    if (s.type === 'sort') {
+      for (const g of s.groups ?? []) if (!ids.has(g.word)) problems.push(`${at}: sort group "${g.id}" has unknown word "${g.word}"`);
+      if (!s.items?.length) problems.push(`${at}: sort step with no items`);
+      for (const it of s.items ?? []) {
+        if (!(s.groups ?? []).some((g) => g.id === it.group)) problems.push(`${at}: sort item "${it.id}" has no group "${it.group}"`);
+        if (!it.react && !s.reacts?.[it.id] && !s.react) problems.push(`${at}: sort item "${it.id}" has no reaction for a wrong drop`);
+        if (it.react) check(at, la(it.react));
+      }
+      if (s.timer?.react) check(at, la(s.timer.react));
+    }
     if (s.type === 'write') {
       for (const q of s.accept.flat()) for (const w of [q.w].flat()) if (!ids.has(w)) problems.push(`${at}: unknown word id "${w}"`);
       check(at, s.model);
@@ -79,6 +90,11 @@ for (const f of files) {
 {
   const text = await readFile(new URL('story/stageTwo.js', src), 'utf8');
   for (const m of text.matchAll(/L\(\s*'[^']*',\s*'((?:[^'\\]|\\.)*)'/g)) check('story/stageTwo.js', m[1]);
+}
+// Psyche: the housekeeper's story scenes (same L() lines).
+{
+  const text = await readFile(new URL('story/psyche.js', src), 'utf8');
+  for (const m of text.matchAll(/L\(\s*'[^']*',\s*'((?:[^'\\]|\\.)*)'/g)) check('story/psyche.js', m[1]);
 }
 
 for (const [w, at] of unknown) problems.push(`unknown word "${w}" (${at})`);

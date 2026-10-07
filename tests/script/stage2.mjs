@@ -275,6 +275,52 @@ const quests = [
 // The lookout's encounter reports its sprite id (task npc 'latro'); on the map he is 'custos'.
 const aliases = { custos: 'latro' };
 
+// ------------------------------------------------------------ Psyche (optional)
+// The robbers' old housekeeper and the story of Cupid and Psyche (design doc
+// §III "Psyche's tasks"; story/psyche.js). Branch 'psyche': after the feast,
+// before you wake Charite, talk to the old woman. She tells Charite (and you)
+// the story while the robbers cry in their sleep, then you do Venus's first
+// two tasks on the spot: the robbers' grain heap (the sort step) and the
+// reed's advice about the golden wool (listening). Tasks three and four
+// (Lake Avernus, Proserpina's box) need travel: she'll tell them "aliās".
+// `--psyche` plays the normal run plus this chain. (If you rescue Charite
+// halfway, the old woman waits in the empty cave until the story is done; no
+// playthrough takes that path.)
+branches.psyche = ['lose', 'vitis', 'psyche'];
+const PSYCHE_BEATS = [
+  // She doesn't drink wine, so she is awake. "Nōlī flēre!" to Charite (who isn't crying); Venus is jealous, Cupid falls for Psyche, the lamp, the oil, Venus's four tasks (grain, golden wool, and two more), and a real heap of stolen grain in the corner.
+  {
+    id: 'psyche.story', title: 'Psȳchē', where: 'spelunca', after: ['cave.feast'], encounter: 'psyche',
+    speaker: 'anus', present: [...ROBBERS, 'charite', 'donkey', 'tlepolemus'], learns: ['psyche_story', 'venus_tasks', 'golden_wool', 'grain_heap'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['psycheStory'], branch: 'psyche',
+  },
+  // Venus (the old woman): "Ante noctem sēparā!" "Formīcae, iuvāte mē!"; the ants sort a few handfuls; you sort the rest before dark; "Hoc nōn tuum opus est!"
+  {
+    id: 'psyche.grana', title: 'Grāna', where: 'spelunca', after: ['psyche.story'], encounter: 'psyche_grana',
+    speaker: 'anus', present: [...ROBBERS, 'charite', 'donkey', 'tlepolemus'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['psycheGrana'], branch: 'psyche',
+  },
+  // The reed's whisper (listen only): wait for noon, take the wool from the bushes, don't look at the sheep. Then "Aliās tibi nārrābō": the Styx and Proserpina's box another time.
+  {
+    id: 'psyche.lana', title: 'Lāna aurea', where: 'spelunca', after: ['psyche.grana'], encounter: 'psyche_lana',
+    speaker: 'anus', present: [...ROBBERS, 'charite', 'donkey', 'tlepolemus'], learns: ['psyche_to_be_continued'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['psycheLana'], branch: 'psyche',
+  },
+  // The robber chief sobs in his sleep ("Misera Psȳchē!"); the old woman gives you two sesterces from the loot (and Fāma).
+  {
+    id: 'psyche.tears', title: 'Misera Psȳchē!', where: 'spelunca', after: ['psyche.lana'], line: 'Misera Psȳchē',
+    speaker: 'latroDux', present: [...ROBBERS, 'charite', 'donkey', 'tlepolemus'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: [], branch: 'psyche',
+  },
+];
+beats.splice(beats.findIndex((b) => b.id === 'cave.rescue'), 0, ...PSYCHE_BEATS);
+quests.push(
+  // s2_psyche (optional; opens when the old woman has told the story, which names the tasks)
+  { id: 's2_psyche', step: 0, text: 'Sort the robbers’ grain heap for the old housekeeper in the cave, as Psyche did', showAfter: 'psyche.story', requires: ['venus_tasks', 'grain_heap'] },
+  { id: 's2_psyche', step: 1, text: 'Hear how Psyche got the golden wool (the old housekeeper in the cave)', showAfter: 'psyche.story', requires: ['golden_wool'] },
+);
+const psycheNote = ' **psyche** = the old housekeeper’s story of Cupid and Psyche and its first two tasks, in the cave after the feast (`--psyche`: the normal run plus this chain).';
+
 const branchNotes = '**lose** / **win** = the auction (with 25 sesterces you outbid the priests, and they take Lucius back with the goat miracle). **earlyFullery** = a day at the fullery before the auction (what pays for the win). **vitis** / **fullery** = the forty sesterces for the mill, from Avus’s vine stick or more days at the fullery. The default and `--steal` playthroughs take lose + vitis; `--rich` takes earlyFullery + win + fullery.';
 
-export default { stage: 2, branches, branchNotes, aliases, beats, quests };
+export default { stage: 2, branches, branchNotes: branchNotes + psycheNote, aliases, beats, quests };

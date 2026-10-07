@@ -4,6 +4,7 @@
 
 import { createGrid } from './mapBuilder.js';
 import { L, N } from '../../story/stageTwo.js';
+import { psycheOpen } from '../../story/psyche.js'; // Psyche
 
 const W = 30;
 export const CAVES = { robbers: 4, bear: 14, goats: 25 };
@@ -67,6 +68,10 @@ async function lookoutTalk(api, world, npc) {
 async function caveMouth(api, world) {
   const f = world.state.flags;
   if (f.robbersAsleep && !f.rescued) {
+    await api.warp({ to: 'spelunca', tx: 6, ty: 8, dir: 'up', style: 'fade' });
+    return;
+  }
+  if (f.rescued && psycheOpen(f)) { // Psyche: the old woman's story isn't finished
     await api.warp({ to: 'spelunca', tx: 6, ty: 8, dir: 'up', style: 'fade' });
     return;
   }

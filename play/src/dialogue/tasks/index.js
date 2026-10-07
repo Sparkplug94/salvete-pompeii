@@ -30,11 +30,16 @@ import hortulanus from './hortulanus.js';
 import tiro from './tiro.js';
 import vitis from './vitis.js';
 import vespasianus from './vespasianus.js';
+// Psyche (optional, s2_psyche)
+import psyche from './psyche.js';
+import psycheGrana from './psycheGrana.js';
+import psycheLana from './psycheLana.js';
 
 export const TASKS = Object.fromEntries(
   [salve, via, avus, lucerna, lucernaEmere, lucernaDare, miloDoor, iudicium, noctua, asinus, pistrinum, excusatio, photis, pistrinumSolvere, capillus,
     spartacus, haemus, tiro, caupona, convivium, nuptiae, auctio, auctioDives, miraculum, oraculum, vestalia, fullonica, fullonicaIterum, vitis,
-    praeco, vespasianus, hortulanus].map((t) => [t.id, t]),
+    praeco, vespasianus, hortulanus,
+    psyche, psycheGrana, psycheLana].map((t) => [t.id, t]),
 );
 
 export const TASK_LABELS = {
@@ -70,6 +75,10 @@ export const TASK_LABELS = {
   tiro: '🗡️ A new robber',
   vitis: '🌿 Avus’s vine stick',
   vespasianus: '🏛️ Vespasian’s last joke',
+  // Psyche
+  psyche: '🦋 Cupid and Psyche',
+  psyche_grana: '🐜 Psyche’s grain',
+  psyche_lana: '🐑 The golden wool',
 };
 
 // Advanced mode (settings.advanced, “Prōvectus”): a node's `adv` block

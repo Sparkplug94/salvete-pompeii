@@ -1,4 +1,4 @@
-DESIGN DOCUMENT · DRAFT 2.2 · 6 OCTOBER 2026 · WORKING TITLE
+DESIGN DOCUMENT · DRAFT 2.3 · 6 OCTOBER 2026 · WORKING TITLE
 Salvēte · Pompēiī
 A pixel-art Latin adventure in Pompeii, from March to October AD 79. It runs on the engine and learning loop of Nǐ Hǎo, Shanghai, and its plot comes from Apuleius's comic novel, The Golden Ass.
 LVCIVM · ASINVM · O · V · F
@@ -108,7 +108,7 @@ Plīnius Maior
 Admiral of the fleet at Misenum, author of the Natural History, 56 years old.
 The Professor Oak role. Gives you a notebook and wants every fact you find. Has books read to him at dinner and thinks walking wastes time.
 None
-Supporting cast. Names come from the novel where they fit. Milō is Lucius's host, a moneylender who charges guests for lamp oil. Pamphilē is his wife, a witch from Thessaly who is an owl by night. Sextus is a fuller's apprentice who wants to be a soldier. Plīnius Minor is Pliny's 17-year-old nephew, who would rather read Livy. Pūblius and Rectīna belong to the poet's side line. Thrasō is a boastful marine, named after Terence's braggart soldier. Charitē and Tlēpolemus are a kidnapped bride and her fiancé. The rest are the robbers and their old housekeeper; Philēbus and the begging priests of the Syrian goddess; a baker; a Greek gardener; two brothers who cook for the rich Thiasus; Mithrās, the priest of Isis; and Gāvius, the harbour master, who counts boats and cannot work out why there are so many.
+Supporting cast. Names come from the novel where they fit. Milō is Lucius's host, a moneylender who charges guests for lamp oil. Pamphilē is his wife, a witch from Thessaly who is an owl by night. Pullus is a fuller's apprentice who wants to be a soldier. Plīnius Minor is Pliny's 17-year-old nephew, who would rather read Livy. Pūblius and Rectīna belong to the poet's side line. Thrasō is a boastful marine, named after Terence's braggart soldier. Charitē and Tlēpolemus are a kidnapped bride and her fiancé. The rest are the robbers and their old housekeeper; Philēbus and the begging priests of the Syrian goddess; a baker; a Greek gardener; two brothers who cook for the rich Thiasus; Mithrās, the priest of Isis; and Gāvius, the harbour master, who counts boats and cannot work out why there are so many.
 Stages at a glance
 STAGE
 WHEN
@@ -228,10 +228,10 @@ Lucius
 Hortulānus
 	•	Bring the money to the mill
 	•	Find out Lucius was sold to a Greek gardener who speaks no Latin
-Optional. The fullery with Sextus (s2_fullonica): collect urine pots for the fullers. Vespasian's tax on urine is the story behind pecūnia nōn olet, and the pay is one way to raise the money for the mill. Psyche's four tasks, told by the robbers' housekeeper (section III). Photis's freedom fund. The baths, where your tunic is stolen. Reading the painted notice for the games. Celadus the gladiator. Publius's sparrow and his dinner. Latin. Familia Romana IX–XVI (Pāstor et ovēs to Tempestās): the other declensions, infinitives, first- and second-person verbs, dates by Kalends and Ides, directions, telling the time.
+Optional. The fullery with Pullus (s2_fullonica): collect urine pots for the fullers. Vespasian's tax on urine is the story behind pecūnia nōn olet, and the pay is one way to raise the money for the mill. Psyche's four tasks, told by the robbers' housekeeper (section III). Photis's freedom fund. The baths, where your tunic is stolen. Reading the painted notice for the games. Celadus the gladiator. Publius's sparrow and his dinner. Latin. Familia Romana IX–XVI (Pāstor et ovēs to Tempestās): the other declensions, infinitives, first- and second-person verbs, dates by Kalends and Ides, directions, telling the time.
 III · Autumnus
 SEPTEMBER–OCTOBER AD 79 · GRADUS III
-A marine from the fleet asks the gardener a question in Latin. The gardener does not answer, so the marine starts beating him and takes the donkey. This scene is in the novel, and the game makes it a translation test. To get into the base at Misenum, you and Sextus enlist. Pliny, the admiral, notices a recruit who knows things and hands you a notebook. You win Lucius back from the marine in single combat, but the marine has already sold him to the cooks of a rich man, Thiasus, in Pompeii. Lucius eats their pastries and becomes famous as the donkey who dines at table. Thiasus books him for a show at the amphitheatre on 25 October. Meanwhile the wells run dry and the ground shakes. The only roses in autumn grow at Paestum, where they bloom twice a year. And the priest of Isis will not bless them for free. Dō ut dēs, “I give so that you give”, was the old Roman rule for dealing with gods, and Mithras wants boats.
+A marine from the fleet asks the gardener a question in Latin. The gardener does not answer, so the marine starts beating him and takes the donkey. This scene is in the novel, and the game makes it a translation test. To get into the base at Misenum, you and Pullus enlist. Pliny, the admiral, notices a recruit who knows things and hands you a notebook. You win Lucius back from the marine in single combat, but the marine has already sold him to the cooks of a rich man, Thiasus, in Pompeii. Lucius eats their pastries and becomes famous as the donkey who dines at table. Thiasus books him for a show at the amphitheatre on 25 October. Meanwhile the wells run dry and the ground shakes. The only roses in autumn grow at Paestum, where they bloom twice a year. And the priest of Isis will not bless them for free. Dō ut dēs, “I give so that you give”, was the old Roman rule for dealing with gods, and Mithras wants boats.
 QUEST
 WITH
 TITLE
@@ -242,14 +242,14 @@ Mīles
 	•	Translate for the gardener, or don't
 	•	The marine takes Lucius to Misenum
 s3_sacramentum
-Sextus
+Pullus
 Sacrāmentum
-	•	Enlist with Sextus in the fleet, which takes non-citizens for 26 years and makes them citizens at the end
+	•	Enlist with Pullus in the fleet, which takes non-citizens for 26 years and makes them citizens at the end
 	•	Pass the medical
 	•	Hand over Avus's letter
 	•	Swear the oath
 s3_exercitatio
-Sextus
+Pullus
 Exercitātiō
 	•	Drill to Latin commands
 	•	Throw the pilum
@@ -265,7 +265,7 @@ Lucius
 Certāmen singulāre
 	•	Challenge Thraso for the donkey
 	•	Win the duel
-	•	Sextus claims the spolia opīma. Pliny explains that only three Romans ever earned them, and none of them won a donkey
+	•	Pullus claims the spolia opīma. Pliny explains that only three Romans ever earned them, and none of them won a donkey
 s3_coqui
 Lucius
 Coquī
@@ -371,8 +371,8 @@ III–IV
 4, Phasēlus ille
 Catullus's poem about a little boat that boasts it was the fastest ship afloat. You help Publius hire every pleasure boat on the Bay for a serenade under her villa on the evening of 24 October.
 Numbers, subjunctive
-Sextus and the fleet
-Sextus has the energy of Pullo in Rome. His motto is Fortēs fortūna iuvat, which he shouts at every drill. He wants the spolia opīma, the spoils a Roman commander earns by killing the enemy commander himself; only Romulus, Cossus and Marcellus ever did it. He enlists with you in Stage III and fights beside you as a follower. He also bets the Nucerians a boat race on the Sarno, and the two of you “borrow” two warships from Misenum to win it. His friend Brinno, a Batavian marine, is the “barbarian” of the single-combat quest, and is much nicer than Sextus expected.
+Pullus and the fleet
+Pullus is named for Pullo in Rome, and has his energy. His motto is Fortēs fortūna iuvat, which he shouts at every drill. He wants the spolia opīma, the spoils a Roman commander earns by killing the enemy commander himself; only Romulus, Cossus and Marcellus ever did it. He enlists with you in Stage III and fights beside you as a follower. He also bets the Nucerians a boat race on the Sarno, and the two of you “borrow” two warships from Misenum to win it. His friend Brinno, a Batavian marine, is the “barbarian” of the single-combat quest, and is much nicer than Pullus expected.
 Photis's freedom
 Photis is saving her pecūlium, the money an enslaved person may hold, to buy her freedom from Milo. Small jobs add to it. Milo raises the price every stage. In Stage IV he frees her with a shout as he runs: Lībera estō!
 Mārcus philosophus: a Familia Romana reunion INVENTED
@@ -424,7 +424,7 @@ III
 Disputātiō
 A rehearsal lecture at the Great Palaestra. Townspeople heckle. Sextus feeds Marcus his lines from behind a column, Cyrano-style, while you keep the hecklers busy. Marcus is a triumph. Sextus is asked to fetch the wine.
 Indirect statement and questions; a command step for the prompts
-Running jokes. The game already has a Sextus, the fuller's apprentice who enlists with you, so two Sextuses keep being confused, and neither gets credit for anything. Marcus fails to recognize Medus, the man who stole from his father, in every scene, however obvious the clues. Payoffs. Medus's ship is in the harbour on 24 October, waiting to take Marcus to Rome (section IX). Sextus gets an end card (Pyrrhōnēa, Ēventa above). True notes. Vespasian expelled philosophers from Rome (Suetonius, Vespasian 13; Dio 66.13) and founded the first salaried chairs of rhetoric (Suetonius, Vespasian 18). Alexandrian merchant ships put in at Puteoli (Seneca, Letters 77). Familia Romana is still in copyright, so the characters are a fond nod in new Latin: no quoting Ørberg's text.
+Running jokes. Sextus never gets credit for anything. Marcus fails to recognize Medus, the man who stole from his father, in every scene, however obvious the clues. Payoffs. Medus's ship is in the harbour on 24 October, waiting to take Marcus to Rome (section IX). Sextus gets an end card (Pyrrhōnēa, Ēventa above). True notes. Vespasian expelled philosophers from Rome (Suetonius, Vespasian 13; Dio 66.13) and founded the first salaried chairs of rhetoric (Suetonius, Vespasian 18). Alexandrian merchant ships put in at Puteoli (Seneca, Letters 77). Familia Romana is still in copyright, so the characters are a fond nod in new Latin: no quoting Ørberg's text.
 Psyche's tasks
 In Stage II the robbers' old housekeeper tells Charite the story of Cupid and Psyche. Each of Venus's four tasks becomes a short side quest.
 	•	The grain. Sort a mixed heap of wheat, barley, millet, poppy seed, chickpeas, lentils and beans before dark. The ants help if you ask the right way. A sorting step that teaches the words.
@@ -443,7 +443,7 @@ Plīniānus
 You tell 17-year-old Pliny to write everything down someday.
 His two letters to Tacitus (Letters 6.16 and 6.20). Volcanologists still call this kind of eruption “Plinian”.
 Fortēs fortūna iuvat
-Sextus shouts his motto at drill while the admiral is watching.
+Pullus shouts his motto at drill while the admiral is watching.
 Pliny says it to his helmsman off Stabiae (Letters 6.16.11). The proverb is older; Terence has it in the Phormio.
 Epigramma
 You tell a broke poet from Bilbilis in Spain that his poems are too long and should end on a joke.
@@ -533,7 +533,7 @@ How it works
 	•	Chases. The aedile's men spot you the way Pokémon trainers do, with a “!”, and follow. You can hide in crowds, baths and temples, or touch the emperor's statue for a short sanctuary. If they catch you, you start an Excūsātiō encounter and talk your way out. Fail it, and you pay a fine or spend a night in the cell by the Forum.
 	•	Memory. People remember. The baker greets a known loaf thief differently for the rest of the stage.
 	•	No permanent failure. Every consequence is funny and can be undone.
-	•	Some bad ideas pay off. The two warships you “borrow” for Sextus's boat race are still in the harbour on 24 October.
+	•	Some bad ideas pay off. The two warships you “borrow” for Pullus's boat race are still in the harbour on 24 October.
 BAD IDEA
 LATIN YOU MUST GET RIGHT
 WHAT HAPPENS
@@ -555,7 +555,7 @@ The usher drags you out in the middle of the play.
 Wear a magistrate's purple-bordered toga
 Colours and clothes
 People bow, until a real magistrate fines you. You are not even a citizen.
-Borrow two warships for Sextus's boat race
+Borrow two warships for Pullus's boat race
 Hās nāvēs mūtuās sūmimus!
 Marines chase you around the harbour at Misenum. You keep the ships, and they matter later.
 Paint a joke election notice
@@ -767,7 +767,7 @@ The basilica and its graffiti; the Temple of Apollo; the Temple of Jupiter, stil
 The Hilaria trial, the auction, the news
 The main street
 Shops, the fullery, taverns, election notices
-Sextus, Hedone, Asellina
+Pullus, Hedone, Asellina
 Stabian Baths and the Holconius crossroads
 Baths; the lane of the lupanar
 The stolen tunic; the lupanar
@@ -975,8 +975,8 @@ Scaurus
 You wrote the contracts that book every fishing boat for Scaurus's great mackerel run.
 20 fishing boats
 Rēgāta
-Sextus, mischief
-Sextus bet the Nucerians a boat race on the Sarno, and you “borrowed” two warships from Misenum for it.
+Pullus, mischief
+Pullus bet the Nucerians a boat race on the Sarno, and you “borrowed” two warships from Misenum for it.
 2 warships
 Spectātōrēs
 Thiasus
@@ -1109,7 +1109,7 @@ metro/*: real station sequences for six lines and the Maglev, routes with transf
 Roads and sea lanes, carts and boats, fares in asses. The wrong boat goes to Capri.
 Followers
 world/companion.js: who follows you is worked out from flags.
-Same: Lucius as a donkey and as a man, Photis, Avus, Sextus.
+Same: Lucius as a donkey and as a man, Photis, Avus, Pullus.
 Pets
 story/cats.js: food, happiness and health over play time.
 The donkey (section VIII).
@@ -1312,7 +1312,7 @@ Answered since Draft 1: code reuse is fine, the grammar follows Familia Romana, 
 	•	Vulgarity. Is “a bit vulgar” right as the default, with explicit graffiti behind Vulgāria and a clean Schola setting?
 	•	Title. Keep Salvēte, Pompēiī, which is plural because Pompeii is a plural noun? Other options: Asinus Pompēiānus, or simply Ō!
 	•	Date. 24 October or 24 August?
-	•	Mārcus philosophus. Can Iulius's children plausibly be adults in AD 79, or do we just say “years later” and not count? And the two Sextuses: keep the confusion as a joke, or rename one?
+	•	Mārcus philosophus. Can Iulius's children plausibly be adults in AD 79, or do we just say “years later” and not count?
 	•	Citizenship. The player is a non-citizen, which makes the fleet plot work. Should the epilogue skip ahead to AD 105 for the citizenship diploma?
 ·
 Sources

@@ -1,5 +1,5 @@
 // npm run story-check: serve the game on a free port, run the playthrough
-// (normal, then --steal), check both transcripts against the beat script
+// (normal, then --steal, then --push), check both transcripts against the beat script
 // (tests/script/stage1.mjs, else the fixture), print a summary and stop the
 // server. Exits 1 if a playthrough or a story check fails.
 //
@@ -47,9 +47,9 @@ try {
     await new Promise((r) => setTimeout(r, 100));
   }
   const script = (await import(pathToFileURL(`${ROOT}${scriptFile}`).href)).default;
-  for (const branch of ['normal', 'steal']) {
+  for (const branch of ['normal', 'steal', 'push']) {
     console.log(`\n=== playthrough · ${branch} ===`);
-    const code = await run(['tools/playthrough.mjs', url, ...(branch === 'steal' ? ['--steal'] : [])]);
+    const code = await run(['tools/playthrough.mjs', url, ...(branch === 'normal' ? [] : [`--${branch}`])]);
     const file = `${ROOT}tools/out/transcript-${branch}.json`;
     if (!existsSync(file)) {
       bad = true;

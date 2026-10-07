@@ -272,9 +272,124 @@ const quests = [
   { id: 's2_fullonica', step: 0, text: 'A fuller’s apprentice by the side street to the Vesuvius Gate is hiring', showAfter: 'start.card', requires: [] },
 ];
 
+// ---- side quests: the Gradus II town side quests (story/sideQuests.js).
+// Optional, so on branch 'side' only; the --side playthrough plays them as
+// one leg after the Stage II complete screen (Stage I is checked as normal).
+// In real play they can come any time after `after`: the bronze pot's notice
+// goes up only once Sabinus has named his price.
+branches.side = ['lose', 'vitis', 'side'];
+const SIDE = 'side';
+beats.push(
+  // Felix's notice (real, CIL IV 64, in its own spelling and a standard reading): a bronze pot gone, 65 sesterces.
+  {
+    id: 'side.urna.notice', title: 'Urna aēnea: the notice', where: 'via', after: ['vestalia.price'], line: 'URNA AENIA PEREIT',
+    speaker: null, present: ['tabernarius'], learns: ['pot_missing'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqUrnaRead'], branch: SIDE,
+  },
+  // Felix: the thief ran off to the harbour, and he can't leave the shop.
+  {
+    id: 'side.urna.felix', title: 'Felix', where: 'via', after: ['side.urna.notice'], line: 'Fūr ad portum fūgit',
+    speaker: 'tabernarius', present: ['tabernarius'], learns: ['pot_at_harbour'],
+    appear: [], leave: [], transition: 'none', date: null, flags: [], branch: SIDE,
+  },
+  // By the boats: FELICIS on the handle. You take it (it goes, with a line).
+  {
+    id: 'side.urna.find', title: 'The pot by the boats', where: 'portus', after: ['side.urna.felix'],
+    speaker: null, present: ['urna'], learns: ['pot_found'],
+    appear: [], leave: ['urna'], transition: 'none', date: null, flags: ['sqUrnaFound'], branch: SIDE,
+  },
+  // Scaurus's shop on the quay: ask for the flower of mackerel garum, read the real label (genitive), pay twelve asses.
+  {
+    id: 'side.garum', title: 'Flōs garī', where: 'portus', after: ['start.card'], encounter: 'garum',
+    speaker: 'institor', present: ['institor'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqGarumDone'], branch: SIDE,
+  },
+  // Back to Felix: invēnī, FELICIS (genitive), he "remembers" fifteen and you correct him; 65 sesterces.
+  {
+    id: 'side.urna.return', title: 'Urna aēnea', where: 'via', after: ['side.urna.find'], encounter: 'urna',
+    speaker: 'tabernarius', present: ['tabernarius'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqUrnaDone'], branch: SIDE,
+  },
+  // Successus the weaver, across from the snack bar: he loves Iris; take her “Successus tē amat”.
+  {
+    id: 'side.successus', title: 'Successus textor', where: 'via', after: ['start.card'], encounter: 'successus',
+    speaker: 'successus', present: ['successus', 'iris', 'severus'], learns: ['successus_loves_iris'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqSuccessusMet'], branch: SIDE,
+  },
+  // Iris: “Illum nōn cūrō.” She loves nobody, and Severus, the aedile's man, stares at her and writes on the walls.
+  {
+    id: 'side.iris', title: 'Īris', where: 'via', after: ['side.successus'], encounter: 'iris',
+    speaker: 'iris', present: ['iris', 'severus', 'successus'], learns: ['iris_answer', 'severus_writes'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqIrisAnswered'], branch: SIDE,
+  },
+  // Successus gets the answer, reads the rival's graffito (real, CIL IV 8259), names Severus, and scratches his reply (8258).
+  {
+    id: 'side.successus.answer', title: 'Scrībit rīvālis', where: 'via', after: ['side.iris'], encounter: 'successus_responsum',
+    speaker: 'successus', present: ['successus', 'iris', 'severus'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqSuccessusDone'], branch: SIDE,
+  },
+  // Severus, off duty by the snack bar: “That weaver can't even spell!”
+  {
+    id: 'side.severus', title: 'Sevērus', where: 'via', after: ['side.successus.answer'], line: 'textor litterās nescit',
+    speaker: 'severus', present: ['severus'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: [], branch: SIDE,
+  },
+  // The Stabian Baths (a door on the main street's south side): the exercise yard, the sundial, the changing room.
+  {
+    id: 'side.thermae', title: 'The Stabian Baths', where: 'thermae', after: ['start.card'],
+    speaker: null, present: ['capsarius', 'furBalnearius', 'horarius'], learns: [],
+    appear: [], leave: [], transition: 'fade', date: null, flags: ['sqThermaeIntro'], branch: SIDE,
+  },
+  // You bathe (a fade); your niche is empty. The attendant: a big man in the exercise yard is wearing a small tunic.
+  {
+    id: 'side.tunica.stolen', title: 'Tunica mea abest!', where: 'thermae', after: ['side.thermae'], encounter: 'capsarius',
+    speaker: 'capsarius', present: ['capsarius', 'furBalnearius'], learns: ['tunic_thief'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqTunicaStolen'], branch: SIDE,
+  },
+  // “Redde tunicam meam!” It's far too small for him; he hands it over and slinks off (under the encounter's fade).
+  {
+    id: 'side.tunica.back', title: 'Fūr balneārius', where: 'thermae', after: ['side.tunica.stolen'], encounter: 'fur_balnearius',
+    speaker: 'furBalnearius', present: ['furBalnearius'], learns: [],
+    appear: [], leave: ['furBalnearius'], transition: 'none', date: null, flags: ['sqTunicaBack'], branch: SIDE,
+  },
+  // The slave who calls the hours: hōra sexta, twelve hours a day and a night, long summer hours.
+  {
+    id: 'side.hora', title: 'Quota hōra est?', where: 'thermae', after: ['side.thermae'], encounter: 'horarius',
+    speaker: 'horarius', present: ['horarius'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqHoraDone'], branch: SIDE,
+  },
+  // The rental notice on a board in the Forum (real, CIL IV 138): renters, see Primus.
+  {
+    id: 'side.primus.notice', title: 'Cēnācula: the notice', where: 'forum', after: ['start.card'], line: 'INSVLA ARRIANA POLLIANA',
+    speaker: null, present: ['primus'], learns: ['primus_lets_rooms'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqPrimusRead'], branch: SIDE,
+  },
+  // Primus: a flat from the Kalends of July, a thousand sesterces a year; he is saving for his freedom. “Fēlīciter, Prīme!”
+  {
+    id: 'side.primus', title: 'Insula Arriāna Polliāna', where: 'forum', after: ['side.primus.notice'], encounter: 'primus',
+    speaker: 'primus', present: ['primus'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqPrimusDone'], branch: SIDE,
+  },
+);
+quests.push(
+  { id: 'sq_urna', step: 0, text: 'A new notice is painted on the shop next to Avus’s house', showAfter: 'vestalia.price', requires: [] },
+  { id: 'sq_urna', step: 1, text: 'Find the bronze pot from the notice (ask at the shop)', showAfter: 'side.urna.notice', requires: ['pot_missing'] },
+  { id: 'sq_urna', step: 2, text: 'Take the pot back to the shop', showAfter: 'side.urna.find', requires: ['pot_found'] },
+  { id: 'sq_primus', step: 0, text: 'A board in the Forum has a notice of rooms to let', showAfter: 'start.card', requires: [] },
+  { id: 'sq_primus', step: 1, text: 'Find Primus, the slave named on the notice, and ask about a flat', showAfter: 'side.primus.notice', requires: ['primus_lets_rooms'] },
+  { id: 'sq_successus', step: 0, text: 'A weaver at the east end of the main street is sighing', showAfter: 'start.card', requires: [] },
+  { id: 'sq_successus', step: 1, text: 'Take Successus’s message to Iris at the snack bar', showAfter: 'side.successus', requires: ['successus_loves_iris'] },
+  { id: 'sq_successus', step: 2, text: 'Bring Iris’s answer back to Successus', showAfter: 'side.iris', requires: ['iris_answer'] },
+  { id: 'sq_tunica', step: 0, text: 'Have a bath at the Stabian Baths (main street, south side): the attendant is in the changing room', showAfter: 'start.card', requires: [] },
+  { id: 'sq_tunica', step: 1, text: 'Get your tunic back from the big man in the exercise yard', showAfter: 'side.tunica.stolen', requires: ['tunic_thief'] },
+  { id: 'sq_hora', step: 0, text: 'A slave calls the hours by the sundial in the Stabian Baths', showAfter: 'start.card', requires: [] },
+  { id: 'sq_garum', step: 0, text: 'Buy the finest garum at Scaurus’s shop, on the quay below the Sea Gate', showAfter: 'start.card', requires: [] },
+);
+// ---- end side quests
+
 // The lookout's encounter reports its sprite id (task npc 'latro'); on the map he is 'custos'.
 const aliases = { custos: 'latro' };
 
-const branchNotes = '**lose** / **win** = the auction (with 25 sesterces you outbid the priests, and they take Lucius back with the goat miracle). **earlyFullery** = a day at the fullery before the auction (what pays for the win). **vitis** / **fullery** = the forty sesterces for the mill, from Avus’s vine stick or more days at the fullery. The default and `--steal` playthroughs take lose + vitis; `--rich` takes earlyFullery + win + fullery.';
+const branchNotes = '**lose** / **win** = the auction (with 25 sesterces you outbid the priests, and they take Lucius back with the goat miracle). **earlyFullery** = a day at the fullery before the auction (what pays for the win). **vitis** / **fullery** = the forty sesterces for the mill, from Avus’s vine stick or more days at the fullery. The default and `--steal` playthroughs take lose + vitis; `--rich` takes earlyFullery + win + fullery. **side** = the optional town side quests (`--side`: the default run, then the side quests as one leg after the Stage II complete screen).';
 
 export default { stage: 2, branches, branchNotes, aliases, beats, quests };

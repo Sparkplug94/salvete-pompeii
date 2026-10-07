@@ -25,6 +25,8 @@ vulgarity levels. The doc defines those levels in "How vulgar": the default
 is a bit vulgar; **Vulgāria** adds the sexually explicit graffiti and the
 magpie's full vocabulary; **Schola** removes the crude jokes too.
 
+**`docs/next.md` is the queue of approved, not-yet-built work. Start there.**
+
 `docs/stage2-script.md` is the working script for Stage II. It records
 the user's decisions on its open questions.
 

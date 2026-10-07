@@ -1,4 +1,4 @@
-DESIGN DOCUMENT · DRAFT 2.3 · 6 OCTOBER 2026 · WORKING TITLE
+DESIGN DOCUMENT · DRAFT 2.4 · 6 OCTOBER 2026 · WORKING TITLE
 Salvēte · Pompēiī
 A pixel-art Latin adventure in Pompeii, from March to October AD 79. It runs on the engine and learning loop of Nǐ Hǎo, Shanghai, and its plot comes from Apuleius's comic novel, The Golden Ass.
 LVCIVM · ASINVM · O · V · F
@@ -133,7 +133,7 @@ The boats reach Surrentum
 		5 MARCH Nāvigium Īsidis: Isis's ship is launched to open the sailing season. You arrive. A priest walks past carrying roses. I 25 MARCH Hilaria: a day when anyone may wear any disguise. Pompeii's version of Apuleius's Festival of Laughter. I 9 JUNE Vestālia: the millers' donkeys wear garlands and get the day off (Ovid, Fasti 6.311–318). II 23 JUNE The emperor Vespasian dies at Aquae Cutiliae. Titus is emperor. II 26 JUNE The news reaches Pompeii, and the town crier announces it. II 23 AUGUST Vulcānālia: Pliny starts his winter habit of working by lamplight before dawn (Pliny the Younger, Letters 3.5.8). III SEPT.–OCT. The grape harvest on the slopes of Vesuvius. Wells run dry. Small tremors. III 24 OCTOBER a.d. IX Kal. Nov. The roses at dawn. Boats keep arriving for Isis's autumn festival, due to start on the 28th. The cloud at about the seventh hour. IV
 I · Vēr
 MARCH AD 79 · GRADUS I
-The game opens on the Nāvigium Īsidis. You step off a boat into a crowd watching Isis's ship go out, and a priest walks past with a garland of roses. Lucius says that is a lot of roses for one goddess. He is staying with Milo, who greets guests by asking who will pay for the lamp oil. At the Hilaria, Lucius comes home drunk, stabs three robbers at Milo's door, and is put on trial in the Forum. The robbers were wineskins. Photis had brought Pamphile goat hair from wineskins instead of a young man's hair for a love spell, so the wineskins came to life and tried to get in. The whole town turns the trial into the festival's joke. That night you and Lucius watch Pamphile rub on an ointment and fly off as an owl. Lucius wants to try it. Photis brings the wrong box.
+The game opens on the Nāvigium Īsidis. You step off a boat into a crowd watching Isis's ship go out, and a priest walks past with a garland of roses. Lucius says that is a lot of roses for one goddess. He is staying with Milo, who greets guests by asking who will pay for the lamp oil. Before the Hilaria, Photis drags you along on an errand: Pamphile wants a lock of a young man's hair for a love spell. The barber chases Photis out, so she snips goat hair from a wineskin maker's drying goatskins instead, and swears you to secrecy. On the night before the Hilaria you walk a very drunk Lucius home, and at Milo's door three dark shapes are banging to get in. Lucius stabs all three. Next morning he is on trial in the Forum, and under the sheet the “robbers” are wineskins: the spell made them come looking for Pamphile. The player knows why before anyone explains. The whole town turns the trial into the festival's joke. That night you and Lucius watch Pamphile rub on an ointment and fly off as an owl. Lucius wants to try it. Photis brings the wrong box.
 QUEST
 WITH
 TITLE
@@ -163,6 +163,8 @@ Domus Milōnis
 s1_hilaria
 Lucius
 Hilaria
+	•	Help Photis fetch a young man's hair for Pamphile; end up with goat hair (capillus, tōnsor, uter)
+	•	The night before: walk drunk Lucius home; he stabs three shapes at Milo's door
 	•	Defend Lucius in the Forum
 	•	Find out the dead robbers are wineskins
 	•	Watch the town vote him a statue

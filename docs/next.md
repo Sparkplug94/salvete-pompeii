@@ -1,0 +1,52 @@
+# Next up
+
+Work queued by the orchestrator. Read CLAUDE.md first. Pick a task up on its
+own branch off `origin/master`. It merges only after `npm test`,
+`npm run story-check` (0 FAIL) and a reviewer read of the transcript `.md`.
+
+## 1. Stage I: set up the wineskins before the trial (approved 2026-10-06)
+
+Playtest feedback: Photis explaining the goat-hair mix-up *after* the trial
+makes no sense to anyone who doesn't know the Golden Ass. The fix is
+dramatic irony, so the player lives the setup (design doc §II, Stage I,
+Draft 2.4; Apuleius, *Met.* 2.32–3.18):
+
+1. **The hair errand** (new beat, before the Hilaria, after `metPhotis`).
+   Photis pulls you aside. Pamphile wants a lock of a young man's hair for a
+   love spell. At the barber's (*tōnsor*) she tries to sneak some and gets
+   chased out. On the way back she snips goat hair from a wineskin maker's
+   drying goatskins (*uter*, *capillus caprīnus*) and swears you to secrecy
+   (*Tacē!*). Short, funny, Stage I Latin. New words: *capillus*, *tōnsor*,
+   *uter*, *caper/caprīnus* (one definition per lemma, lint-checked).
+2. **The night walk** (new beat: the night before the Hilaria; it can replace
+   or precede the "twenty days later" card). You walk very drunk Lucius home
+   from a dinner. At Milo's door, three big dark shapes are banging to get in.
+   Lucius draws his sword and stabs all three, and they collapse. Then a
+   fade. In the dark the player can't tell what they are. Mostly narration
+   plus a short scripted walk. Use a transition for anything that appears or
+   vanishes.
+3. **The trial payoff** (existing). Keep "you lift the sheet: wineskins".
+   Shrink Photis's after-trial confession to a short line that points back
+   at the errand ("Errāvī! Capillī caprīnī…"), since the player already knows.
+
+Update `tests/script/stage1.mjs` (new beats, `after` order: errand → night →
+trial, the facts learned, the transitions) and re-render
+`docs/script/stage1.md`. Update `tools/playthrough.mjs` for the new beats.
+Done when story-check shows 0 FAIL on normal, --steal and --push.
+
+## 2. Stage II: merge `stage2-story`
+
+The story session is doing the Sextus → **Pullus** rename (the fuller's
+apprentice; Sextus now means only the *Familia Romana* Sextus, Iulia's
+husband) and rebasing onto master. After that: verify, run the reviewer
+over the Stage II screenplay, merge.
+
+## Later
+
+- The **Mārcus philosophus** side line (design doc §III), Stages II–III. It
+  needs Stage III.
+- The vulgarity settings (default / Vulgāria / Schola, design doc §XIII).
+  Not built.
+- Plot questions left as coded until the user playtests them: stealing both
+  loaves vs one; Lucius already having the box vs Photis bringing it; the
+  robbers at Avus's stable vs Milo's house.

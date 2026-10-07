@@ -78,6 +78,7 @@ export async function marcusHarbour(api, world, npc) {
   if (!r?.success) return;
   await api.say([
     L('Iūlia', 'Diodōrus vīnum semper amābat. Nauta nōbīs dīxit: optima caupōna est Hedonēs, prope forum.', 'Diodorus always loved wine. The sailor told us: the best bar in town is Hedone’s, near the Forum.'),
+    L('Iūlia', 'Nunc senex est, cum barbā longā, et virgam semper portat. Ōlim Mārcum virgā verberābat!', 'He’s an old man now, with a long beard, and he always carries a rod. He used to beat Marcus with it!'),
     L('Mārcus', 'Ego in forō exspectābō, et cōgitābō. Philosophī cōgitant.', 'I shall wait in the Forum, and think. Philosophers think.'),
     L('Iūlia', 'Nōs omnēs in forō exspectāmus. Quaere Diodōrum, et redī ad nōs!', 'We’ll all wait in the Forum. Find Diodorus, and come back to us!'),
     N('The three of them set off up the ramp to the Sea Gate. Sextus carries all the bags.'),

@@ -176,7 +176,7 @@ QUESTS.push(
     ['Ask at Hedone’s bar, on the street east of the Forum, about an old man with a beard and a rod', 'tabHedone'],
     ['Follow the trail: Hedone says he drinks at Salvius’s tavern now, next door', 'tabSalvius'],
     ['Fetch Marcus, Iulia and Sextus from the Forum: they know his face', 'trioInTavern'],
-  ], { unlock: 'readLetter', optional: true }),
+  ], { unlock: 'trioLeftHarbour', optional: true }),
   Q(2, 's2_magister', 'marcus', 'Magister ēbrius', [
     ['Talk to Diodorus, at the corner table in Salvius’s tavern', 'diodorusRefused'],
     ['He will only talk to you: let Iulia bargain through you', 'dealStruck'],

@@ -30,7 +30,7 @@ export default {
     qualis: {
       say: ['Diodōrus? Multī senēs hīc bibunt, et nōmina nōn rogō. Quālis est?', 'Diodorus? Lots of old men drink here, and I don’t ask their names. What does he look like?'],
       mood: 'confused',
-      task: 'Marcus said he was an old schoolmaster. Describe him: an old man, with a long beard and a rod. (cum + ablative)',
+      task: 'Describe him the way Iulia did: an old man, with a long beard and a rod. (cum + ablative)',
       step: {
         type: 'choice',
         options: [

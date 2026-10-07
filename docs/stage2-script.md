@@ -135,6 +135,8 @@ Stage-complete text: “Gradus secundus perfectus! …”, then Stage III opens 
 3. **Aqua Stygis** (travel, later stages: Lake Avernus).
 4. **Pyxis Prōserpinae**: two coins for Charon, two cakes for Cerberus; *don’t open the box*. Opening it is a bad-idea button: you sleep through a day.
 
+Built (branch `psyche`, for playtesting): after the feast the old housekeeper, who drinks water, tells Charite the story while the robbers cry in their sleep (`psyche`); then tasks 1 (`psyche_grana`, the new `sort` step, with the ants) and 2 (`psyche_lana`, the reed's whisper, listen-only). Tasks 3–4 are a teaser (*Aliās tibi nārrābō*). Reward: two sesterces and Fāma +5. If you rescue Charite halfway, she waits in the empty cave. Optional quest `s2_psyche`.
+
 ## New words (about 120; level 2)
 
 **Nouns, 3rd declension:** mōns, vītis, rūpēs, latrō (have), spōnsa (1st), vīcus (2nd), herba, caseus, corōna, carrus, calix, ōrāculum, bōs, sāta, terra, fīlius, cīvis (have), praecō, hortulānus, hortus, deus, dea, gladiātor, gladius, scālae, spēlunca, vīnea, fēstum (have), Vestālia, Kalendae, Nōnae, Īdūs, mēnsis (Iūnius, Iūlius), annus, nūptiae, testis.

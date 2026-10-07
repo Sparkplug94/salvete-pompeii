@@ -25,7 +25,26 @@ function grid() {
   return g.toStrings();
 }
 
-const trial = (s) => s.flags.hilariaDay && !s.flags.hilaria;
+// The trial morning lasts until the crowd goes home (trialOver, under a card).
+const trial = (s) => s.flags.hilariaDay && !s.flags.trialOver;
+
+// After the verdict: the town laughs, Photis owns up (the "robbers" were
+// wineskins brought to life by her mistake) and asks you to come tonight.
+// The crowd goes home under a card, so nobody vanishes in plain view.
+async function afterTrial(api, world) {
+  await api.say([
+    N('The whole forum is laughing. The aedile wipes his eyes and announces that the town will put up a statue of Lucius, the slayer of wineskins.'),
+    L('Lūcius', 'Statuam habeō? Hahae!', 'I get a statue? Ha!'),
+    N('Photis pushes through the crowd to you, red in the face.'),
+    L('Phōtis', 'Ō mē miseram! Errāvī!', 'Oh, poor me! I made a mistake!'),
+    N('Pamphile, Milo’s wife, wanted a lock of a young man’s hair for a spell. Photis couldn’t get one, so she brought her some goat hair, cut from three wineskins. In the night the spell worked on the wineskins: they came knocking at Milo’s door, and Lucius fought them.'),
+    L('Phōtis', 'Pamphilē mīra est. Hodiē vesperī ad domum Milōnis venī, et spectā!', 'Pamphile is strange. Come to Milo’s house this evening, and watch!'),
+  ]);
+  await api.card({ title: 'Hilaria', sub: 'The crowd goes home laughing.' }, () => {
+    api.flag('trialOver');
+    world.refreshNpcs();
+  });
+}
 
 export default {
   id: 'forum',
@@ -48,8 +67,14 @@ export default {
     { text: 'IOVI·OPTIMO·MAXIMO', x: 10.4, y: 2.4, w: 9.2, h: 0.55, color: '#7c2420', bg: '#efe6d2' },
   ],
   npcs: [
-    { id: 'aedilis', char: 'aedilis', x: 15, y: 8, dir: 'down', name: 'Aedīlis', when: trial, talk: (api, w, npc) => api.encounter('iudicium', npc) },
+    { id: 'aedilis', char: 'aedilis', x: 15, y: 8, dir: 'down', name: 'Aedīlis', when: trial, talk: async (api, w, npc) => {
+      if (w.state.flags.hilaria) return api.say([L('Aedīlis', 'Iūdicium nōn est. Hodiē Hilaria sunt!', 'There is no trial. Today is the Hilaria!')]);
+      const r = await api.encounter('iudicium', npc);
+      if (r?.success) await afterTrial(api, w);
+    } },
     { id: 'lucius', char: 'lucius', x: 13, y: 9, dir: 'down', name: 'Lūcius', when: trial, lines: [L('Lūcius', 'Iuvā mē! Trēs latrōnēs necāvī... crēdō.', 'Help me! I killed three robbers… I think.')] },
+    // Photis has come to watch, at the back of the crowd.
+    { id: 'photis', char: 'photis', x: 19, y: 13, dir: 'up', name: 'Phōtis', when: trial, lines: [L('Phōtis', 'Ō mē miseram...', 'Oh, poor me…')] },
     { id: 'crowd1', char: 'civis1', x: 11, y: 12, dir: 'up', name: 'Cīvis', when: trial, lines: [L('Cīvis', 'Hahae! Iūdicium!', 'Ha! A trial!')] },
     { id: 'crowd2', char: 'civis3', x: 18, y: 12, dir: 'up', name: 'Cīvis', when: trial, lines: [L('Cīvis', 'Spectā! Corpora sub linteō!', 'Look! Bodies under a sheet!')] },
     { id: 'crowd3', char: 'civis2', x: 15, y: 13, dir: 'up', name: 'Cīvis', when: trial, lines: [N('He is trying very hard not to laugh.')] },

@@ -34,6 +34,7 @@ const ROWS = [
   W('cur', 'cūr', 'cūr', 'inv', 'why?', 1, 'question'),
   W('quis', 'quis', 'quis, quid', 'forms', 'who? what?', 1, 'question', { forms: F(['quis', 'n.nom.sg'], ['quem', 'n.acc.sg'], ['quid', 'nt.nom.sg'], ['cuius', 'n.gen.sg'], ['cui', 'n.dat.sg']) }),
   W('bene', 'bene', 'bene', 'inv', 'well', 1, 'word', { gl: 'bene ↔ male' }),
+  W('postea', 'posteā', 'posteā', 'inv', 'afterwards, later', 1, 'word', { gl: 'Nunc ad forum eō, posteā domum.' }),
   W('nunc', 'nunc', 'nunc', 'inv', 'now', 1, 'word'),
   W('hic_adv', 'hīc', 'hīc', 'inv', 'here', 1, 'word', { gl: 'hīc ↔ ibi' }),
   W('ibi', 'ibi', 'ibi', 'inv', 'there', 1, 'word', { gl: 'ibi ↔ hīc' }),
@@ -163,6 +164,7 @@ const ROWS = [
   W('pistor', 'pistor', 'pistor, -ōris m.', 'n3', 'baker', 1, 'people', { stem: 'pistōr', gl: 'Pistor pānem facit.' }),
   W('fur', 'fūr', 'fūr, fūris m.', 'n3', 'thief', 1, 'people', { stem: 'fūr' }),
   W('puer', 'puer', 'puer, -ī m.', 'n2r', 'boy', 1, 'people', { stem: 'puer' }),
+  W('ancilla', 'ancilla', 'ancilla, -ae f.', 'n1', 'maid, slave girl', 1, 'people', { gl: 'Phōtis ancilla Milōnis est.' }),
   W('puella', 'puella', 'puella, -ae f.', 'n1', 'girl', 1, 'people'),
   // places and things
   W('domus', 'domus', 'domus, -ūs f.', 'forms', 'house, home', 1, 'place', { forms: F(['domus', 'n.nom.sg'], ['domūs', 'n.gen.sg'], ['domum', 'n.acc.sg'], ['domō', 'n.abl.sg'], ['domī', 'n.loc']) }),

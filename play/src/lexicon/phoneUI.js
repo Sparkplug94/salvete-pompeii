@@ -29,12 +29,12 @@ function messages(flags) {
   const lucius = [];
   if (flags.metAvus) lucius.push(['Salvē! Crās in viā sum, cum sacerdōtibus Īsidis!', '', 'Hello! Tomorrow I’m in the street with the priests of Isis!']);
   if (flags.sawProcession && !flags.metMilo) lucius.push(['Venī ad domum Milōnis! Trāns viam est.', '', 'Come to Milo’s house! It’s across the street.']);
-  if (flags.hilaria && !flags.sawOwl) lucius.push(['Statuam habeō! Hahae! Sed Pamphilē... venī vesperī.', '', 'I have a statue! Ha! But Pamphile… come in the evening.']);
+  if (flags.trialOver && !flags.sawOwl) lucius.push(['Statuam habeō! Hahae! Sed Pamphilē... venī vesperī.', '', 'I have a statue! Ha! But Pamphile… come in the evening.']);
   if (flags.sawOwl && !flags.luciusDonkey) lucius.push(['Crās avis erō!', '', 'Tomorrow I’ll be a bird!']);
   if (flags.luciusDonkey) lucius.push(['Ō!', '', '(The tablet just says “O!” in large, wobbly letters.)']);
   const photis = [];
-  if (flags.metMilo) photis.push(['Lūcius stultus est, sed bonus.', '', 'Lucius is a fool, but a good one.']);
-  if (flags.sawOwl && !flags.owlNext) photis.push(['Vesperī venī. Lūcius pyxidem habet!', '', 'Come in the evening. Lucius has the box!']);
+  if (flags.metPhotis) photis.push(['Lūcius stultus est, sed bonus.', '', 'Lucius is a fool, but a good one.']);
+  if (flags.boxNews && !flags.luciusDonkey) photis.push(['Vesperī venī. Lūcius pyxidem habet!', '', 'Come in the evening. Lucius has the box!']);
   if (flags.knowsCure) photis.push(['Rosae! Rosās quaere!', '', 'Roses! Look for roses!']);
   return { avus, lucius, photis };
 }

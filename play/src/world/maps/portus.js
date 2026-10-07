@@ -37,7 +37,8 @@ export default {
     { text: (w) => fill('SALVĒ {NAME}', tokens(w.state)), x: 14.6, y: 5.6, w: 1.8, h: 0.5, color: '#a8332b', bg: '#efe6d2', weight: 800, overhead: true, when: (w) => !w.state.flags.arrived },
   ],
   npcs: [
-    { id: 'fulvia', char: 'fulvia', x: 15, y: 6, dir: 'down', name: 'Fulvia', talk: async (api, w, npc) => {
+    // Once you've gone up to the town, so has she (she is in the Forum).
+    { id: 'fulvia', char: 'fulvia', x: 15, y: 6, dir: 'down', name: 'Fulvia', when: (s) => !s.flags.leftPortus, talk: async (api, w, npc) => {
       if (!w.state.flags.arrived) {
         const r = await api.encounter('salve', npc);
         if (r?.success) await api.say([L('Fulvia', 'Avus prope fontem habitat. Ascende per portam! Ego ad forum eō.', 'Avus lives near the fountain. Go up through the gate! I am going to the forum.')]);

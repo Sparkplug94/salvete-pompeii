@@ -6,10 +6,12 @@ export const L = (speaker, la, en) => ({ speaker, zh: la, py: '', en });
 export const N = (en) => ({ text: en }); // narration
 
 // Story days. Sleeping in Avus's bed moves to the next one that is due.
+// `woke`: set after the waking lines, so the quest log moves on only once
+// you've heard the news.
 const DAYS = [
-  { flag: 'day2', after: 'metAvus', title: 'a.d. III Nōn. Mārt.', sub: '5 March · the Nāvigium Īsidis' },
-  { flag: 'hilariaDay', after: 'metMilo', title: 'a.d. VIII Kal. Apr.', sub: '25 March · the Hilaria' },
-  { flag: 'owlNext', after: 'sawOwl', title: 'a.d. VII Kal. Apr.', sub: '26 March · evening' },
+  { flag: 'day2', after: 'metAvus', woke: 'isisWake', title: 'a.d. III Nōn. Mārt.', sub: '5 March · the Nāvigium Īsidis' },
+  { flag: 'hilariaDay', after: 'miloWelcome', woke: 'trialNews', title: 'a.d. VIII Kal. Apr.', sub: '25 March · the Hilaria' },
+  { flag: 'owlNext', after: 'sawOwl', woke: 'boxNews', title: 'a.d. VII Kal. Apr.', sub: '26 March · evening' },
 ];
 
 export async function sleep(api, world) {
@@ -22,12 +24,16 @@ export async function sleep(api, world) {
   const i = await api.choose(L('Tū', 'Dormiō?', 'Sleep?'), ['Dormiō. (Sleep until the next day.)', 'Nōndum. (Not yet.)']);
   if (i !== 0) return;
   await api.card({ title: next.title, sub: next.sub }, () => api.flag(next.flag));
+  if (next.flag === 'day2') {
+    await api.say([L('Avus', 'Surge! Lūcius in viā est, cum sacerdōtibus Īsidis. Ī!', 'Get up! Lucius is out in the street with the priests of Isis. Go!')]);
+  }
   if (next.flag === 'hilariaDay') {
     await api.say([L('Avus', 'Surge! Lūcius in forō est! Hodiē Hilaria sunt, et aedīlis eum accūsat!', 'Get up! Lucius is in the forum! It’s the Hilaria today, and the aedile is accusing him!')]);
   }
   if (next.flag === 'owlNext') {
     await api.say([N('Evening. Photis sends a boy with a message: Lucius has the box, and he is going to try it. Tonight.')]);
   }
+  api.flag(next.woke);
 }
 
 // In Milo's house on the evening of the 26th: the ointment, the donkey.

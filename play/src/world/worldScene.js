@@ -127,6 +127,9 @@ export class WorldScene {
     return g.transitions.run(w.style ?? 'fade', () => {
       this.loadMap(w.to, w.tx, w.ty, w.dir);
       if (w.toast) g.bus.emit('toast', w.toast);
+      // w.mid(): runs on the new map while the screen is still covered
+      // (e.g. a chaser who must not pop in after the fade).
+      w.mid?.();
     }, { cx, cy }).then(() => {
       this.warping = false;
     });
@@ -297,6 +300,8 @@ export class WorldScene {
       warp: (w) => world.warp(w),
       // Full-screen "next day" title card; `mid` runs while the screen is covered.
       card: (opts, mid) => g.hud.card(opts, mid),
+      // A quick fade to black and back; `mid` runs while the screen is dark.
+      fade: (mid) => g.transitions.run('fade', mid),
       loadMap: (id, x, y, dir) => world.loadMap(id, x, y, dir),
       sfx: (name) => g.sfx[name]?.(),
       player: () => world.player,
@@ -317,6 +322,8 @@ export class WorldScene {
             g.router.pop();
             if (result.success) this.applyReward(def, result);
             else if (result.outcome) this.applyOutcome(def, result.outcome);
+            // NPCs who come or go because of the result do it under the fade.
+            this.refreshNpcs();
             g.save();
           }).then(() => resolve(result));
         });
@@ -386,16 +393,26 @@ export class WorldScene {
     if (Math.abs(n.x - p.x) + Math.abs(n.y - p.y) <= 1 && !n.moving) {
       this.chase = null;
       n.faceToward(p);
+      const gone = () => { this.npcs = this.npcs.filter((m) => m !== n); recNpcs(this); };
       this.run(async (api) => {
         await api.say([{ speaker: c.def.name, zh: 'Cēpī tē!', py: '', en: 'Got you!' }]);
         const r = await api.encounter(c.def.task, n);
-        if (!r?.success) {
-          // Out of patience (or walked off): a night in the cell by the Forum.
-          await api.card({ title: 'Nox in carcere', sub: 'A night in the cell. Cicerō the magpie will hear about this.' });
+        if (r?.success) {
+          // Paid up: he walks off on his rounds (under a fade, not in one frame).
+          await api.say([{ text: `${c.def.name} pockets his two asses, straightens his belt and goes back to his rounds.` }]);
+          await api.fade(gone);
+          return;
+        }
+        // Out of patience (or walked off): a night in the cell by the Forum.
+        // It is only one night: the story day does not move on.
+        await api.card({ title: 'Nox in carcere', sub: 'A night in the cell. Cicerō the magpie will hear about this.' }, () => {
+          gone();
           this.state.infamia = Math.min(100, (this.state.infamia ?? 0) + 5);
           this.state.flags.nightInCell = true;
-        }
-      }).then(() => { this.npcs = this.npcs.filter((m) => m !== n); recNpcs(this); });
+          this.game.hud.refresh();
+        });
+        await api.say([{ text: 'Morning. Severus unlocks the cell, yawns, and sends you back up the main street. Modestus is still waiting for his four asses.' }]);
+      }).then(gone);
       return;
     }
     c.wait -= dt;

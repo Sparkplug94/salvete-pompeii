@@ -37,18 +37,19 @@ export default {
       next: 'gratias',
     },
     gratias: {
-      say: ['Grātiās, {AMICE}! Nunc nāvem sequimur. Ō, quot rosae!', 'Thanks, my friend! Now we follow the ship. Oh, so many roses!'],
+      say: ['Grātiās, {AMICE}! Nunc nāvem sequor. Ō, quot rosae!', 'Thanks, my friend! Now I follow the ship. Oh, so many roses!'],
       mood: 'happy',
       task: 'Answer him.',
       step: {
         type: 'choice',
         options: [
-          { la: 'Nihil est. Eāmus!', en: 'It’s nothing. Let’s go!', correct: true },
+          { la: 'Nihil est. Valē, Lūcī!', en: 'It’s nothing. Goodbye, Lucius!', correct: true },
+          { la: 'Nihil est. Valē, Lūcius!', en: 'It’s nothing. Goodbye, Lucius! (nominative)', react: ['Iterum “Lūcius”? “Lūcī”, {AMICE}!', '“Lūcius” again? It’s “Lūcī”, my friend!'] },
           { la: 'Rosās ede, Lūcī!', en: 'Eat the roses, Lucius!', react: ['Rosās edere? Asinus nōn sum! Hahae!', 'Eat roses? I’m not a donkey! Ha!'] },
         ],
       },
       adv: {
-        say: ['Grātiās, {AMICE}! Nunc, dum sacerdōtēs nāvem ad mare dūcunt, eōs sequāmur. Ō, quot rosae!', 'Thanks, my friend! Now, while the priests carry the ship to the sea, let’s follow them. Oh, so many roses!'],
+        say: ['Grātiās, {AMICE}! Nunc, dum sacerdōtēs nāvem ad mare dūcunt, eōs sequor. Ō, quot rosae!', 'Thanks, my friend! Now, while the priests carry the ship to the sea, I follow them. Oh, so many roses!'],
       },
       next: 'end',
     },

@@ -7,14 +7,25 @@ const W = 10;
 
 async function talk(api, world, npc) {
   const f = world.state.flags;
+  // A thief who never paid: Modestus lets you pay him back (no failure is
+  // permanent).
   if (f.stoleLoaf && !f.paidForLoaves) {
-    await api.say([L('Modestus', 'FŪR! Ubi est pecūnia mea?!', 'THIEF! Where is my money?!')]);
+    await api.encounter('pistrinum_solvere', npc);
+    return;
+  }
+  // After the loaves are paid for: a short repeat visit, not the whole sale.
+  if (f.stoleLoaf) {
+    await api.say([L('Modestus', 'Ecce fūr meus! Pecūniam habeō... sed tē spectō!', 'Well, if it isn’t my thief! I have my money… but I’m watching you!')]);
+    return;
+  }
+  if (f.boughtBread) {
+    await api.say([L('Modestus', 'Salvē iterum! Pānis bonus erat, nōn?', 'Hello again! The bread was good, wasn’t it?')]);
     return;
   }
   const r = await api.encounter('pistrinum', npc);
   if (r?.outcome === 'stoleLoaf') {
-    await api.warp({ to: 'via', tx: 5, ty: 5, dir: 'down', style: 'fade' });
-    startChase(world);
+    // Severus is already in the street when the fade lifts.
+    await api.warp({ to: 'via', tx: 5, ty: 5, dir: 'down', style: 'fade', mid: () => startChase(world) });
   }
 }
 

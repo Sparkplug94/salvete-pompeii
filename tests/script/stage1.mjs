@@ -33,18 +33,31 @@
 //                              'caught' (the --steal playthrough) |
 //                              'escaped' | 'jailed'
 //               The default playthrough takes pay + buy; --steal takes
-//               pay + steal + caught. No playthrough takes pushedIn yet.
+//               pay + steal + caught; --push takes pushedIn + buy.
 //   question    an open question for the user
 //
-// Npc ids are the ids in the map files, except the lamp seller: the task
-// says npc 'lucernarius', and the script uses that id everywhere (master's
-// via.js still calls the map NPC 'mercator'). Followers are 'follow_donkey'.
+// Npc ids are the ids in the map files (the lamp seller is 'lucernarius' in
+// via.js and in his task). Followers are 'follow_donkey'.
+//
+// Decisions recorded here (the beats no longer carry these questions):
+//   - The game opens on 4 March, a day before the procession (as coded).
+//   - Fulvia leaves the quay once you have gone up to the town.
+//   - The bakery theft grabs both loaves (as coded; the user will decide by
+//     playtesting). Paying up later is always possible (pistrinum_solvere);
+//     a night in the cell is one night only and moves no story day.
+//   - Pushing past Milo: an angry welcome, and he charges double later; no chase.
+//   - Photis is a short encounter of her own (task 'photis').
+//   - After the trial Photis owns up (goat hair from the wineskins) and asks
+//     you to come in the evening; an evening card comes before the owl, and
+//     Milo is asleep (absent) at night.
+//   - Lucius already has the box when you arrive on the 26th, and the robbers
+//     take him from Avus's stable (as coded; to be decided by playtesting).
 //
 // Not built yet, so not scripted: Hedone's price list, the spring election
 // notice, Publius's first poem, the Vērum est notes.
 
 const PROCESSION = ['lucius', 'priest1', 'priest2', 'crowd1', 'crowd2', 'crowd3'];
-const TRIAL = ['aedilis', 'lucius', 'crowd1', 'crowd2', 'crowd3'];
+const TRIAL = ['aedilis', 'lucius', 'photis', 'crowd1', 'crowd2', 'crowd3'];
 
 const beats = [
   // ------------------------------------------------------------ Salvē (4 March)
@@ -54,7 +67,6 @@ const beats = [
     id: 'salve.arrive', title: 'Arrive at the river harbour', where: 'portus', after: [],
     speaker: null, present: ['fulvia', 'nauta', 'civis'], learns: ['tablet_with_name'],
     appear: [], leave: [], transition: 'none', date: null, flags: ['landed'], branch: null,
-    question: 'The doc opens the game on the Nāvigium Īsidis itself (5 March: "You step off a boat into a crowd watching Isis\'s ship go out"). The code lands you on 4 March and the procession comes after a night at Avus\'s. Keep the extra day?',
   },
   // Fulvia, Avus's neighbour: say who you are and where you come from. She sends you up through the gate.
   {
@@ -68,7 +80,6 @@ const beats = [
     id: 'salve.gate', title: 'Go up through the Sea Gate', where: 'portus', after: ['salve.fulvia'],
     speaker: null, present: [], learns: [],
     appear: [], leave: ['fulvia'], transition: 'warp', date: null, flags: [], branch: null,
-    question: 'Fulvia says "Ego ad forum eō" and master also puts her in the Forum, but she never leaves the quay (portus.js has no `when` on her), so she is in two places. Script: she is gone from the quay once you have left it. Or should she stay on the quay and not appear in the Forum?',
   },
 
   // ------------------------------------------------------------ Ad Avum
@@ -100,7 +111,6 @@ const beats = [
     id: 'panis.buy', title: 'Buy two loaves from Modestus', where: 'pistrinumMap', after: ['avus.street'],
     speaker: 'baker', encounter: 'pistrinum', present: ['baker'], learns: [],
     appear: [], leave: [], transition: 'none', date: null, flags: ['boughtBread'], branch: 'buy',
-    question: 'The doc\'s bad idea is "Steal a second loaf: Alterum pānem capiō. Valē!", i.e. buy one and grab another. The code\'s alt grabs both loaves unpaid ("Pānēs capiō et fugiō!"). Which?',
   },
   // Steal branch: grab the loaves and run (Infamia +10).
   {
@@ -114,33 +124,29 @@ const beats = [
     speaker: null, present: ['vigil'], learns: ['watch_chasing'],
     appear: ['vigil'], leave: [], transition: 'fade', date: null, flags: [], branch: 'steal',
   },
-  // Caught: "Cēpī tē!" Talk your way out (Excūsātiō) and pay 4 asses to Modestus and 2 to Severus. Severus goes back to his rounds.
+  // Caught: "Cēpī tē!" Talk your way out (Excūsātiō) and pay 4 asses to Modestus and 2 to Severus. Narration: he goes back to his rounds, and a fade covers his exit.
   {
     id: 'panis.caught', title: 'Caught: talk your way out and pay', where: 'via', after: ['panis.chase'],
     speaker: 'vigil', encounter: 'excusatio', present: ['vigil'], learns: [],
     appear: [], leave: ['vigil'], transition: 'fade', date: null, flags: ['paidForLoaves'], branch: 'caught',
-    question: 'Master removes Severus the moment the encounter closes, in plain view (worldScene.updateChase). Script: he is gone when the street fades back in, ideally with a line of narration. Is a fade enough, or should he walk off?',
   },
-  // Escaped: reach any door and he loses you. Modestus will remember your face.
+  // Escaped: reach any door and he loses you. Modestus will remember your face, and lets you pay him back later (pistrinum_solvere).
   {
     id: 'panis.escaped', title: 'Lose Severus through a door', where: 'via', after: ['panis.chase'],
     speaker: null, present: [], learns: [],
     appear: [], leave: ['vigil'], transition: 'warp', date: null, flags: ['escapedWatch'], branch: 'escaped',
-    question: 'After escaping (or a night in the cell) the loaves are never paid: Modestus only shouts "FŪR!" and Pānis Modestī can never be finished. The doc says no failure is permanent. Should Modestus let you pay him back?',
   },
-  // Jailed: out of Patience in the Excūsātiō. A night in the cell by the Forum (Infamia +5).
+  // Jailed: out of Patience in the Excūsātiō. A night in the cell by the Forum (Infamia +5). Severus goes under the card; in the morning he lets you out into the street. No story day passes, and you can still pay Modestus.
   {
     id: 'panis.jailed', title: 'A night in the cell', where: 'via', after: ['panis.chase'],
     speaker: 'vigil', encounter: 'excusatio', present: ['vigil'], learns: [],
     appear: [], leave: ['vigil'], transition: 'card', date: null, flags: ['nightInCell'], branch: 'jailed',
-    question: 'The "Nox in carcere" card is a whole night, but it moves no story day and you wake in the street. Should it count as sleeping (advance to the next DAYS entry), and where do you wake?',
   },
-  // Memory: back in the bakery, Modestus greets a known loaf thief differently for the rest of the stage.
+  // Memory: back in the bakery, Modestus greets a known loaf thief differently for the rest of the stage (a short visit, not the whole sale again).
   {
     id: 'panis.thief_greeting', title: 'Modestus remembers the thief', where: 'pistrinumMap', after: ['panis.caught'],
     speaker: 'baker', present: ['baker'], learns: [],
     appear: [], leave: [], transition: 'none', date: null, flags: [], branch: 'caught',
-    question: 'Master restarts the whole pistrinum encounter after you have paid, so you can buy (or steal) again and he greets you as a stranger. The doc (IV, Memory) wants a different greeting. Should the shop stay open for repeat purchases?',
   },
 
   // ------------------------------------------------------------ Nāvigium Īsidis (5 March)
@@ -156,14 +162,12 @@ const beats = [
     id: 'isis.wake', title: 'Avus: Lucius is in the procession', where: 'avusDomus', after: ['isis.sleep'],
     speaker: 'avus', present: ['avus'], learns: ['lucius_in_procession'],
     appear: [], leave: [], transition: 'none', date: null, flags: [], branch: null,
-    question: 'On master Avus says this only if you talk to him; waking on day 2 says nothing, yet the quest log already says "Find Lucius in the procession crowd". Script: he says it on waking, as he does for the Hilaria. OK?',
   },
   // Out in the street the procession has arrived: priests in white linen, roses, rattles, a crowd.
   {
     id: 'isis.street', title: 'The procession fills the street', where: 'via', after: ['isis.wake'],
     speaker: null, present: [...PROCESSION, 'lucernarius'], learns: ['procession'],
     appear: [...PROCESSION], leave: [], transition: 'warp', date: null, flags: [], branch: null,
-    question: 'Master shows the procession with no narration when you step out. The doc has "a priest walks past with a garland of roses". Add a line of narration here?',
   },
   // Lucius greets you (vocative Lūcī): lots of roses. He has no lamp, and can't walk in the procession without one. There's a seller.
   {
@@ -185,12 +189,11 @@ const beats = [
     speaker: 'lucius', encounter: 'lucerna_dare', present: [...PROCESSION], learns: [],
     appear: [], leave: [], transition: 'none', date: null, flags: ['gaveLamp'], branch: null,
   },
-  // Before he goes, Lucius says he'll be back at Milo's after the procession: come and find him there.
+  // Before he goes, Lucius: "Ad domum Milōnis eō. Venī posteā!" (I'm going to Milo's house. Come later!) You say goodbye, not "Eāmus!".
   {
     id: 'isis.lucius_to_milo', title: 'Lucius: see you at Milo\'s', where: 'via', after: ['isis.give_lamp'],
     speaker: 'lucius', present: [...PROCESSION], learns: ['lucius_back_at_milos'],
     appear: [], leave: [], transition: 'none', date: null, flags: [], branch: null,
-    question: 'Master has no such line: Lucius says "Eāmus!" (let\'s go) and then leaves without you, and the next quest just says "Knock at Milo\'s door". Wording of Lucius\'s line, and should "Eāmus!" change since you don\'t go with him?',
   },
   // Narration: Lucius lights his lamp from a priest's torch; the priests lift Isis's little ship. Card: the procession moves off toward the sea.
   {
@@ -213,12 +216,11 @@ const beats = [
     speaker: 'milo', encounter: 'milo_door', present: [], learns: [],
     appear: [], leave: [], transition: 'none', date: null, flags: ['metMilo', 'paidMilo'], branch: 'pay',
   },
-  // Push branch: "Nōn solvō. Intrō!" Infamia +5.
+  // Push branch: "Nōn solvō. Intrō!" Infamia +5. No chase; Milo charges you double from now on.
   {
     id: 'milo.push', title: 'Push past Milo without paying', where: 'via', after: ['milo.door'],
     speaker: 'milo', encounter: 'milo_door', present: [], learns: [],
     appear: [], leave: [], transition: 'none', date: null, flags: ['metMilo', 'pushedIn'], branch: 'pushedIn',
-    question: 'The doc says Milo "shouts for the watch, and charges you double ever after". Nothing in Stage I charges you again, and no watch comes. Should pushing in start a chase like the bakery, or is Milo\'s angry welcome enough for now? (The doc\'s sample code names the flag pushedPastMilo; master sets no flag at all, so the house can\'t tell how you came in.)',
   },
   // Inside: black walls, a cold atrium. Milo, Lucius and Photis are there.
   {
@@ -244,12 +246,11 @@ const beats = [
     speaker: 'lucius', present: ['milo', 'lucius', 'photis'], learns: ['photis_exists'],
     appear: [], leave: [], transition: 'none', date: null, flags: [], branch: null,
   },
-  // Photis, Milo's maid: "Salvē! Phōtis sum."
+  // Photis, Milo's maid, in her own short encounter: "Salvē! Ego Phōtis sum, ancilla Milōnis."
   {
     id: 'milo.meet_photis', title: 'Meet Photis', where: 'miloDomus', after: ['milo.lucius_greets'],
-    speaker: 'photis', present: ['lucius', 'photis'], learns: ['photis_met'],
+    speaker: 'photis', encounter: 'photis', present: ['lucius', 'photis'], learns: ['photis_met'],
     appear: [], leave: [], transition: 'none', date: null, flags: ['metPhotis'], branch: null,
-    question: 'Should meeting Photis be a short encounter of its own (the doc\'s s1_milo has "Meet Photis" as a step, and CLAUDE.md says a real exchange with a second character is its own encounter), or are the welcome lines enough?',
   },
   // Lucius sends you home: "Nunc ad Avum ī et dormī." He is settled here. Nothing yet about a trial.
   {
@@ -284,25 +285,28 @@ const beats = [
     speaker: 'aedilis', encounter: 'iudicium', present: [...TRIAL],
     learns: ['robbers_were_wineskins', 'lucius_statue'],
     appear: [], leave: [], transition: 'none', date: null, flags: ['hilaria'], branch: null,
-    question: 'The doc\'s s1_hilaria has three steps (defend Lucius · find out they are wineskins · watch the town vote him a statue). All three happen inside this one encounter, so the quest log has a single Forum step. OK? And should anyone explain WHY wineskins came to life (Photis\'s goat hair, per the doc), e.g. Photis in the noctua scene?',
   },
-  // The town laughs and votes the statue; the crowd breaks up and Lucius goes home to Milo's. Lucius: come to Milo's tonight, Photis wants to show us something about Pamphile. Fulvia is back in the Forum.
+  // The town laughs and votes the statue. Photis owns up: Pamphile wanted a young man's hair for a spell, Photis brought goat hair cut from three wineskins, and the wineskins came to Milo's door. "Hodiē vesperī ad domum Milōnis venī, et spectā!" Then narration and a card (Hilaria · the crowd goes home laughing); everyone goes under the card, and Fulvia is back in the Forum.
   {
     id: 'hilaria.crowd_disperses', title: 'The crowd breaks up', where: 'forum', after: ['hilaria.trial'],
-    speaker: 'lucius', present: [...TRIAL], learns: ['owl_meeting_tonight'],
+    speaker: 'photis', present: [...TRIAL], learns: ['wineskins_explained', 'owl_meeting_tonight'],
     appear: ['fulvia'], leave: [...TRIAL], transition: 'card', date: null, flags: [], branch: null,
-    question: 'Master: the aedile, Lucius and the crowd vanish in one frame when the trial ends (the same bug the procession had). Script: Lucius sets up the evening, then narration and a card. Card wording? And is "come tonight" the right hook for the owl scene?',
   },
 
   // ------------------------------------------------------------ Noctua (the night of the 25th)
 
+  // You knock at Milo's door after the trial: card, Vesper · 25 March · evening. The street goes dusky; inside the house is dark and Milo has gone to bed.
+  {
+    id: 'noctua.evening', title: 'Evening at Milo\'s door', where: 'via', after: ['hilaria.crowd_disperses'],
+    speaker: null, present: [], learns: [],
+    appear: [], leave: [], transition: 'card', date: null, flags: ['owlEvening'], branch: null,
+  },
   // At Milo's after dark, through a crack in Pamphile's door: she rubs on an ointment and turns into an owl. Lucius wants to fly too. You can't read the label on her box.
   {
-    id: 'noctua.owl', title: 'Watch Pamphile become an owl', where: 'miloDomus', after: ['hilaria.crowd_disperses'],
+    id: 'noctua.owl', title: 'Watch Pamphile become an owl', where: 'miloDomus', after: ['noctua.evening'],
     speaker: 'photis', encounter: 'noctua', present: ['photis', 'lucius'],
     learns: ['pamphile_is_owl', 'lucius_wants_to_fly', 'label_unreadable'],
     appear: [], leave: [], transition: 'none', date: null, flags: ['sawOwl'], branch: null,
-    question: 'The doc says "that night"; the quest says "after dark"; but master goes straight from the trial (daytime) to this scene with no evening card or night lighting. Add an evening transition (a card, or the house going dark)? Also Milo stands in the atrium through this and the transformation: should he be asleep (absent) at night?',
   },
 
   // ------------------------------------------------------------ Asinus! (26 March)
@@ -319,19 +323,18 @@ const beats = [
     speaker: null, present: [], learns: ['lucius_has_box'],
     appear: [], leave: [], transition: 'none', date: null, flags: [], branch: null,
   },
-  // At Milo's: "Ecce pyxis! Nunc avis erō." Lucius rubs on the ointment; his ears grow; a flash; a grey donkey says "Ō!"
+  // At Milo's: Lucius already has the box. "Ecce pyxis! Nunc avis erō." Lucius rubs on the ointment; his ears grow; a flash; a grey donkey says "Ō!"
   {
     id: 'asinus.transformation', title: 'Lucius turns into a donkey', where: 'miloDomus', after: ['asinus.message'],
     speaker: 'lucius', present: ['lucius', 'photis'], learns: ['lucius_is_donkey'],
     appear: ['donkeyHere'], leave: ['lucius'], transition: 'none', date: null, flags: ['luciusDonkey'], branch: null,
-    question: 'The doc\'s s1_asinus starts "Photis brings the box", the wrong one. On master Lucius already has it when you arrive. Should Photis hand it over on screen?',
   },
-  // Photis: "Ō mē miseram! Pyxidem errāvī!" Roses will cure him (it's March: no roses). Take him to Avus's before Milo sells him. "Venī, Lūcī!"
+  // Photis: "Ō mē miseram! Pyxidem errāvī!" Roses will cure him (it's March: no roses). Take him to Avus's before Milo sells him. "Venī, Lūcī!" The encounter's closing fade covers the swap from the standing donkey to the one who follows you.
   {
     id: 'asinus.cure', title: 'Photis: roses will cure him', where: 'miloDomus', after: ['asinus.transformation'],
     speaker: 'photis', encounter: 'asinus', present: ['photis', 'donkeyHere'],
     learns: ['roses_cure', 'take_donkey_to_avus'],
-    appear: ['follow_donkey'], leave: ['donkeyHere'], transition: 'none', date: null, flags: ['knowsCure'], branch: null,
+    appear: ['follow_donkey'], leave: ['donkeyHere'], transition: 'fade', date: null, flags: ['knowsCure'], branch: null,
   },
   // The donkey follows you one step behind, out of Milo's and across the street.
   {
@@ -345,12 +348,11 @@ const beats = [
     speaker: 'avus', present: ['avus', 'donkey'], learns: ['donkey_in_stable'],
     appear: ['donkey'], leave: ['follow_donkey'], transition: 'walk', date: null, flags: ['donkeyHome'], branch: null,
   },
-  // Card: Nox. Crashes, torches, hooves. "LATRŌNĒS! Asinum capiunt!" The street is empty; "Ō! Ō!" fades toward Vesuvius.
+  // Card: Nox. The robbers break into Avus's stable (as coded). Crashes, torches, hooves. "LATRŌNĒS! Asinum capiunt!" The street is empty; "Ō! Ō!" fades toward Vesuvius.
   {
     id: 'asinus.robbers', title: 'Robbers take Lucius', where: 'avusDomus', after: ['asinus.stable'],
     speaker: 'avus', present: ['avus'], learns: ['robbers_took_lucius', 'robbers_on_vesuvius'],
     appear: [], leave: ['donkey'], transition: 'card', date: null, flags: ['robbed'], branch: null,
-    question: 'The doc: "Robbers break in and drive him off with Milo\'s money" (Milo\'s house, as in the novel, and Milo\'s money is gone). Master: they take him from Avus\'s stable, and Milo\'s money isn\'t mentioned. Which? (Milo losing his money matters for Photis\'s price and Stage II.)',
   },
   // All required Stage I quests are done: the stage-complete screen.
   {

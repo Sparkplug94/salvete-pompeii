@@ -194,6 +194,26 @@ test('TALK: a step that says to talk to someone needs a line from them', () => {
   assert.deepEqual(f, []);
 });
 
+test('ORDER: a beat with a speaker or a line needs that line, not just its flags', () => {
+  const s = script();
+  // the "leave" beat is matched by its flag; now it also wants Lucius to say goodbye
+  s.beats[2] = { ...s.beats[2], speaker: 'lucius', line: 'Venī posteā' };
+  let f = fails(checkStory(run(), s), 'ORDER');
+  assert.equal(f.length, 1);
+  assert.match(f[0].msg, /no line from lucius “Venī posteā”/);
+  const ev = run();
+  ev.splice(ev.length - 3, 0, { t: 5800, type: 'say', mode: 'world', speaker: 'lucius', name: 'Lūcius', text: 'Ad domum Milōnis eō. Venī posteā!' });
+  assert.deepEqual(fails(checkStory(ev, s), 'ORDER'), []);
+  // a narration marker (speaker null): matched only by that narration
+  const n = script();
+  n.beats.push(beat({ id: 'chase', where: 'via', after: ['leave'], line: 'Severus' }));
+  f = fails(checkStory(run(), n), 'ORDER');
+  assert.ok(f.some((r) => r.beat === 'chase' && /no narration “Severus”/.test(r.msg)));
+  const ev2 = run();
+  ev2.push({ t: 7000, type: 'say', mode: 'world', speaker: null, text: 'Severus, the aedile’s man, turns round.' });
+  assert.deepEqual(fails(checkStory(ev2, n), 'ORDER'), []);
+});
+
 test('script.checks limits the rules', () => {
   const ev = run().filter((e) => e.kind !== 'card');
   assert.ok(fails(checkStory(ev, script())).length > 0);

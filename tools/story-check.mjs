@@ -30,6 +30,11 @@
 // Beats are matched by encounter task id (branch beats also need their flags),
 // else by flags set, else by map plus speaker (a world line from the speaker
 // while the player is on `where`; speaker null: the player is on `where`).
+// A beat's optional `line` (a text fragment) must be said: by its speaker, or
+// as narration when the speaker is null. A beat that isn't an encounter but
+// has a speaker or a `line` needs that line even when its flags matched it
+// (within LINE_WINDOW of the flags), so flags alone can't stand in for a
+// scene the player never saw.
 
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
@@ -49,6 +54,7 @@ const NEAR = 1500; // a line "around" an in-plain-sight change
 // A quest step shown in the same refresh as its beat (e.g. on the map load
 // that matches it) counts as after it.
 const MOMENT = 500;
+const LINE_WINDOW = 15000;
 
 const plain = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const words = (s) => plain(s).replace(/[^a-z0-9]+/g, ' ').trim();
@@ -83,6 +89,10 @@ export function checkStory(input, script, opts = {}) {
   }
   const inEncounter = (t) => encounters.some((x) => x.start <= t && t <= x.end);
   const worldSays = events.filter((e) => e.type === 'say' && !inEncounter(e.t));
+  // A world line that fits beat b (its speaker or narration, its `line`).
+  const fits = (b, e) => (b.speaker ? same(e.speaker, b.speaker) : !e.speaker)
+    && (!b.line || words(e.text).includes(words(b.line)))
+    && mapAt(e.t) === b.where;
 
   // -------------------------------------------------------- the beat graph
   const beats = script.beats ?? [];
@@ -137,8 +147,8 @@ export function checkStory(input, script, opts = {}) {
     let hi = Infinity;
     for (const d of descendants(b.id)) if (match.get(d)?.strong) hi = Math.min(hi, match.get(d).t);
     let t = null;
-    if (b.speaker) {
-      const e = worldSays.find((s) => s.t >= lo && s.t <= hi && same(s.speaker, b.speaker) && mapAt(s.t) === b.where);
+    if (b.speaker || b.line) {
+      const e = worldSays.find((s) => s.t >= lo && s.t <= hi && fits(b, s));
       t = e?.t ?? null;
     } else if (lo > -Infinity && mapAt(lo) === b.where) t = lo;
     else t = maps.find((m) => m.id === b.where && m.t >= lo && m.t <= hi)?.t ?? null;
@@ -166,9 +176,17 @@ export function checkStory(input, script, opts = {}) {
   for (const b of scoped) {
     const m = match.get(b.id);
     if (!m) {
-      const why = b.encounter ? `no ${b.encounter} encounter${b.branch && b.flags?.length ? ` setting ${b.flags.join(', ')}` : ''}` : b.flags?.length && !b.flags.every((f) => flagAt.has(f)) ? `flags never set: ${b.flags.filter((f) => !flagAt.has(f)).join(', ')}${b.speaker ? `, and no line from ${b.speaker} on ${b.where}` : ''}` : b.speaker ? `no line from ${b.speaker} on ${b.where}` : `the player never reached ${b.where}`;
+      const who = `${b.speaker ? `line from ${b.speaker}` : 'narration'}${b.line ? ` “${b.line}”` : ''} on ${b.where}`;
+      const why = b.encounter ? `no ${b.encounter} encounter${b.branch && b.flags?.length ? ` setting ${b.flags.join(', ')}` : ''}` : b.flags?.length && !b.flags.every((f) => flagAt.has(f)) ? `flags never set: ${b.flags.filter((f) => !flagAt.has(f)).join(', ')}${b.speaker || b.line ? `, and no ${who}` : ''}` : b.speaker || b.line ? `no ${who}` : `the player never reached ${b.where}`;
       add('ORDER', 'FAIL', b.id, `missing: ${why}`);
       continue;
+    }
+    if (m.how === 'flags' && (b.speaker || b.line)) {
+      const lo = lowerBound(b);
+      if (!worldSays.some((e) => e.t >= lo && e.t <= m.t + LINE_WINDOW && fits(b, e))) {
+        add('ORDER', 'FAIL', b.id, `its flags are set, but there is no ${b.speaker ? `line from ${b.speaker}` : 'narration'}${b.line ? ` “${b.line}”` : ''} on ${b.where}`, [m.t]);
+        continue;
+      }
     }
     const late = (b.after ?? []).filter((a) => byId.has(a) && inScope(byId.get(a)) && match.has(a) && match.get(a).t > m.t);
     if (late.length) add('ORDER', 'FAIL', b.id, `happens before ${late.join(', ')}`, [m.t, ...late.map((a) => match.get(a).t)]);
@@ -239,11 +257,17 @@ export function checkStory(input, script, opts = {}) {
   for (const b of matched) {
     const m = match.get(b.id);
     const later = snaps.filter((s) => s.map === b.where && s.t >= m.t);
+    // A beat matched by a line can come just after the arrival it is about
+    // (Severus is there when the fade lifts, then shouts): an arrival counts
+    // from the end of the beats it comes after.
+    const lo = lowerBound(b);
+    const since = m.how === 'speaker' && lo > -Infinity ? snaps.filter((s) => s.map === b.where && s.t >= lo) : later;
     for (const [kind, list, want] of [['leave', b.leave ?? [], false], ['appear', b.appear ?? [], true]]) {
       for (const n of list) {
-        const hit = later.find((s) => s.set.has(canon(n)) === want);
+        const pool = want ? since : later;
+        const hit = pool.find((s) => s.set.has(canon(n)) === want);
         if (hit) add('CHANGE', 'PASS', b.id, `${n} ${kind === 'leave' ? 'left' : 'appeared on'} ${b.where}`, [hit.t]);
-        else if (later.length) add('CHANGE', 'FAIL', b.id, `${n} should ${kind} ${b.where} but is still ${want ? 'absent' : 'there'}`, [m.t, later.at(-1).t]);
+        else if (pool.length) add('CHANGE', 'FAIL', b.id, `${n} should ${kind} ${b.where} but is still ${want ? 'absent' : 'there'}`, [m.t, pool.at(-1).t]);
         else add('CHANGE', 'WARN', b.id, `${n} should ${kind} ${b.where}; the run never showed ${b.where} again to tell`, [m.t]);
       }
     }

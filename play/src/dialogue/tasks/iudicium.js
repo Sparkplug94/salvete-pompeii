@@ -1,5 +1,6 @@
 // Gradus I · The Hilaria (25 March): Lucius "killed three robbers" at Milo's
-// door last night. The town puts him on trial in the Forum for a joke.
+// door last night (you walked him home and saw it, in the dark). The town
+// puts him on trial in the Forum for a joke.
 
 export default {
   id: 'iudicium',
@@ -27,7 +28,7 @@ export default {
     },
     corpora: {
       say: ['Ecce corpora! Spectā!', 'Here are the bodies! Look!'],
-      narrate: 'You lift the sheet. Underneath lie three fat goatskin wineskins, each with a stab hole in its side, slowly leaking wine onto the paving.',
+      narrate: 'You lift the sheet. Underneath lie three fat wineskins of shaggy black goatskin, each with a stab hole in its side, slowly leaking wine onto the paving. Each one is missing a lock of hair.',
       task: 'Look at the “bodies”. What are they really?',
       step: {
         type: 'choice',

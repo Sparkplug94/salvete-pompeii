@@ -28,17 +28,17 @@ function grid() {
 // The trial morning lasts until the crowd goes home (trialOver, under a card).
 const trial = (s) => s.flags.hilariaDay && !s.flags.trialOver;
 
-// After the verdict: the town laughs, Photis owns up (the "robbers" were
-// wineskins brought to life by her mistake) and asks you to come tonight.
+// After the verdict: the town laughs, and Photis owns up in one line (the
+// player saw her cut the goat hair on the 24th) and asks you to come tonight.
 // The crowd goes home under a card, so nobody vanishes in plain view.
 async function afterTrial(api, world) {
   await api.say([
     N('The whole forum is laughing. The aedile wipes his eyes and announces that the town will put up a statue of Lucius, the slayer of wineskins.'),
     L('Lūcius', 'Statuam habeō? Hahae!', 'I get a statue? Ha!'),
     N('Photis pushes through the crowd to you, red in the face.'),
-    L('Phōtis', 'Ō mē miseram! Errāvī!', 'Oh, poor me! I made a mistake!'),
-    N('Pamphile, Milo’s wife, wanted a lock of a young man’s hair for a spell. Photis couldn’t get one, so she brought her some goat hair, cut from three wineskins. In the night the spell worked on the wineskins: they came knocking at Milo’s door, and Lucius fought them.'),
-    L('Phōtis', 'Pamphilē mīra est. Hodiē vesperī ad domum Milōnis venī, et spectā!', 'Pamphile is strange. Come to Milo’s house this evening, and watch!'),
+    L('Phōtis', 'Ō mē miseram! Errāvī! Capillī caprīnī...', 'Oh, poor me! I got it wrong! The goat hair…'),
+    N('She doesn’t need to say more. Pamphile’s spell worked on the hair it was given, and the wineskins came looking for her.'),
+    L('Phōtis', 'Tacē! Pamphilē mīra est. Hodiē vesperī ad domum Milōnis venī, et spectā!', 'Quiet! Pamphile is strange. Come to Milo’s house this evening, and watch!'),
   ]);
   await api.card({ title: 'Hilaria', sub: 'The crowd goes home laughing.' }, () => {
     api.flag('trialOver');

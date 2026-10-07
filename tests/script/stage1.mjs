@@ -49,8 +49,11 @@
 //     a night in the cell is one night only and moves no story day.
 //   - Pushing past Milo: an angry welcome, and he charges double later; no chase.
 //   - Photis is a short encounter of her own (task 'photis').
-//   - After the trial Photis owns up (goat hair from the wineskins) and asks
-//     you to come in the evening; an evening card comes before the owl, and
+//   - The wineskins are set up before the trial (dramatic irony, approved
+//     2026-10-06): Photis's hair errand on the 24th, then the night walk home
+//     with drunk Lucius, who stabs three dark shapes at Milo's door. After
+//     the trial Photis owns up in one line ("Errāvī! Capillī caprīnī…") and
+//     asks you to come in the evening; an evening card comes before the owl, and
 //     Milo is asleep (absent) at night.
 //   - Lucius already has the box when you arrive on the 26th, and the robbers
 //     take him from Avus's stable (as coded; to be decided by playtesting).
@@ -360,17 +363,17 @@ const beats = [
     speaker: null, present: [...TRIAL], learns: ['three_bodies'],
     appear: [], leave: [], transition: 'fade', date: null, flags: ['trialIntro'], branch: null,
   },
-  // The mock trial. Narration: the charge (last night Lucius came home drunk and stabbed three "robbers" at Milo's door). Defend him; "Ecce corpora!"; narration: you lift the sheet, three goatskin wineskins with stab holes, leaking wine; "Utrēs sunt!"; "Lūcius statuam habēbit!"
+  // The mock trial. Narration: the charge (last night Lucius came home drunk and stabbed three "robbers" at Milo's door; the player was there). Defend him; "Ecce corpora!"; narration: you lift the sheet, three shaggy black goatskin wineskins with stab holes, leaking wine, each missing a lock of hair (the player knows why); "Utrēs sunt!"; "Lūcius statuam habēbit!"
   {
     id: 'hilaria.trial', title: 'Defend Lucius: the robbers are wineskins', where: 'forum', after: ['hilaria.forum'],
     speaker: 'aedilis', encounter: 'iudicium', present: [...TRIAL],
     learns: ['robbers_were_wineskins', 'lucius_statue'],
     appear: [], leave: [], transition: 'none', date: null, flags: ['hilaria'], branch: null,
   },
-  // The town laughs and votes the statue. Photis owns up: Pamphile wanted a young man's hair for a spell, Photis brought goat hair cut from three wineskins, and the wineskins came to Milo's door. "Hodiē vesperī ad domum Milōnis venī, et spectā!" Then narration and a card (Hilaria · the crowd goes home laughing); everyone goes under the card, and Fulvia is back in the Forum.
+  // The town laughs and votes the statue. Photis owns up in one line, since the player saw the errand: "Errāvī! Capillī caprīnī..." Narration: the spell worked on the hair it was given. "Hodiē vesperī ad domum Milōnis venī, et spectā!" Then narration and a card (Hilaria · the crowd goes home laughing); everyone goes under the card, and Fulvia is back in the Forum.
   {
     id: 'hilaria.crowd_disperses', title: 'The crowd breaks up', where: 'forum', after: ['hilaria.trial'],
-    speaker: 'photis', present: [...TRIAL], learns: ['wineskins_explained', 'owl_meeting_tonight'],
+    speaker: 'photis', line: 'Capillī caprīnī', present: [...TRIAL], learns: ['wineskins_explained', 'owl_meeting_tonight'],
     appear: ['fulvia'], leave: [...TRIAL], transition: 'card', date: null, flags: [], branch: null,
   },
 

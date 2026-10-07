@@ -4,7 +4,9 @@ Work queued by the orchestrator. Read CLAUDE.md first. Pick a task up on its
 own branch off `origin/master`. It merges only after `npm test`,
 `npm run story-check` (0 FAIL) and a reviewer read of the transcript `.md`.
 
-## 1. Stage I: set up the wineskins before the trial (approved 2026-10-06)
+## 1. Stage I: set up the wineskins before the trial (approved 2026-10-06) · DONE
+
+**Done (branch `wineskins`):** on 24 March Photis's hair errand (task `capillus`: tōnsor, capillus caprīnus, Tacē!), that night you walk drunk Lucius home and he stabs three dark shapes at Milo's door (card, follower, fade), and after the trial Photis owns up in one line ("Errāvī! Capillī caprīnī…").
 
 Playtest feedback: Photis explaining the goat-hair mix-up *after* the trial
 makes no sense to anyone who doesn't know the Golden Ass. The fix is

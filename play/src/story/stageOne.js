@@ -11,7 +11,7 @@ export const N = (en) => ({ text: en }); // narration
 const DAYS = [
   { flag: 'day2', after: 'metAvus', woke: 'isisWake', title: 'a.d. III Nōn. Mārt.', sub: '5 March · the Nāvigium Īsidis' },
   { flag: 'errandDay', after: 'miloWelcome', woke: 'photisCalls', title: 'a.d. IX Kal. Apr.', sub: '24 March, nineteen days later · the day before the Hilaria' },
-  { flag: 'hilariaDay', after: 'errandOver', woke: 'trialNews', title: 'a.d. VIII Kal. Apr.', sub: '25 March · the Hilaria' },
+  { flag: 'hilariaDay', after: 'nightDone', woke: 'trialNews', title: 'a.d. VIII Kal. Apr.', sub: '25 March · the Hilaria' },
   { flag: 'owlNext', after: 'sawOwl', woke: 'boxNews', title: 'a.d. VII Kal. Apr.', sub: '26 March · evening' },
 ];
 

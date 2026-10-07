@@ -8,7 +8,9 @@ const F = (s) => s.flags;
 // Lucius lives here from the procession until the ointment, but on the trial
 // morning he is in the Forum.
 const trialMorning = (f) => f.hilariaDay && !f.trialOver;
-const lucius = (s) => F(s).sawProcession && !F(s).luciusDonkey && !trialMorning(F(s));
+// On the night of the 24th he is out at dinner, then walking home with you.
+const nightOut = (f) => f.errandOver && !f.nightDone;
+const lucius = (s) => F(s).sawProcession && !F(s).luciusDonkey && !trialMorning(F(s)) && !nightOut(F(s));
 // Milo goes to bed early (lamp oil costs money): from the evening of the 25th
 // until the robbers he is asleep, not in the atrium.
 const miloAwake = (s) => !(F(s).owlEvening && !F(s).robbed);

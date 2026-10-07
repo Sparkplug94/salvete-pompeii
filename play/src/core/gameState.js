@@ -96,6 +96,8 @@ export const QUESTS = [
     ['Go back to Avus’s and sleep', 'photisCalls'],
     // errandOver: the hair errand is done and Photis has gone back to Milo's.
     ['Go out to the street: Photis is waiting for you', 'errandOver'],
+    ['This evening, fetch Lucius from his dinner near the Forum (east along the main street)', 'luciusFetched'],
+    ['Walk Lucius home to Milo’s door (across the street from the fountain)', 'nightDone'],
     // trialNews: Avus has woken you with the news of the trial.
     ['Go home to Avus’s and get some sleep before the morning', 'trialNews'],
     ['Go to the Forum: Lucius is on trial at the Hilaria', 'hilaria'],

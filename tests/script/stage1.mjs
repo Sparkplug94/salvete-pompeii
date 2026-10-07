@@ -307,11 +307,44 @@ const beats = [
     appear: [], leave: ['photis'], transition: 'fade', date: null, flags: ['errandOver'], branch: null,
   },
 
+  // ------------------------------------------------------------ Nox (the night of the 24th)
+
+  // Head east toward the Forum: card, Nox · 24 March · the night before the Hilaria. Under it, Lucius (very drunk, as your follower) and three dark shapes at Milo's door arrive on the street. Narration: Lucius comes out of the dinner singing.
+  {
+    id: 'night.falls', title: 'Night: fetch Lucius from dinner', where: 'via', after: ['errand.photis_leaves'],
+    speaker: null, line: 'the dinner is over', present: ['follow_lucius'], learns: ['night_before_hilaria'],
+    appear: ['follow_lucius', 'umbra1', 'umbra2', 'umbra3'], leave: [], transition: 'card', date: null, flags: ['nightWalk'], branch: null,
+  },
+  // Lucius: "Vīnum bonum... multum vīnum! Ubi est domus Milōnis? Dūc mē!"
+  {
+    id: 'night.drunk', title: 'Lucius is very drunk', where: 'via', after: ['night.falls'],
+    speaker: 'follow_lucius', line: 'Dūc mē', present: ['follow_lucius'], learns: ['lucius_drunk'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['luciusFetched'], branch: null,
+  },
+  // You walk him down the dark street toward Milo's door, Lucius one step behind you.
+  {
+    id: 'night.walk', title: 'Walk Lucius home', where: 'via', after: ['night.drunk'],
+    speaker: null, present: ['follow_lucius'], learns: [],
+    appear: [], leave: [], transition: 'walk', date: null, flags: [], branch: null,
+  },
+  // Near the door: three big dark shapes are banging to get in. In the dark you can't tell what they are. Lucius: "Latrōnēs! Trēs latrōnēs!"
+  {
+    id: 'night.shapes', title: 'Three dark shapes at Milo\'s door', where: 'via', after: ['night.walk'],
+    speaker: null, line: 'three big dark shapes', present: ['follow_lucius', 'umbra1', 'umbra2', 'umbra3'], learns: ['shapes_at_door'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sawShapes'], branch: null,
+  },
+  // Lucius draws his sword and stabs all three; they collapse. "Trēs latrōnēs necāvī!" A fade: he is inside, the shapes are gone, the street is dark. Something drips.
+  {
+    id: 'night.stab', title: 'Lucius stabs all three', where: 'via', after: ['night.shapes'],
+    speaker: 'follow_lucius', line: 'Trēs latrōnēs necāvī', present: ['follow_lucius', 'umbra1', 'umbra2', 'umbra3'], learns: ['lucius_stabbed_three'],
+    appear: [], leave: ['follow_lucius', 'umbra1', 'umbra2', 'umbra3'], transition: 'fade', date: null, flags: ['nightDone'], branch: null,
+  },
+
   // ------------------------------------------------------------ Hilaria (25 March)
 
   // Sleep at Avus's. Card: a.d. VIII Kal. Apr. · 25 March · the Hilaria.
   {
-    id: 'hilaria.sleep', title: 'Sleep through to the Hilaria', where: 'avusDomus', after: ['errand.photis_leaves'],
+    id: 'hilaria.sleep', title: 'Sleep through to the Hilaria', where: 'avusDomus', after: ['night.stab'],
     speaker: null, present: ['avus'], learns: [],
     appear: [], leave: [], transition: 'card', date: 'hilariaDay', flags: ['hilariaDay'], branch: null,
   },
@@ -431,8 +464,10 @@ const quests = [
   // s1_hilaria: the trial is news only after Avus wakes you.
   { id: 's1_hilaria', step: 0, text: 'Go back to Avus’s and sleep', showAfter: 'milo.welcome', requires: ['lucius_settled'] },
   { id: 's1_hilaria', step: 1, text: 'Go out to the street: Photis is waiting for you', showAfter: 'errand.wake', requires: ['photis_waiting'] },
-  { id: 's1_hilaria', step: 2, text: 'Go home to Avus’s and get some sleep before the morning', showAfter: 'errand.photis_leaves', requires: ['goat_hair_from_wineskins'] },
-  { id: 's1_hilaria', step: 3, text: 'Go to the Forum: Lucius is on trial at the Hilaria', showAfter: 'hilaria.wake', requires: ['lucius_on_trial'] },
+  { id: 's1_hilaria', step: 2, text: 'This evening, fetch Lucius from his dinner near the Forum (east along the main street)', showAfter: 'errand.photis_leaves', requires: ['lucius_dinner_tonight'] },
+  { id: 's1_hilaria', step: 3, text: 'Walk Lucius home to Milo’s door (across the street from the fountain)', showAfter: 'night.drunk', requires: ['lucius_drunk'] },
+  { id: 's1_hilaria', step: 4, text: 'Go home to Avus’s and get some sleep before the morning', showAfter: 'night.stab', requires: ['lucius_stabbed_three'] },
+  { id: 's1_hilaria', step: 5, text: 'Go to the Forum: Lucius is on trial at the Hilaria', showAfter: 'hilaria.wake', requires: ['lucius_on_trial'] },
   // s1_noctua (the doc's "try to read the label" happens inside the noctua encounter)
   { id: 's1_noctua', step: 0, text: 'Meet Photis in Milo’s house after dark', showAfter: 'hilaria.crowd_disperses', requires: ['photis_met', 'owl_meeting_tonight'] },
   // s1_asinus: nothing about a donkey until there is one.

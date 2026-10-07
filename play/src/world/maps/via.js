@@ -83,6 +83,46 @@ async function photisErrand(api, world, npc) {
   });
 }
 
+// 24 March, night: walk drunk Lucius home from his dinner near the Forum.
+// Going east toward the Forum after the errand brings the night (a card), and
+// Lucius follows you (companion.js). Near Milo's door three dark shapes are
+// banging to get in; Lucius stabs them, and a fade covers the rest.
+const nightWalk = (s) => s.flags.nightWalk && !s.flags.nightDone;
+const night = (s) => s.flags.nightWalk && !s.flags.hilariaDay;
+
+async function nightFalls(api, world) {
+  await api.card({ title: 'Nox', sub: '24 March · the night before the Hilaria' }, () => {
+    api.flag('nightWalk');
+    world.refreshNpcs();
+  });
+  await api.say([
+    N('Night. At a house near the Forum the dinner is over, and Lucius comes out singing, holding on to the doorpost. He has drunk a great deal of wine.'),
+    L('Lūcius', '{NAME}! Salvē, {AMICE}! Vīnum bonum... multum vīnum!', '{NAME}! Hello, my friend! Good wine… lots of wine!'),
+    L('Lūcius', 'Ubi est domus Milōnis? Dūc mē!', 'Where is Milo’s house? Lead me!'),
+  ]);
+  api.flag('luciusFetched');
+}
+
+async function shapesAtDoor(api, world) {
+  api.flag('sawShapes');
+  await api.say([
+    N('At Milo’s door, three big dark shapes are banging to get in. Thump. Thump. Thump. In the dark you can’t make out a face, only round, heavy bodies.'),
+    L('Lūcius', 'Quid? Latrōnēs! Trēs latrōnēs!', 'What? Robbers! Three robbers!'),
+    L('Lūcius', 'Abīte, latrōnēs! Ego Lūcius sum!', 'Go away, robbers! I am Lucius!'),
+    N('The shapes don’t go. They lurch toward his voice. Lucius draws his sword.'),
+  ]);
+  api.sfx('flash');
+  await api.say([
+    N('He stabs the first, then the second, then the third. Each one sags with a long, wet sigh and sinks to the paving.'),
+    L('Lūcius', 'Trēs latrōnēs necāvī! Nunc... dormiō.', 'I’ve killed three robbers! Now… I sleep.'),
+  ]);
+  await api.fade(() => {
+    api.flag('nightDone');
+    world.refreshNpcs();
+  });
+  await api.say([N('When you look again, Lucius has stumbled inside and bolted the door. The street is dark and quiet. Somewhere, something drips. Time to go home to bed.')]);
+}
+
 async function lampSeller(api, world, npc) {
   const s = world.state;
   if (procession(s) && s.flags.needLamp && !s.flags.haveLamp) {
@@ -100,6 +140,14 @@ async function miloDoor(api, world) {
   const f = world.state.flags;
   if (!f.sawProcession) {
     await api.say([N('A heavy door with a bronze knocker. Nobody answers.')]);
+    return;
+  }
+  if (nightWalk(world.state)) {
+    await shapesAtDoor(api, world);
+    return;
+  }
+  if (f.nightDone && !f.hilariaDay) {
+    await api.say([N('The door is bolted. Inside, someone is snoring.')]);
     return;
   }
   if (!f.metMilo) {
@@ -123,7 +171,7 @@ export default {
   id: 'via',
   name: { zh: 'Via', py: 'the main street', en: 'Pompeii · the main street' },
   music: 'lane',
-  ambient: (s) => (evening(s) ? 'dusk' : 'day'),
+  ambient: (s) => (night(s) ? 'night' : evening(s) ? 'dusk' : 'day'),
   grid,
   spawn: { x: 1, y: 7, dir: 'right' },
   pigeons: [[8, 7], [27, 8]],
@@ -151,6 +199,8 @@ export default {
     ], when: (s) => !s.flags.robbed },
     // the hair errand (24 March)
     { id: 'photis', char: 'photis', x: 12, y: 6, dir: 'left', name: 'Phōtis', when: errand, talk: (api, w, npc) => photisErrand(api, w, npc) },
+    // the night of the 24th: three dark shapes at Milo's door
+    ...[12, 13, 14].map((x, i) => ({ id: `umbra${i + 1}`, char: 'umbra', x, y: 9, dir: 'up', name: 'Umbra', when: nightWalk })),
     // the Isis procession (5 March)
     { id: 'lucius', char: 'lucius', x: 24, y: 7, dir: 'left', name: 'Lūcius', when: procession, talk: (api, w, npc) => luciusProcession(api, w, npc) },
     { id: 'lucernarius', char: 'lucernarius', x: 21, y: 5, dir: 'down', name: 'Mercātor', talk: (api, w, npc) => lampSeller(api, w, npc) },
@@ -162,7 +212,9 @@ export default {
   ],
   warps: [
     ...[6, 7, 8].map((y) => ({ x: 0, y, to: 'portus', tx: 14, ty: 2, dir: 'down', style: 'fade' })),
-    ...[6, 7, 8].map((y) => ({ x: W - 1, y, to: 'forum', tx: 1, ty: 10, dir: 'right', style: 'fade' })),
+    // After Photis's errand, heading for the Forum brings the night and Lucius.
+    ...[6, 7, 8].map((y) => ({ x: W - 1, y, script: (api, world) => nightFalls(api, world), when: (w) => w.state.flags.errandOver && !w.state.flags.nightWalk })),
+    ...[6, 7, 8].map((y) => ({ x: W - 1, y, to: 'forum', tx: 1, ty: 10, dir: 'right', style: 'fade', when: (w) => !night(w.state) })),
     { x: DOORS.bakery, y: 4, to: 'pistrinumMap', tx: 4, ty: 6, dir: 'up', style: 'fade' },
     { x: DOORS.avus, y: 4, to: 'avusDomus', tx: 5, ty: 8, dir: 'up', style: 'fade', when: (w) => w.state.flags.knowsAvus || w.state.flags.metAvus },
     { x: DOORS.milo, y: 10, script: (api, world) => miloDoor(api, world) },
@@ -174,6 +226,11 @@ export default {
     φ: [N('A street fountain. The water pours from a carved head into a stone basin. Pompeii has dozens of these.')],
     σ: [N('Stepping stones, so you can cross without stepping in what the street carries. The cart wheels go between them.')],
     ξ: [N('Wooden shutters. At night the shops close them; in the day they fold back.')],
+  },
+  // A lamp over Milo's door and the glow of the fountain, for the night walk.
+  lights: [{ x: 13.5, y: 10.2, r: 46, color: 'rgba(255,170,90,0.55)' }, { x: 14.5, y: 5.8, r: 30 }],
+  onStep(world, api, x, y) {
+    if (nightWalk(world.state) && !world.state.flags.sawShapes && Math.abs(x - 13) + Math.abs(y - 9) <= 2) world.run((a) => shapesAtDoor(a, world));
   },
   onEnter(world, api) {
     const f = world.state.flags;

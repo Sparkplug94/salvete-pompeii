@@ -889,6 +889,9 @@ Object.assign(CHARACTERS, {
   nauta: { skin: P.skin3, hair: P.hairBlack, hairStyle: 'short', ...T('#5a7a9a'), hat: 'petasus', hatColor: '#8a6a3a' },
   lucernarius: { skin: P.skin2, hair: P.hairGrey, hairStyle: 'short', blush: false, ...T('#8a5a2b', { accent: '#c9a46a' }), topStyle: 'apron', beard: true },
   latro: { skin: P.skin3, hair: '#2a2020', hairStyle: 'spiky', blush: false, ...T('#4a4038', { accent: '#2a201a' }) },
+  // 24 March, night: the three dark shapes at Milo's door (the wineskins,
+  // though nobody can tell in the dark). Black from head to foot.
+  umbra: { skin: '#2b2427', hair: '#1d181a', hairStyle: 'bald', blush: false, ...T('#241e21', { accent: '#1d181a' }), shoes: '#1d181a' },
   donkey: { kind: 'donkey' },
 });
 

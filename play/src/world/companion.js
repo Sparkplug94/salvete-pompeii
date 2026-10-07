@@ -1,6 +1,7 @@
 // Pokémon-style followers: during some quests a friend walks one step behind
 // you, through streets and doors. Who follows is derived from story flags
 // (no extra save state):
+//   Lucius, very drunk   from his dinner to Milo's door, 24 March  (nightWalk → nightDone)
 //   the donkey (Lucius)  from Milo's house to Avus's stable  (knowsCure → donkeyHome)
 
 import { NPC, DELTA } from './entities.js';
@@ -10,6 +11,8 @@ const L = (speaker, la, en) => ({ speaker, zh: la, py: '', en });
 
 export function companionOf(state) {
   const f = state.flags;
+  // Drunk Lucius, on the night before the Hilaria.
+  if (f.nightWalk && !f.nightDone) return 'lucius';
   // Lucius the donkey, from Milo's house to Avus's stable.
   if (f.knowsCure && !f.donkeyHome) return 'donkey';
   return null;
@@ -17,6 +20,9 @@ export function companionOf(state) {
 
 // What each companion says when you talk to them, depending on where you are.
 const TALK = {
+  lucius(api) {
+    return api.say([L('Lūcius', 'Lūna... duae lūnae sunt! Hahae! Ubi est domus Milōnis?', 'The moon… there are two moons! Ha! Where is Milo’s house?'), { text: 'He leans on you heavily. Milo’s house is down the street, across from the fountain.' }]);
+  },
   donkey(api, world) {
     if (world.map.def.id === 'miloDomus') {
       return api.say([L('Asinus', 'Ō!', 'O!'), { text: 'He nods toward the door. He would like to leave before Milo sees him.' }]);
@@ -25,7 +31,7 @@ const TALK = {
   },
 };
 
-const NAMES = { donkey: 'Asinus' };
+const NAMES = { donkey: 'Asinus', lucius: 'Lūcius' };
 
 export class Follower extends NPC {
   constructor(cid, x, y, dir) {

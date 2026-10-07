@@ -377,6 +377,16 @@ await settle(); // she points you at tonight's dinner and goes back under a fade
 await expectFlag('errandOver');
 await snap('errand');
 
+// the night walk: east toward the Forum brings the night card and drunk
+// Lucius; walk him home to Milo's door, where three dark shapes are waiting
+await walkTo(39, 7);
+await settle();
+await expectFlag('nightWalk');
+await walkTo(13, 8);
+await settle(); // Lucius stabs the shapes; a fade
+await expectFlag('nightDone');
+await snap('night');
+
 // then sleep through to the Hilaria and the Forum
 await walkTo(11, 4);
 await settle();

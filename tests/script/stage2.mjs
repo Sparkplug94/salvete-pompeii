@@ -207,12 +207,18 @@ const beats = [
   {
     id: 'money.fullery', title: 'More days at the fullery', where: 'via', after: ['vestalia.price'], encounter: 'fullonica_iterum',
     speaker: 'pullus', present: ['pullus'], learns: [],
-    appear: [], leave: [], transition: 'none', date: null, flags: ['hasMillMoney'], branch: 'fullery',
+    appear: [], leave: [], transition: 'none', date: null, flags: ['fulleryAgain'], branch: 'fullery',
+  },
+  // The auction emptied the purse, so one day isn't enough: a “Postrīdiē” card, then ten jars and a new joke (fullonica_tertium) fill it.
+  {
+    id: 'money.fullery_next', title: 'Postrīdiē: the busiest day', where: 'via', after: ['money.fullery'], encounter: 'fullonica_tertium',
+    speaker: 'pullus', present: ['pullus'], learns: [],
+    appear: [], leave: [], transition: 'card', date: null, flags: ['hasMillMoney'], branch: 'fullery',
   },
 
   // ------------------------------------------------------------ 26 June
   {
-    id: 'news.wake', title: 'The day you promised Sabinus', where: 'avusDomus', after: ['money.vitis', 'money.fullery'],
+    id: 'news.wake', title: 'The day you promised Sabinus', where: 'avusDomus', after: ['money.vitis', 'money.fullery_next'],
     speaker: 'avus', present: ['avus'], learns: ['crier_in_forum'],
     appear: [], leave: [], transition: 'card', date: 'newsDay', flags: ['newsDay'], branch: null,
   },

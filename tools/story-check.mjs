@@ -4,7 +4,7 @@
 //
 // Usage: node tools/story-check.mjs <transcript.json> <script.mjs> [--branch steal]
 //          [--current-only] [--only ORDER,SPOILER] [--quiet]
-//   --branch   a preset (normal | steal, or script.branches[name]) or a comma
+//   --branch   a preset (normal | steal | push, or script.branches[name]) or a comma
 //              list of branch values (pay,buy). Default: the transcript's own
 //              branch, else normal.
 //   --current-only  rule d counts only the current objective, not every step
@@ -35,9 +35,10 @@ import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 
-// Map NPC ids that differ from the encounter/script id.
-export const ALIASES = { mercator: 'lucernarius' };
-export const BRANCH_PRESETS = { normal: ['pay', 'buy'], steal: ['pay', 'steal', 'caught'] };
+// Map NPC ids that differ from the encounter/script id (none in Stage I; a
+// script can add its own as `aliases`).
+export const ALIASES = {};
+export const BRANCH_PRESETS = { normal: ['pay', 'buy'], steal: ['pay', 'steal', 'caught'], push: ['pushedIn', 'buy'] };
 // How long after it starts each transition keeps the screen (mostly) covered,
 // in ms: the out phase plus half the in phase (play/src/world/transitions.js),
 // or the card's 2.6 s plus half its fade (hud.card). A change after that is

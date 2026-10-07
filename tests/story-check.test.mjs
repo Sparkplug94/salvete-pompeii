@@ -47,6 +47,7 @@ const script = (extra = {}) => ({
     beat({ id: 'leave', where: 'via', after: ['buy'], leave: ['lucius', 'priest1'], transition: 'card', flags: ['sawProcession'] }),
   ],
   quests: [{ id: 'q_lamp', step: 0, text: 'Buy a lamp from the lamp seller', showAfter: 'meet', requires: ['needs_lamp'] }],
+  aliases: { mercator: 'lucernarius' },
   ...extra,
 });
 

@@ -50,8 +50,9 @@ export function sync() {
     const prev = seenQuests.get(q.id);
     if (prev === cur) continue;
     if (prev === undefined) {
-      // The quest just opened: the tablet lists every step at once.
-      q.steps.forEach((st, k) => T.push({ t: now(), type: 'quest', id: q.id, step: k, text: st.text, current: k === i, listed: true }));
+      // The quest just opened: the tablet lists the steps already done and
+      // the current one (phoneUI hides later steps).
+      q.steps.forEach((st, k) => { if (i < 0 || k <= i) T.push({ t: now(), type: 'quest', id: q.id, step: k, text: st.text, current: k === i, listed: true }); });
     } else if (cur !== 'done') {
       T.push({ t: now(), type: 'quest', id: q.id, step: i, text: q.steps[i].text, current: true });
     }

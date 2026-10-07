@@ -20,6 +20,9 @@ const STEAL = process.argv.includes('--steal');
 const PUSH = process.argv.includes('--push');
 // Stage II: earn at the fullery before the auction, win it, and get the goat.
 const RICH = process.argv.includes('--rich');
+// Mārcus philosophus: the normal run, then the side line as a leg of its own
+// after the end of Stage II (the sailor in the Forum is there from the news).
+const MARCUS = process.argv.includes('--marcus');
 const OUT = new URL('./out/', import.meta.url).pathname;
 await mkdir(OUT, { recursive: true });
 
@@ -43,7 +46,7 @@ await page.addInitScript(() => {
 await page.addInitScript(() => {
   window.__transcript = [];
 });
-const BRANCH = STEAL ? 'steal' : PUSH ? 'push' : RICH ? 'rich' : 'normal';
+const BRANCH = STEAL ? 'steal' : PUSH ? 'push' : RICH ? 'rich' : MARCUS ? 'marcus' : 'normal';
 async function saveTranscript(error = null) {
   try {
     const events = await ev(() => window.__transcript ?? []);
@@ -275,6 +278,72 @@ async function expectFlag(flag) {
   const s = await settle();
   if (!s.flags[flag]) throw new Error(`expected flag ${flag}; have ${Object.keys(s.flags).join(', ')}`);
   console.log(`✓ ${flag}`);
+}
+
+// Talk across a counter (κ) to someone standing behind it, from the front.
+async function talkAcross(tx, ty) {
+  await walkTo(tx, ty + 2);
+  await face(tx, ty);
+  await page.keyboard.press('Space');
+  await wait(400);
+}
+
+// The Mārcus side line, from anywhere on the main street (after the news).
+async function marcusLeg() {
+  await walkTo(39, 7); // to the Forum
+  await settle();
+  await talk(7, 12); // the sailor: three Romans at the harbour
+  await expectFlag('marcusRumour');
+  await walkTo(0, 10);
+  await settle();
+  await walkTo(0, 7); // down to the harbour: they are on the quay
+  await settle();
+  await snap('marcus-harbour');
+  await talk(17, 7);
+  await playEncounter('epistula', { wrongFirst: true });
+  await expectFlag('readLetter');
+  await expectFlag('trioLeftHarbour'); // up to the Forum, under a fade
+  await walkTo(14, 0);
+  await settle();
+  await walkTo(39, 7);
+  await settle();
+  await walkTo(29, 10); // east to the side street
+  await settle();
+  await talkAcross(7, 4); // Hedone, across her counter
+  await playEncounter('hedone');
+  await expectFlag('tabHedone');
+  await walkTo(16, 10); // Salvius's door
+  await settle();
+  await talkAcross(2, 2); // Salvius, across his counter
+  await playEncounter('salvius');
+  await expectFlag('tabSalvius');
+  await snap('marcus-tavern');
+  await walkTo(4, 8);
+  await settle();
+  await walkTo(0, 7); // back to the Forum for the three of them
+  await settle();
+  await talk(13, 6); // Iulia: you lead them to the tavern
+  await expectFlag('trioInTavern');
+  await talk(8, 3); // Diodorus
+  await playEncounter('diodorus', { wrongFirst: true });
+  await expectFlag('diodorusRefused');
+  await talk(5, 5); // Iulia bargains
+  await playEncounter('iulia');
+  await expectFlag('dealStruck');
+  await talkAcross(2, 2);
+  await playEncounter('salvius_solutio');
+  await expectFlag('paidSalvius');
+  await walkTo(4, 8);
+  await settle();
+  await talkAcross(7, 4);
+  await playEncounter('hedone_solutio');
+  await expectFlag('paidHedone');
+  await walkTo(16, 10);
+  await settle();
+  await talk(6, 6); // Marcus says it, in front of everyone
+  await playEncounter('confessio');
+  await expectFlag('diodorusAgrees');
+  await snap('marcus-end');
 }
 
 async function sleepInBed() {
@@ -602,6 +671,14 @@ await playEncounter('hortulanus');
 await expectFlag('gardenerLeft');
 await expectFlag('chapter2Shown');
 await snap('stage2-end');
+
+// ---- Mārcus philosophus (story/marcus.js): from the end of Stage II, the
+// whole Stage II chain: the sailor, the letter on the quay, the tavern trail,
+// Diodorus, Iulia's bargain, the tabs, Marcus's apology.
+if (MARCUS) {
+  if (process.env.MARCUS_DUMP) await writeFile(process.env.MARCUS_DUMP, await ev(() => localStorage.getItem(window.game.saves.key)));
+  await marcusLeg();
+}
 
 } catch (err) {
   await saveTranscript(String(err?.message ?? err));

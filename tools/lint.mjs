@@ -80,6 +80,11 @@ for (const f of files) {
   const text = await readFile(new URL('story/stageTwo.js', src), 'utf8');
   for (const m of text.matchAll(/L\(\s*'[^']*',\s*'((?:[^'\\]|\\.)*)'/g)) check('story/stageTwo.js', m[1]);
 }
+// ---- Mārcus philosophus: its story module (same L() lines).
+{
+  const text = await readFile(new URL('story/marcus.js', src), 'utf8');
+  for (const m of text.matchAll(/L\(\s*'[^']*',\s*'((?:[^'\\]|\\.)*)'/g)) check('story/marcus.js', m[1]);
+}
 
 for (const [w, at] of unknown) problems.push(`unknown word "${w}" (${at})`);
 if (problems.length) {

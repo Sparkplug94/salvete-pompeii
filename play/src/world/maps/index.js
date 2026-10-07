@@ -12,6 +12,11 @@ export const MAPS = Object.fromEntries(
   [portus, via, forum, avusDomus, miloDomus, pistrinumMap, mons, spelunca, sabiniPistrinum].map((m) => [m.id, m]),
 );
 
+// ---- Mārcus philosophus: the street east of the Forum, and Salvius's tavern
+import vicus from './vicus.js';
+import cauponaSalvii from './cauponaSalvii.js';
+for (const m of [vicus, cauponaSalvii]) MAPS[m.id] = m;
+
 // Map ids from older saves → their replacements (the saved position is
 // dropped and the new map's spawn is used).
 export const MAP_ALIASES = {};

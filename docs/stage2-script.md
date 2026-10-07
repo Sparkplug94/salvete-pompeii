@@ -91,7 +91,7 @@ Format: **NPC line** · *task* · options (✓ right, ✗ wrong with its reactio
 - ✓ Ubi est amīcus meus? / Eritne pecūnia mihi? / Pluetne crās?
 → every answer: “Ideō coniūnctī terram prōscindunt bovēs, ut in futūrum laeta germinent sāta.” *(Yoked oxen plough the earth so that the seeds may sprout happily in the future.)* — the real oracle from Apuleius 9.8.
 
-Then the catch (choice): a farmer runs up — “Calix aureus ē templō abest!” *(A golden cup is missing from the temple!)* — and you point at the cart.
+Then the catch (choice): a temple attendant (*aedituus*) runs up with the aedile’s men — “Calix aureus ē templō abest!” *(A golden cup is missing from the temple!)* — you ask *Habētisne calicem?*, Philebus protests that it is *not under the cart*, and you point at the cart.
 - ✓ In carrō est! *(It’s in the cart!)*
 - ✗ In asinō est! → Lucius brays indignantly: “Ō!”
 
@@ -172,6 +172,6 @@ Stage-complete text: “Gradus secundus perfectus! …”, then Stage III opens 
 - **Roses in June:** at the homecoming Avus brings an armful of roses (June is rose season), and Photis, there for the homecoming, stops Lucius: *Nōn hīc! Tē necābunt!* If a donkey turns into a man in public, the neighbours will burn him as a sorcerer, so he needs a sacred place and Isis’s help (design doc §VIII). She leaves after the wedding.
 - **Won auction:** the auctioneer hands you a bill of sale; the goat eats it. After the arrest you protest (*Sed asinus meus est!*), the aedile says *Ostende tabulam!*, doesn’t believe the goat story, and sells Lucius with the priests’ goods anyway. No refund: the twenty-five sesterces are gone.
 - **Dates:** Stage II opens on *Nōn. Iūn.* (5 June); the auction is on the 6th, the Vestalia on the 9th, Vespasian dies on the 23rd, and the crier comes on the 26th.
-- **The oracle:** a farmer runs up with the aedile’s men behind him, shouting *Calix aureus ē templō abest!*; the right answer is now *Sub carrō est!* (the priest’s cart has the gold under it). Sabinus buys Lucius at the aedile’s sale on the spot; Photis explains the sale is done and *Sabīnus nēminem in pistrīnum admittit* until the Vestalia (the mill door is barred till then).
+- **The oracle:** a temple attendant (*aedituus*) runs up with the aedile’s men behind him and accuses the priests before Philebus denies anything, shouting *Calix aureus ē templō abest!*; the right answer is now *Sub carrō est!* (the priest’s cart has the gold under it). Sabinus buys Lucius at the aedile’s sale on the spot; Photis explains the sale is done and *Sabīnus nēminem in pistrīnum admittit* until the Vestalia (the mill door is barred till then).
 - **Small fixes:** the mill reunion at the Vestalia (Lucius in his garland: *Ō!*); Avus didn’t hear the crier’s words; Photis’s *patria*, Thessaly; Charite says *Ubi tū Gāius, ego Gāia* herself and you shout *Fēlīciter!*; Charite calls him *asinus tuus*; Haemus stays outside as lookout (*Intrā! Ego hīc maneō*); *spōnsa* is “fiancée”; *Olface!*; *ūrīna*; repeat paid days at the fullery are a short task (`fullonica_iterum`, *Iterum? Optimē!*); the money step says how much more you need.
 

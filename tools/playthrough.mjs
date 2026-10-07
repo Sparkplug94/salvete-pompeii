@@ -2,10 +2,12 @@
 // controls: arrow keys to walk, Space to talk, clicks on encounter options,
 // tiles and coins. Fails loudly on page errors or a stuck story.
 //
-// Usage: node tools/serve.mjs 4180 &  node tools/playthrough.mjs [url] [--steal]
+// Usage: node tools/serve.mjs 4180 &  node tools/playthrough.mjs [url] [--steal | --push]
+//   --steal  steal the loaves, get caught and pay up (then visit Modestus again)
+//   --push   push past Milo at his door without paying
 // Screenshots go to tools/out/, and the story transcript (every line, map,
 // NPC set, quest step and flag; see play/src/core/transcript.js) to
-// tools/out/transcript-<normal|steal>.json and .md, for tools/story-check.mjs.
+// tools/out/transcript-<normal|steal|push>.json and .md, for tools/story-check.mjs.
 
 import { mkdir, writeFile } from 'node:fs/promises';
 import { screenplay } from './screenplay.mjs';
@@ -14,6 +16,7 @@ const pw = await import(process.env.PLAYWRIGHT_MODULE_PATH ?? '/tmp/fieldnotes-b
 const chromium = pw.chromium ?? pw.default.chromium;
 const url = process.argv.find((a) => a.startsWith('http')) ?? 'http://localhost:4180/play/';
 const STEAL = process.argv.includes('--steal');
+const PUSH = process.argv.includes('--push');
 const OUT = new URL('./out/', import.meta.url).pathname;
 await mkdir(OUT, { recursive: true });
 
@@ -29,7 +32,7 @@ await page.addInitScript(() => {
 await page.addInitScript(() => {
   window.__transcript = [];
 });
-const BRANCH = STEAL ? 'steal' : 'normal';
+const BRANCH = STEAL ? 'steal' : PUSH ? 'push' : 'normal';
 async function saveTranscript(error = null) {
   try {
     const events = await ev(() => window.__transcript ?? []);
@@ -304,7 +307,14 @@ if (STEAL) {
   // stand still and get caught
   for (let i = 0; i < 40 && (await state()).scene !== 'EncounterScene'; i++) { await settle(); await wait(250); }
   await playEncounter('excusatio');
-  await expectFlag('paidForLoaves');
+  await expectFlag('paidForLoaves'); // Severus walks off under a fade
+  // back to the bakery: Modestus remembers the thief
+  await walkTo(5, 4);
+  await settle();
+  await talk(6, 3);
+  await settle();
+  await walkTo(4, 7);
+  await settle();
 } else {
   await playEncounter('pistrinum');
   await expectFlag('boughtBread');
@@ -337,12 +347,19 @@ await snap('procession-gone');
 // s1_milo
 await walkTo(13, 10);
 await settle();
-await playEncounter('milo_door', STEAL ? { outcome: 'pushedIn' } : {});
-await settle(); // Milo's welcome (angry if you pushed in), Lucius, Photis
+await playEncounter('milo_door', PUSH ? { outcome: 'pushedIn' } : {});
+await settle(); // Milo's welcome (angry if you pushed in), Lucius greets you
 await expectFlag('metMilo');
-await expectFlag('miloWelcome');
-if (STEAL) await expectFlag('pushedIn');
+await expectFlag(PUSH ? 'pushedIn' : 'paidMilo');
+await playEncounter('photis'); // meeting Photis
+await expectFlag('metPhotis');
+await expectFlag('miloWelcome'); // Lucius sends you home to sleep
 await snap('milo');
+if (PUSH) {
+  // Milo charges a door-pusher double
+  await talk(2, 3);
+  await expectFlag('paidMiloDouble');
+}
 
 // s1_hilaria: sleep at Avus's, then the Forum
 await walkTo(6, 9);
@@ -358,13 +375,16 @@ await settle();
 await talk(15, 8);
 await playEncounter('iudicium');
 await expectFlag('hilaria');
+await settle(); // Photis owns up; the crowd goes home under a card
+await expectFlag('trialOver');
 await snap('forum');
 
-// s1_noctua: Photis at Milo's
+// s1_noctua: Photis at Milo's (an evening card at the door)
 await walkTo(0, 10);
 await settle();
 await walkTo(13, 10);
 await settle();
+await expectFlag('owlEvening');
 await talk(9, 3);
 await playEncounter('noctua');
 await expectFlag('sawOwl');

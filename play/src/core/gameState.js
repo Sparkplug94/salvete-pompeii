@@ -68,31 +68,41 @@ export const WHO = {
 
 export const QUESTS = [
   // ------------------------------------------------------------ Stage I · Vēr
+  // Each step's text appears only once the player could know it (the tablet
+  // shows the steps done so far plus the current one). The story beats are
+  // in tests/script/stage1.mjs.
   Q(1, 's1_salve', 'you', 'Salvē!', [
-    ['Find Avus’s neighbour Fulvia on the quay — she is holding a tablet with your name', 'arrived'],
+    ['Find Avus’s neighbour on the quay: she is holding up a tablet with your name', 'arrived'],
   ]),
   Q(1, 's1_avus', 'avus', 'Ad Avum', [
     ['Go up through the Sea Gate and ask the woman at the fountain where Avus lives', 'knowsAvus'],
     ['Find Avus’s house (between the bakery and the shop) and greet him', 'metAvus'],
   ], { unlock: 'arrived' }),
   Q(1, 's1_isis', 'lucius', 'Nāvigium Īsidis', [
-    ['Sleep at Avus’s (the bed in the back room) — tomorrow is Isis’s festival', 'day2'],
+    // isisWake: Avus has woken you and said where Lucius is.
+    ['Sleep at Avus’s (the bed in the back room): tomorrow is Isis’s festival', 'isisWake'],
     ['Find Lucius in the procession crowd on the main street', 'needLamp'],
     ['Buy a lamp from the lamp seller (his stall is by the amphorae)', 'haveLamp'],
     ['Give the lamp to Lucius', 'sawProcession'],
   ], { unlock: 'metAvus' }),
   Q(1, 's1_milo', 'lucius', 'Domus Milōnis', [
-    ['Knock at Milo’s door (across the street from the fountain)', 'metMilo'],
+    ['Get past Milo at his door (across the street from the fountain): Lucius is staying there', 'metMilo'],
+    // luciusGreeted: inside, after Milo's reaction and Lucius's hello.
+    ['Pay Milo for his lamp oil (or push past him)', 'luciusGreeted'],
+    ['Meet Photis', 'metPhotis'],
   ], { unlock: 'sawProcession' }),
   Q(1, 's1_hilaria', 'lucius', 'Hilaria', [
-    ['Lucius is settled at Milo’s. Go back to Avus’s and sleep', 'hilariaDay'],
-    ['Go to the Forum — Lucius is on trial at the Hilaria', 'hilaria'],
-  ], { unlock: 'metMilo' }),
+    // trialNews: Avus has woken you with the news of the trial.
+    ['Go back to Avus’s and sleep', 'trialNews'],
+    ['Go to the Forum: Lucius is on trial at the Hilaria', 'hilaria'],
+  ], { unlock: 'miloWelcome' }),
   Q(1, 's1_noctua', 'photis', 'Noctua', [
     ['Meet Photis in Milo’s house after dark', 'sawOwl'],
-  ], { unlock: 'hilaria' }),
+  ], { unlock: 'trialOver' }),
   Q(1, 's1_asinus', 'lucius', 'Asinus!', [
-    ['Go back to Milo’s house: Lucius wants to try the ointment', 'knowsCure'],
+    // boxNews: Photis's message has come.
+    ['Go home to Avus’s and sleep', 'boxNews'],
+    ['Hurry to Milo’s house: Lucius is going to try the ointment tonight', 'knowsCure'],
     ['Lead the donkey to Avus’s stable', 'donkeyHome'],
     ['…and keep him safe tonight', 'robbed'],
   ], { unlock: 'sawOwl' }),

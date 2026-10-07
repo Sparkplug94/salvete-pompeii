@@ -35,6 +35,8 @@ function grid() {
 }
 
 const procession = (s) => s.flags.day2 && !s.flags.sawProcession;
+// Evening of the 25th (the owl) and of the 26th (the donkey), until the robbers.
+const evening = (s) => s.flags.owlEvening && !s.flags.robbed;
 
 // The Isis procession: Lucius needs a lamp (lucerna), you buy one from the
 // seller (lucerna_emere) and give it to him (lucerna_dare). Then the
@@ -51,6 +53,7 @@ async function luciusProcession(api, world, npc) {
   }
   const r = await api.encounter('lucerna_dare', npc);
   if (!r?.success) return;
+  await api.say([L('Lūcius', 'Ad domum Milōnis eō. Venī posteā!', 'I’m going to Milo’s house. Come later!')]);
   await api.say([N('Lucius lights his lamp from a priest’s torch and takes his place in the line. The priests lift Isis’s little ship onto their shoulders.')]);
   await api.card({ title: 'Nāvigium Īsidis', sub: 'The procession moves off toward the sea.' }, () => {
     api.flag('sawProcession');
@@ -81,7 +84,11 @@ async function miloDoor(api, world) {
   if (!f.metMilo) {
     const r = await api.encounter('milo_door', null);
     if (!r?.success && !r?.outcome) return;
-    if (r.outcome === 'pushedIn') api.flag('pushedIn');
+    api.flag(r.outcome === 'pushedIn' ? 'pushedIn' : 'paidMilo');
+  }
+  // The owl scene is "that night": knock after the trial and it's evening.
+  if (f.trialOver && !f.owlEvening) {
+    await api.card({ title: 'Vesper', sub: '25 March · evening' }, () => api.flag('owlEvening'));
   }
   await api.warp({ to: 'miloDomus', tx: 6, ty: 8, dir: 'up', style: 'fade' });
 }
@@ -90,7 +97,7 @@ export default {
   id: 'via',
   name: { zh: 'Via', py: 'the main street', en: 'Pompeii · the main street' },
   music: 'lane',
-  ambient: 'day',
+  ambient: (s) => (evening(s) ? 'dusk' : 'day'),
   grid,
   spawn: { x: 1, y: 7, dir: 'right' },
   pigeons: [[8, 7], [27, 8]],
@@ -118,7 +125,7 @@ export default {
     ], when: (s) => !s.flags.robbed },
     // the Isis procession (5 March)
     { id: 'lucius', char: 'lucius', x: 24, y: 7, dir: 'left', name: 'Lūcius', when: procession, talk: (api, w, npc) => luciusProcession(api, w, npc) },
-    { id: 'mercator', char: 'lucernarius', x: 21, y: 5, dir: 'down', name: 'Mercātor', talk: (api, w, npc) => lampSeller(api, w, npc) },
+    { id: 'lucernarius', char: 'lucernarius', x: 21, y: 5, dir: 'down', name: 'Mercātor', talk: (api, w, npc) => lampSeller(api, w, npc) },
     { id: 'priest1', char: 'priest', x: 27, y: 7, dir: 'left', name: 'Sacerdōs', when: procession, lines: [L('Sacerdōs', 'Īsis nāvēs servat! Rosās spectā!', 'Isis protects the ships! Look at the roses!')] },
     { id: 'priest2', char: 'priest', x: 29, y: 6, dir: 'left', name: 'Sacerdōs', when: procession, lines: [N('A priest of Isis in white linen, carrying a garland of roses and shaking a rattle.')] },
     { id: 'crowd1', char: 'civis1', x: 26, y: 5, dir: 'down', name: 'Cīvis', when: procession, lines: [L('Cīvis', 'Hodiē nāvis Īsidis in mare it!', 'Today Isis’s ship goes out to sea!')] },
@@ -142,6 +149,11 @@ export default {
   },
   onEnter(world, api) {
     const f = world.state.flags;
+    if (!f.leftPortus) api.flag('leftPortus'); // Fulvia has gone on to the Forum
+    if (procession(world.state) && !f.processionIntro) {
+      api.flag('processionIntro');
+      world.run(() => api.say([N('The street is full of people. A priest of Isis in white linen walks past with a garland of roses, shaking a rattle. Further up, among the priests, is Lucius.')]));
+    }
     if (questActive(world.state, 's1_avus') && !f.knowsAvus && !f.viaIntro) {
       api.flag('viaIntro');
       world.run(() => api.say([N('The main street. Shops, painted walls, election notices, and a woman filling her jug at the fountain.')]));

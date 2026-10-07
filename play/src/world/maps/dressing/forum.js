@@ -5,7 +5,8 @@
 import { L, N } from '../../../story/stageOne.js';
 import { rotating } from './util.js';
 
-const trial = (s) => s.flags.hilariaDay && !s.flags.hilaria;
+// The trial morning lasts until the crowd goes home (trialOver, under a card).
+const trial = (s) => s.flags.hilariaDay && !s.flags.trialOver;
 const notTrial = (s) => !trial(s);
 
 const crier = rotating(

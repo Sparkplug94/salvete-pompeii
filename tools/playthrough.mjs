@@ -676,7 +676,6 @@ await snap('stage2-end');
 // whole Stage II chain: the sailor, the letter on the quay, the tavern trail,
 // Diodorus, Iulia's bargain, the tabs, Marcus's apology.
 if (MARCUS) {
-  if (process.env.MARCUS_DUMP) await writeFile(process.env.MARCUS_DUMP, await ev(() => localStorage.getItem(window.game.saves.key)));
   await marcusLeg();
 }
 

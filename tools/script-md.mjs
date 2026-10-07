@@ -53,6 +53,7 @@ const SECTIONS = {
   noctua: 'Noctua · the owl (night of the 25th)',
   asinus: 'Asinus! · the donkey and the robbers (26 March)',
   stage: 'End of the stage',
+  marcus: 'Mārcus philosophus · side line (optional, after the news on 26 June)',
 };
 const cell = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 const list = (a) => (a?.length ? a.join(', ') : '');

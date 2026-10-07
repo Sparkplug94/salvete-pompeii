@@ -25,6 +25,8 @@ const STAGES = [
   { n: 2, file: existsSync(`${ROOT}tests/script/stage2.mjs`) ? 'tests/script/stage2.mjs' : null, starts: 'stage2' },
 ].filter((s) => s.file);
 const RUNS = ['normal', 'steal', 'push', ...(STAGES.some((s) => s.n === 2) ? ['rich'] : [])];
+// ---- Mārcus philosophus: the normal run plus the side line after the news.
+if (STAGES.some((s) => s.n === 2)) RUNS.push('marcus');
 
 // The events of one stage: from the flag that starts it to the flag that
 // starts the next. A later stage's part opens with the map and npcs the
@@ -96,9 +98,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
           if (s.n > 1) bad = true;
           continue;
         }
-        // --rich plays Stage I like the normal run; its choices start in Stage II.
+        // --rich and --marcus play Stage I like the normal run; their choices start in Stage II.
         const script = scripts.get(s.n);
-        const as = s.n === 1 && branch === 'rich' ? 'normal' : branch;
+        const as = s.n === 1 && (branch === 'rich' || branch === 'marcus') ? 'normal' : branch; // (Mārcus: plays Stage I like normal)
         const rep = checkStory(events, script, { branch: as, currentOnly });
         console.log(`\n=== story-check · ${branch} · Stage ${s.n} against ${s.file} ===`);
         console.log(formatReport(rep, { quiet }));

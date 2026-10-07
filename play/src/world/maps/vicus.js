@@ -55,6 +55,11 @@ export default {
     ...[6, 7, 8].map((y) => ({ x: 0, y, to: 'forum', tx: 28, ty: 10, dir: 'left', style: 'fade' })),
     { x: SALVIUS_DOOR, y: 10, to: 'cauponaSalvii', tx: 4, ty: 7, dir: 'up', style: 'fade' },
   ],
+  onEnter(world, api) {
+    if (world.state.flags.vicusIntro) return;
+    api.flag('vicusIntro');
+    world.run(() => api.say([N('A narrow street east of the Forum, smelling of wine. On the north side, a bar with a marble counter open to the street; on the south, the door of a tavern.')]));
+  },
   examine: {
     // CIL IV 1679 (REAL), painted by her bar
     [`${BAR[0] - 1},4`]: [N('Painted on the wall by the bar: “Hedone dicit: assibus hic bibitur; dipundium si dederis, meliora bibes; quattus si dederis, vina Falerna bibes.” Hedone says: you can drink here for an as. Pay two, and you’ll drink better. Pay four, and you’ll drink Falernian.'), N('(That notice is real. It is still on the wall of her bar in Pompeii: CIL IV 1679.)')],

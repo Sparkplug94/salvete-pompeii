@@ -21,7 +21,7 @@ export async function sleep(api, world) {
     await api.say([N('You are not tired yet. There is still something to do.')]);
     return;
   }
-  const i = await api.choose(L('Tū', 'Dormiō?', 'Sleep?'), ['Dormiō. (Sleep until the next day.)', 'Nōndum. (Not yet.)']);
+  const i = await api.choose(L(null, 'Dormīre vīs?', 'Do you want to sleep?'), ['Dormiō. (Sleep until the next day.)', 'Nōndum. (Not yet.)']);
   if (i !== 0) return;
   await api.card({ title: next.title, sub: next.sub }, () => api.flag(next.flag));
   if (next.flag === 'day2') {

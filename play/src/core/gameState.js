@@ -164,6 +164,38 @@ export const QUESTS = [
   ], { unlock: 'stage2', optional: true }),
 ];
 
+// ---- side quests: the Gradus II town side quests (story/sideQuests.js; beats
+// with branch 'side' in tests/script/stage2.mjs). Optional, one person each.
+// The bronze pot's notice goes up once Sabinus has named his price.
+const SQ = { optional: true };
+QUESTS.push(
+  Q(2, 'sq_urna', 'you', 'Urna aēnea', [
+    ['A new notice is painted on the shop next to Avus’s house', 'sqUrnaRead'],
+    ['Find the bronze pot from the notice (ask at the shop)', 'sqUrnaFound'],
+    ['Take the pot back to the shop', 'sqUrnaDone'],
+  ], { unlock: 'knowsPrice', ...SQ }),
+  Q(2, 'sq_primus', 'you', 'Cēnācula', [
+    ['A board in the Forum has a notice of rooms to let', 'sqPrimusRead'],
+    ['Find Primus, the slave named on the notice, and ask about a flat', 'sqPrimusDone'],
+  ], { unlock: 'stage2', ...SQ }),
+  Q(2, 'sq_successus', 'you', 'Successus textor', [
+    ['A weaver at the east end of the main street is sighing', 'sqSuccessusMet'],
+    ['Take Successus’s message to Iris at the snack bar', 'sqIrisAnswered'],
+    ['Bring Iris’s answer back to Successus', 'sqSuccessusDone'],
+  ], { unlock: 'stage2', ...SQ }),
+  Q(2, 'sq_tunica', 'you', 'Fūr balneārius', [
+    ['Have a bath at the Stabian Baths (main street, south side): the attendant is in the changing room', 'sqTunicaStolen'],
+    ['Get your tunic back from the big man in the exercise yard', 'sqTunicaBack'],
+  ], { unlock: 'stage2', ...SQ }),
+  Q(2, 'sq_hora', 'you', 'Quota hōra est?', [
+    ['A slave calls the hours by the sundial in the Stabian Baths', 'sqHoraDone'],
+  ], { unlock: 'stage2', ...SQ }),
+  Q(2, 'sq_garum', 'you', 'Flōs garī', [
+    ['Buy the finest garum at Scaurus’s shop, on the quay below the Sea Gate', 'sqGarumDone'],
+  ], { unlock: 'stage2', ...SQ }),
+);
+// ---- end side quests
+
 export const LEVELS = [1, 2];
 // The last stage that exists so far (the design has four).
 export const MAX_STAGE = 2;

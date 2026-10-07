@@ -30,11 +30,23 @@ import hortulanus from './hortulanus.js';
 import tiro from './tiro.js';
 import vitis from './vitis.js';
 import vespasianus from './vespasianus.js';
+// ---- side quests (Gradus II town side quests; story/sideQuests.js)
+import urna from './urna.js';
+import primus from './primus.js';
+import successus from './successus.js';
+import iris from './iris.js';
+import successusResponsum from './successusResponsum.js';
+import capsarius from './capsarius.js';
+import furBalnearius from './furBalnearius.js';
+import horarius from './horarius.js';
+import garum from './garum.js';
+const SIDE_QUEST_TASKS = [urna, primus, successus, iris, successusResponsum, capsarius, furBalnearius, horarius, garum];
+// ---- end side quests
 
 export const TASKS = Object.fromEntries(
   [salve, via, avus, lucerna, lucernaEmere, lucernaDare, miloDoor, iudicium, noctua, asinus, pistrinum, excusatio, photis, pistrinumSolvere, capillus,
     spartacus, haemus, tiro, caupona, convivium, nuptiae, auctio, auctioDives, miraculum, oraculum, vestalia, fullonica, fullonicaIterum, vitis,
-    praeco, vespasianus, hortulanus].map((t) => [t.id, t]),
+    praeco, vespasianus, hortulanus, ...SIDE_QUEST_TASKS].map((t) => [t.id, t]),
 );
 
 export const TASK_LABELS = {
@@ -70,6 +82,17 @@ export const TASK_LABELS = {
   tiro: '🗡️ A new robber',
   vitis: '🌿 Avus’s vine stick',
   vespasianus: '🏛️ Vespasian’s last joke',
+  // ---- side quests
+  urna: '🏺 The bronze pot',
+  primus: '🏠 Rooms to let',
+  successus: '💌 Successus the weaver',
+  iris: '💌 Iris',
+  successus_responsum: '✍️ The rival on the wall',
+  capsarius: '👕 Stolen at the baths',
+  fur_balnearius: '👕 The bath thief',
+  horarius: '☀️ The sundial',
+  garum: '🐟 Scaurus’s garum',
+  // ---- end side quests
 };
 
 // Advanced mode (settings.advanced, “Prōvectus”): a node's `adv` block

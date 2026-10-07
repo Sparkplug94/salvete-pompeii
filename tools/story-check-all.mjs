@@ -24,7 +24,8 @@ const STAGES = [
   { n: 1, file: ['tests/script/stage1.mjs', 'tests/script/fixture.mjs'].find((f) => existsSync(`${ROOT}${f}`)), starts: null },
   { n: 2, file: existsSync(`${ROOT}tests/script/stage2.mjs`) ? 'tests/script/stage2.mjs' : null, starts: 'stage2' },
 ].filter((s) => s.file);
-const RUNS = ['normal', 'steal', 'push', ...(STAGES.some((s) => s.n === 2) ? ['rich'] : [])];
+const RUNS = ['normal', 'steal', 'push', ...(STAGES.some((s) => s.n === 2) ? ['rich'] : []),
+  ...(STAGES.some((s) => s.n === 2) ? ['side'] : [])]; // side quests: the normal run plus the side quests
 
 // The events of one stage: from the flag that starts it to the flag that
 // starts the next. A later stage's part opens with the map and npcs the
@@ -98,7 +99,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
         }
         // --rich plays Stage I like the normal run; its choices start in Stage II.
         const script = scripts.get(s.n);
-        const as = s.n === 1 && branch === 'rich' ? 'normal' : branch;
+        const as = s.n === 1 && (branch === 'rich' || branch === 'side') ? 'normal' : branch; // (side quests: Stage II only)
         const rep = checkStory(events, script, { branch: as, currentOnly });
         console.log(`\n=== story-check · ${branch} · Stage ${s.n} against ${s.file} ===`);
         console.log(formatReport(rep, { quiet }));

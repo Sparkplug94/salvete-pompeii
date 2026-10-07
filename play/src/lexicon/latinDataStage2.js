@@ -234,3 +234,8 @@ export const STAGE2_ROWS = [
   W('psyche', 'Psȳchē', 'Psȳchē, -ēs f.', 'forms', 'Psyche (a girl in an old story, loved by Cupid)', 0, 'name', { forms: ['Psȳchē', 'Psȳchēn', 'Psȳchēs'] }),
   W('misenum', 'Mīsēnum', 'Mīsēnum, -ī n.', 'n2n', 'Misenum (the fleet’s harbour; Mīsēnī = at Misenum)', 0, 'place'),
 ];
+
+// ---- side quests: the Gradus II town side quests' words (sideQuestWords.js)
+import { SIDE_QUEST_ROWS } from './sideQuestWords.js';
+STAGE2_ROWS.push(...SIDE_QUEST_ROWS);
+// ---- end side quests

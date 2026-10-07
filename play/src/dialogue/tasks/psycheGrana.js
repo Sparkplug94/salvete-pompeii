@@ -70,7 +70,7 @@ export default {
     },
     grana: {
       say: ['Formīcae veniunt et iuvant! Sed nox venit. Celeriter, Psȳchē!', 'The ants come and help! But night is coming. Quickly, Psyche!'],
-      task: 'The ants have carried some handfuls to their sacks. Sort the rest before dark: drag each handful onto its sack, or tap it and then the sack (keys: ← → to pick, 1–7 to drop). Tap a sack’s name for help.',
+      task: 'The ants have carried some handfuls to their sacks. Sort the rest before dark: drag each handful onto its sack, or tap it and then the sack (keys: ← → to pick, 1–7 to drop). A sack’s ? button explains its word.',
       step: {
         type: 'sort',
         groups: GROUPS,

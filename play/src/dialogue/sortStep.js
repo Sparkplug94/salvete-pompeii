@@ -30,7 +30,7 @@
 // on a focused sack drops it there. Hint: places one item.
 
 import { shuffle, mulberry32, hashString } from '../core/rng.js';
-import { renderHanzi, showLatin } from './hanziText.js';
+import { renderHanzi, showLatin, showWordPopover } from './hanziText.js';
 
 const CSS = `
 .step-sort { display: grid; gap: 6px; }
@@ -44,7 +44,10 @@ const CSS = `
   background: #f1dfb6; border: 2.5px solid var(--ink); border-radius: 12px 12px 18px 18px; box-shadow: 0 3px 0 var(--ink); cursor: pointer; font: inherit; color: inherit; }
 .sort-group::before { content: ''; position: absolute; top: 4px; left: 30%; right: 30%; height: 4px; border-radius: 3px; background: #a0784a; }
 .sort-group kbd { position: absolute; top: 4px; left: 5px; margin: 0; }
-.sort-group .sg-name { font: 700 19px/1.1 var(--hz); }
+.sort-group .sg-name { font: 700 19px/1.1 var(--hz); pointer-events: none; }
+.sort-group .sg-help { position: absolute; top: 2px; right: 3px; width: 20px; height: 20px; padding: 0; border: 1.5px solid var(--ink-soft); border-radius: 50%;
+  background: #fffaf0; font: 800 12px/1 var(--ui); color: var(--ink-soft); cursor: help; }
+.sort-group .sg-help:hover { background: #fff3c9; color: var(--ink); }
 .sort-group .sg-art { height: 24px; display: flex; align-items: center; }
 .sort-group .sg-art svg { width: 24px; height: 24px; }
 .sort-group .sg-count { font-size: 11px; font-weight: 800; color: var(--ink-soft); }
@@ -164,13 +167,15 @@ export function sortStep(step, ctx) {
     b.tabIndex = 0;
     b.setAttribute('role', 'button');
     b.dataset.group = g.id;
-    b.innerHTML = `<kbd>${i + 1}</kbd><span class="sg-art"></span><span class="sg-name"></span><span class="sg-count"></span>`;
+    b.innerHTML = `<kbd>${i + 1}</kbd><button class="sg-help" type="button" tabindex="-1" title="What is this word?" aria-label="Help with this word">?</button><span class="sg-art"></span><span class="sg-name"></span><span class="sg-count"></span>`;
     renderHanzi(b.querySelector('.sg-name'), g.label ?? w?.hanzi ?? g.id, game);
     b.setAttribute('aria-label', `Sack ${i + 1}: ${showLatin(g.label ?? w?.hanzi ?? g.id, game)}`);
-    b.addEventListener('click', (e) => {
-      if (e.target.closest('.hz-word')) return; // the word itself opens its help
-      dropOn(g.id);
+    // The whole sack is a drop target; its little ? button opens the word's help.
+    b.querySelector('.sg-help').addEventListener('click', (e) => {
+      e.stopPropagation();
+      showWordPopover(game, g.word, b.querySelector('.sg-name'));
     });
+    b.addEventListener('click', () => dropOn(g.id));
     b.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); dropOn(g.id); }
     });

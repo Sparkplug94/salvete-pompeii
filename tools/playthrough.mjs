@@ -5,6 +5,7 @@
 // Usage: node tools/serve.mjs 4180 &  node tools/playthrough.mjs [url] [--steal | --push]
 //   --steal  steal the loaves, get caught and pay up (then visit Modestus again)
 //   --push   push past Milo at his door without paying
+//   --psyche the normal run, plus the old housekeeper's Cupid and Psyche chain in the robbers' cave
 // Screenshots go to tools/out/, and the story transcript (every line, map,
 // NPC set, quest step and flag; see play/src/core/transcript.js) to
 // tools/out/transcript-<normal|steal|push>.json and .md, for tools/story-check.mjs.
@@ -20,6 +21,8 @@ const STEAL = process.argv.includes('--steal');
 const PUSH = process.argv.includes('--push');
 // Stage II: earn at the fullery before the auction, win it, and get the goat.
 const RICH = process.argv.includes('--rich');
+// Stage II: the normal run plus the Psyche chain (story/psyche.js) in the cave.
+const PSYCHE = process.argv.includes('--psyche');
 const OUT = new URL('./out/', import.meta.url).pathname;
 await mkdir(OUT, { recursive: true });
 
@@ -43,7 +46,7 @@ await page.addInitScript(() => {
 await page.addInitScript(() => {
   window.__transcript = [];
 });
-const BRANCH = STEAL ? 'steal' : PUSH ? 'push' : RICH ? 'rich' : 'normal';
+const BRANCH = STEAL ? 'steal' : PUSH ? 'push' : RICH ? 'rich' : PSYCHE ? 'psyche' : 'normal';
 async function saveTranscript(error = null) {
   try {
     const events = await ev(() => window.__transcript ?? []);
@@ -257,6 +260,20 @@ async function playEncounter(name, { outcome = null, wrongFirst = false } = {}) 
       }
       await snap(`${name}-menu`);
       await page.keyboard.press('Enter');
+      await wait(2200);
+    } else if (info.type === 'sort') {
+      // Psyche's grain: tap each handful, then its sack (the step's tap controls)
+      for (let k = 0; k < 80; k++) {
+        const item = await page.$('.sort-heap .sort-item');
+        if (!item) break;
+        const id = await item.getAttribute('data-item');
+        const group = s.items.find((it) => it.id === id)?.group;
+        await item.click();
+        await wait(80);
+        await page.click(`.sort-group[data-group="${group}"]`);
+        await wait(140);
+        if (k === 1) await snap(`${name}-sort`);
+      }
       await wait(2200);
     } else if (info.type === 'mappick') {
       // candidates are the lowercase cells, in reading order
@@ -504,6 +521,21 @@ await settle(); // Haemus's line, the warp, the cave's line, then the feast
 await playEncounter('convivium');
 await expectFlag('robbersAsleep');
 await snap('spelunca');
+if (PSYCHE) {
+  // The old housekeeper is awake (she drinks water): the story, the grain
+  // heap and the golden wool, one after the other ("Ita, nunc!" each time)
+  await talk(2, 2);
+  await settle(); // her lines to Charite, then the story
+  await playEncounter('psyche', { wrongFirst: true });
+  await expectFlag('psycheStory');
+  await settle(); // the robbers sob; "Grāna sēparāre vīs?" → Ita, nunc!
+  await playEncounter('psyche_grana', { wrongFirst: true });
+  await expectFlag('psycheGrana');
+  await settle();
+  await playEncounter('psyche_lana', { wrongFirst: true });
+  await expectFlag('psycheLana');
+  console.log(`money after Psyche: ${(await state()).money} asses`);
+}
 await talk(11, 3);
 await expectFlag('rescued');
 

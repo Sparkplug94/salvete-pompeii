@@ -14,7 +14,7 @@ export function line(l) {
 
 import { writeStepWords } from '../lexicon/latinCheck.js';
 
-const STEP_TYPES = new Set(['choice', 'build', 'select', 'pay', 'mappick', 'menu', 'shoot', 'route', 'write', 'none']);
+const STEP_TYPES = new Set(['choice', 'build', 'select', 'pay', 'mappick', 'menu', 'shoot', 'route', 'write', 'sort', 'none']);
 
 export function parseTask(def, lexicon) {
   if (!def?.nodes?.[def.start]) throw new Error(`Task "${def?.id}" has no start node`);
@@ -35,11 +35,17 @@ export function parseTask(def, lexicon) {
       if (!step.options.some((o) => o.correct)) throw new Error(`Task "${def.id}" node "${id}": no correct option`);
     }
     for (const k of ['react', 'tooMuch', 'tooLittle', 'missReact']) if (step[k]) step[k] = line(step[k]);
+    if (step.type === 'sort') {
+      step.items = step.items.map((it) => ({ ...it, react: line(it.react) }));
+      if (step.timer?.react) step.timer = { ...step.timer, react: line(step.timer.react) };
+      for (const it of step.items) if (!step.groups.some((g) => g.id === it.group)) throw new Error(`Task "${def.id}" node "${id}": item "${it.id}" has no group "${it.group}"`);
+    }
     if (step.reacts) step.reacts = Object.fromEntries(Object.entries(step.reacts).map(([k, v]) => [k, line(v)]));
     if (step.note) step.note = line(step.note);
     const wordRefs = [
       ...(step.type === 'menu' ? step.items.map((it) => it.id) : []),
       ...(step.type === 'route' ? step.lines.flatMap((l) => l.stations) : []),
+      ...(step.type === 'sort' ? step.groups.map((g) => g.word) : []),
       ...Object.values(step.landmarks ?? {}).map((lm) => lm.word),
       ...(step.words ?? []),
     ];
@@ -92,6 +98,8 @@ function stepWords(step, lexicon) {
       return step.words ?? [step.answer];
     case 'write':
       return writeStepWords(step);
+    case 'sort':
+      return step.words ?? step.groups.map((g) => g.word);
     default:
       return step.words ?? [];
   }

@@ -21,7 +21,7 @@ const addMoney = (world, n) => {
 
 // Once Sabinus has named his price, the money step is done as soon as the
 // purse holds it (from the fullery, Avus's vine stick, or both).
-function checkMillMoney(api, world) {
+export function checkMillMoney(api, world) { // (also used by story/psyche.js)
   const f = world.state.flags;
   if (!f.knowsPrice || f.hasMillMoney || world.state.money < MILL_PRICE) return;
   api.flag('hasMillMoney');

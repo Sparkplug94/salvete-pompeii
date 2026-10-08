@@ -30,7 +30,8 @@ await mkdir(OUT, { recursive: true });
 await acquireRunLock(); // one playthrough at a time on this machine
 const browser = await chromium.launch();
 // Watchdog: a hung run must not hold the machine-wide lock for hours.
-const LIMIT = Number(process.env.PLAYTHROUGH_TIMEOUT_MS ?? 15 * 60_000);
+// (--side plays the whole normal run first, then the side quests: more time.)
+const LIMIT = Number(process.env.PLAYTHROUGH_TIMEOUT_MS ?? (SIDE ? 25 : 15) * 60_000);
 setTimeout(() => {
   console.error(`PLAYTHROUGH TIMEOUT after ${Math.round(LIMIT / 60_000)} min`);
   browser.close().catch(() => {}).finally(() => process.exit(3));

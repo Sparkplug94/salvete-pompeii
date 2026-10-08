@@ -28,6 +28,13 @@ await mkdir(OUT, { recursive: true });
 
 await acquireRunLock(); // one playthrough at a time on this machine
 const browser = await chromium.launch();
+// Watchdog: a hung run must not hold the machine-wide lock for hours.
+const LIMIT = Number(process.env.PLAYTHROUGH_TIMEOUT_MS ?? 15 * 60_000);
+setTimeout(() => {
+  console.error(`PLAYTHROUGH TIMEOUT after ${Math.round(LIMIT / 60_000)} min`);
+  browser.close().catch(() => {}).finally(() => process.exit(3));
+  setTimeout(() => process.exit(3), 5000).unref();
+}, LIMIT).unref();
 const page = await browser.newPage({ viewport: { width: 1100, height: 720 } });
 // Silence the game's text-to-speech: macOS speaks through the system voice
 // service, which Chromium's --mute-audio doesn't cover. No voice means speak()

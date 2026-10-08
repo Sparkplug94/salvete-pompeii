@@ -9,7 +9,7 @@ import { join } from 'node:path';
 const DIR = join(tmpdir(), 'salvete-playthrough.lock');
 const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
 
-export async function acquireRunLock({ waitMs = 30 * 60_000, label = 'playthrough' } = {}) {
+export async function acquireRunLock({ waitMs = 3 * 60 * 60_000, label = 'playthrough' } = {}) {
   const start = Date.now();
   let told = false;
   for (;;) {

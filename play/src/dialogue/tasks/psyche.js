@@ -29,7 +29,7 @@ export default {
         ],
       },
       adv: {
-        task: 'Who is angry, and why? Answer with the goddess’s name.',
+        task: 'Who is angry? Answer with the goddess’s name.',
         step: {
           type: 'write',
           model: 'Venus īrāta est.',

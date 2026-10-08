@@ -51,12 +51,16 @@ Playtest notes wanted: everything in the side lines is new and unplaytested.
 ## Later
 
 - The **Mārcus philosophus** side line (design doc §III), Stages II–III.
-  Stage II half built on branch `marcus` (Epistula Caesaris, Ubi est
-  Diodōrus?, Magister ēbrius, and the unnamed merchants planted). Left for
-  later: the bath attendant as a third stop on the tavern trail once the
-  baths exist (`story/marcus.js`), Hedone's own Gradus I price-list quest,
-  dice at Salvius's, and the Stage III half (Medus et Lȳdia, Cursus
-  celerrimus, Disputātiō).
+  Stage II half merged (Epistula Caesaris, Ubi est Diodōrus?, Magister
+  ēbrius, and the unnamed merchants planted). Left for later: the bath
+  attendant as a third stop on the tavern trail (the baths now exist;
+  `story/marcus.js`), Hedone's own Gradus I price-list quest, dice at
+  Salvius's, and the Stage III half (Medus et Lȳdia, Cursus celerrimus,
+  Disputātiō).
+- **Publius's Stage I errand** (*Vīvāmus, mea Lesbia*, counting the kisses):
+  not built, so players meet him first in Stage II.
+- Psyche's tasks 3–4, Hedone's Falernian barge and Scaurus's mackerel
+  contracts: they need Stage III's travel and boats.
 - The vulgarity settings (default / Vulgāria / Schola, design doc §XIII).
   Not built.
 - Plot questions left as coded until the user playtests them: stealing both

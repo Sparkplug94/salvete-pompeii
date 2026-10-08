@@ -548,7 +548,7 @@ beats.push(
   },
   // The sparrow with the red thread hops into your hands (it goes, with the line).
   {
-    id: 'side.passer.find', title: 'The red thread', where: 'forum', after: ['side.passer.meet'], line: 'red thread round one leg',
+    id: 'side.passer.find', title: 'The red thread', where: 'forum', after: ['side.passer.meet'], line: 'red thread tied round one leg',
     speaker: null, present: ['passer', 'publius'], learns: [],
     appear: [], leave: ['passer'], transition: 'none', date: null, flags: ['sqPasserFound'], branch: SIDE,
   },
@@ -588,7 +588,7 @@ beats.push(
     speaker: 'celadus', present: ['celadus'], learns: [],
     appear: [], leave: [], transition: 'none', date: null, flags: ['sqCeladusDone'], branch: SIDE,
   },
-  // Photis at Milo's house: count her pecūlium (fifty sesterces); Milo, from the next room, raises her price to a hundred and twenty. You give her a sestertius.
+  // Photis at Milo's house: count her pecūlium (fifty sesterces); Milo, across the atrium, raises her price to a hundred and twenty. You give her a sestertius.
   {
     id: 'side.peculium', title: 'Pecūlium', where: 'miloDomus', after: ['dea.oracle'], encounter: 'peculium',
     speaker: 'photis', present: ['milo', 'photis'], learns: [],

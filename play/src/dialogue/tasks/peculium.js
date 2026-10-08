@@ -34,7 +34,7 @@ export default {
     pretium: {
       say: ['Quīnquāgintā! Et Mīlō centum vult. Mox lībera erō!', 'Fifty! And Milo wants a hundred. Soon I’ll be free!'],
       mood: 'happy',
-      narrate: 'From the next room, without looking up from his accounts: “Centum? Nōn iam. Centum et vīgintī.”',
+      narrate: 'Across the atrium, Milo doesn’t look up from his accounts: “Centum? Nōn iam. Centum et vīgintī.”',
       task: 'Milo has just raised her price to a hundred and twenty. Tell her: “He wants a hundred and twenty now.”',
       step: {
         type: 'choice',

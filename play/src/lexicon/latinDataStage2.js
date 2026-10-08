@@ -246,7 +246,7 @@ export const STAGE2_ROWS = [
   W('proserpina', 'Prōserpina', 'Prōserpina, -ae f.', 'n1', 'Proserpina (queen of the underworld)', 0, 'name'),
   W('pensum', 'pēnsum', 'pēnsum, -ī n.', 'n2n', 'task, a day’s work', 2, 'thing'),
   W('opus', 'opus', 'opus, operis n.', 'n3n', 'work', 2, 'thing', { stem: 'oper' }),
-  W('primus', 'prīmus', 'prīmus, -a, -um', 'a12', 'first', 2, 'number', { gl: 'prīmus, secundus, tertius, quārtus' }),
+  W('primus', 'prīmus', 'prīmus, -a, -um', 'a12', 'first; Prīmus (a name: “First”)', 2, 'number', { gl: 'prīmus, secundus, tertius, quārtus' }),
   W('secundus', 'secundus', 'secundus, -a, -um', 'a12', 'second', 2, 'number'),
   W('tertius', 'tertius', 'tertius, -a, -um', 'a12', 'third', 2, 'number'),
   W('quartus', 'quārtus', 'quārtus, -a, -um', 'a12', 'fourth', 2, 'number'),
@@ -277,3 +277,8 @@ export const STAGE2_ROWS = [
   W('lens', 'lēns', 'lēns, lentis f.', 'n3', 'lentil', 2, 'food', { stem: 'lent', i: true, gl: 'Lēns parva est, sed nōn nigra.' }),
   W('faba', 'faba', 'faba, -ae f.', 'n1', 'bean (the broad bean)', 2, 'food', { gl: 'Faba magna est.' }),
 ];
+
+// ---- side quests: the Gradus II town side quests' words (sideQuestWords.js)
+import { SIDE_QUEST_ROWS } from './sideQuestWords.js';
+STAGE2_ROWS.push(...SIDE_QUEST_ROWS);
+// ---- end side quests

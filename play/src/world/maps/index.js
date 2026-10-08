@@ -19,3 +19,11 @@ export const MAP_ALIASES = {};
 // Set dressing (townspeople, animals, props, descriptions): ./dressing/
 import { dress } from './dressing/index.js';
 for (const m of Object.values(MAPS)) dress(m);
+
+// ---- side quests: the Stabian Baths, and the side quests' people on the
+// story maps (./sideQuests.js, story/sideQuests.js)
+import thermae from './thermae.js';
+import { patchSideQuests } from './sideQuests.js';
+MAPS[thermae.id] = dress(thermae);
+patchSideQuests(MAPS);
+// ---- end side quests

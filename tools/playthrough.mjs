@@ -23,13 +23,18 @@ const PUSH = process.argv.includes('--push');
 const RICH = process.argv.includes('--rich');
 // Stage II: the normal run plus the Psyche chain (story/psyche.js) in the cave.
 const PSYCHE = process.argv.includes('--psyche');
+// ---- side quests: the normal run, then the Gradus II town side quests as a
+// separate leg after the Stage II complete screen.
+const SIDE = process.argv.includes('--side');
+// ---- end side quests
 const OUT = new URL('./out/', import.meta.url).pathname;
 await mkdir(OUT, { recursive: true });
 
 await acquireRunLock(); // one playthrough at a time on this machine
 const browser = await chromium.launch();
 // Watchdog: a hung run must not hold the machine-wide lock for hours.
-const LIMIT = Number(process.env.PLAYTHROUGH_TIMEOUT_MS ?? 15 * 60_000);
+// (--side plays the whole normal run first, then the side quests: more time.)
+const LIMIT = Number(process.env.PLAYTHROUGH_TIMEOUT_MS ?? (SIDE ? 25 : 15) * 60_000);
 setTimeout(() => {
   console.error(`PLAYTHROUGH TIMEOUT after ${Math.round(LIMIT / 60_000)} min`);
   browser.close().catch(() => {}).finally(() => process.exit(3));
@@ -46,7 +51,7 @@ await page.addInitScript(() => {
 await page.addInitScript(() => {
   window.__transcript = [];
 });
-const BRANCH = STEAL ? 'steal' : PUSH ? 'push' : RICH ? 'rich' : PSYCHE ? 'psyche' : 'normal';
+const BRANCH = STEAL ? 'steal' : PUSH ? 'push' : RICH ? 'rich' : PSYCHE ? 'psyche' : SIDE ? 'side' : 'normal';
 async function saveTranscript(error = null) {
   try {
     const events = await ev(() => window.__transcript ?? []);
@@ -634,6 +639,69 @@ await playEncounter('hortulanus');
 await expectFlag('gardenerLeft');
 await expectFlag('chapter2Shown');
 await snap('stage2-end');
+
+// ---- side quests (--side): the Gradus II town side quests, one leg after
+// the end of Stage II (story/sideQuests.js; beats with branch 'side').
+if (SIDE) {
+  // the bronze pot: Felix's notice, then Felix
+  await talk(17, 4);
+  await expectFlag('sqUrnaRead');
+  await talk(16, 5);
+  await settle();
+  // down to the harbour: the pot by the boats, and Scaurus's garum
+  await walkTo(0, 7);
+  await settle();
+  await talk(11, 9);
+  await expectFlag('sqUrnaFound');
+  await talk(5, 4);
+  await playEncounter('garum');
+  await expectFlag('sqGarumDone');
+  await walkTo(14, 0);
+  await settle();
+  await talk(16, 5);
+  await playEncounter('urna', { wrongFirst: true });
+  await expectFlag('sqUrnaDone');
+  // Successus, Iris and the rival on the wall
+  await talk(38, 9);
+  await playEncounter('successus');
+  await expectFlag('sqSuccessusMet');
+  await talk(35, 4); // the rival's graffito by the snack bar
+  await settle();
+  await talk(38, 5);
+  await playEncounter('iris', { wrongFirst: true });
+  await expectFlag('sqIrisAnswered');
+  await talk(38, 9);
+  await playEncounter('successus_responsum');
+  await expectFlag('sqSuccessusDone');
+  await talk(33, 5); // Severus, off duty
+  await settle();
+  // the Stabian Baths: the tunic, the thief, the sundial
+  await walkTo(27, 10);
+  await settle();
+  await snap('thermae');
+  await talk(6, 2);
+  await settle(); // he takes your tunic; the bath (a fade); the empty niche
+  await playEncounter('capsarius');
+  await expectFlag('sqTunicaStolen');
+  await talk(3, 6);
+  await playEncounter('fur_balnearius', { wrongFirst: true });
+  await expectFlag('sqTunicaBack');
+  await talk(11, 6);
+  await playEncounter('horarius', { wrongFirst: true });
+  await expectFlag('sqHoraDone');
+  await walkTo(6, 8);
+  await settle();
+  // the Forum: the rental notice and Primus
+  await walkTo(39, 7);
+  await settle();
+  await talk(5, 8);
+  await expectFlag('sqPrimusRead');
+  await talk(7, 8);
+  await playEncounter('primus');
+  await expectFlag('sqPrimusDone');
+  await snap('side-end');
+}
+// ---- end side quests
 
 } catch (err) {
   await saveTranscript(String(err?.message ?? err));

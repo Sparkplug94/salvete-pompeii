@@ -2,7 +2,8 @@
 // (drawGear), plus small animals (CREATURES) for the streets.
 //
 // Spec keys: helmet, crest, lorica, scutum, pilum, scroll, basket, satchel,
-// tablet, bulla, veil, load ('amphora' on the shoulder), brush.
+// tablet, bulla, veil, load ('amphora' on the shoulder), brush, virga (a
+// schoolmaster's rod).
 // Views: 'front', 'back', 'side' (side faces left; spriteGen flips it).
 
 import { Painter, makeCanvas, flipH } from './painter.js';
@@ -30,6 +31,7 @@ export function drawGear(p, s, c, view, step) {
   if (s.scroll) scroll(p, view, step);
   if (s.tablet) tablet(p, view);
   if (s.brush) brush(p, view);
+  if (s.virga) virga(p, view);
 }
 
 function helmet(p, col, crest, view) {
@@ -103,6 +105,13 @@ function pilum(p, view) {
   p.vline(x, -2, 21, WOOD);
   p.vline(x, -7, -3, STEEL);
   p.px(x, -8, shade(STEEL, 0.3));
+}
+
+// A thin cane, held upright at the side (Diodorus never goes anywhere without it).
+function virga(p, view) {
+  const x = view === 'side' ? 1 : view === 'back' ? 2 : 13;
+  p.vline(x, 4, 21, '#8a6a3a');
+  p.px(x, 3, '#a8824a');
 }
 
 function scroll(p, view, step) {

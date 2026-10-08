@@ -12,8 +12,6 @@ export const SIDE_QUEST_ROWS = [
   // the bronze pot (CIL IV 64)
   W('urna', 'urna', 'urna, -ae f.', 'n1', 'pot, jar (for water)', 2, 'thing'),
   W('ansa', 'ānsa', 'ānsa, -ae f.', 'n1', 'handle', 2, 'thing'),
-  W('scribo', 'scrībō', 'scrībō, -ere, scrīpsī', 'v3', 'write', 2, 'verb', { stem: 'scrīb', perf: 'scrīps', sup: 'scrīpt', gl: 'scrībere ↔ legere' }),
-  W('sexaginta', 'sexāgintā', 'sexāgintā', 'inv', 'sixty', 2, 'number'),
   // Primus and the rental notice (CIL IV 138)
   W('sextus', 'sextus', 'sextus, -a, -um', 'a12', 'sixth', 2, 'number'),
   W('septimus', 'septimus', 'septimus, -a, -um', 'a12', 'seventh', 2, 'number'),
@@ -28,7 +26,6 @@ export const SIDE_QUEST_ROWS = [
   W('mille', 'mīlle', 'mīlle', 'inv', 'a thousand', 2, 'number'),
   W('pauper', 'pauper', 'pauper, -eris', 'forms', 'poor', 2, 'adjective', { forms: F(['pauper', 'mf.nom.sg'], ['pauperis', 'gen.sg'], ['pauperem', 'mf.acc.sg'], ['pauperēs', 'mf.nom.pl']), gl: 'pauper ↔ dīves' }),
   W('nimis', 'nimis', 'nimis', 'inv', 'too, too much', 2, 'word'),
-  W('dies', 'diēs', 'diēs, -ēī m.', 'n5', 'day', 2, 'time', { gl: 'diēs ↔ nox' }),
   W('maius_nomen', 'Maius', 'Maius, -ī m.', 'n2', 'Maius (Gnaeus Alleius Nigidius Maius, the richest man in Pompeii)', 0, 'name'),
   // Successus, Iris and the rival (CIL IV 8258–8259)
   W('successus', 'Successus', 'Successus, -ī m.', 'n2', 'Successus (a weaver in love)', 0, 'name'),
@@ -36,15 +33,11 @@ export const SIDE_QUEST_ROWS = [
   W('textor', 'textor', 'textor, -ōris m.', 'n3', 'weaver', 2, 'people', { stem: 'textōr' }),
   W('rivalis', 'rīvālis', 'rīvālis, -is m.', 'n3', 'rival (in love)', 2, 'people', { stem: 'rīvāl', i: true }),
   W('paries', 'pariēs', 'pariēs, -etis m.', 'n3', 'wall (of a house)', 2, 'place', { stem: 'pariet', gl: 'In pariete scrībunt.' }),
-  W('curo', 'cūrō', 'cūrō, -āre, -āvī', 'v1', 'care about, look after', 2, 'verb', { stem: 'cūrā', perf: 'cūrāv' }),
-  W('respondeo', 'respondeō', 'respondeō, -ēre, respondī', 'v2', 'answer', 2, 'verb', { stem: 'respondē', perf: 'respond' }),
   // the baths and the sundial
   W('palaestra', 'palaestra', 'palaestra, -ae f.', 'n1', 'exercise yard (at the baths)', 2, 'place'),
-  W('vir', 'vir', 'vir, -ī m.', 'n2r', 'man, husband', 2, 'people', { stem: 'vir' }),
   W('gero', 'gerō', 'gerō, -ere, gessī', 'v3', 'wear; carry', 2, 'verb', { stem: 'ger', perf: 'gess' }),
   W('reddo', 'reddō', 'reddō, -ere, reddidī', 'v3', 'give back', 2, 'verb', { stem: 'redd', perf: 'reddid' }),
   W('spiro', 'spīrō', 'spīrō, -āre, -āvī', 'v1', 'breathe', 2, 'verb', { stem: 'spīrā', perf: 'spīrāv' }),
-  W('qualis', 'quālis', 'quālis, -e', 'a3', 'what kind of? what … like?', 2, 'question'),
   W('an', 'an', 'an', 'inv', 'or (in a question)', 2, 'word', { gl: 'Magna an parva?' }),
   W('ab', 'ab', 'ab + abl.', 'inv', 'from', 2, 'preposition', { gl: 'ab ↔ ad' }),
   W('hora', 'hōra', 'hōra, -ae f.', 'n1', 'hour (a twelfth of the day)', 2, 'time', { gl: 'Quota hōra est? Hōra sexta est.' }),
@@ -64,7 +57,5 @@ export const SIDE_QUEST_ROWS = [
   W('flos', 'flōs', 'flōs, flōris m.', 'n3', 'flower; the best of something', 2, 'thing', { stem: 'flōr' }),
   W('scomber', 'scomber', 'scomber, -brī m.', 'n2r', 'mackerel', 2, 'animal', { stem: 'scombr' }),
   W('urceus', 'urceus', 'urceus, -ī m.', 'n2', 'jug, jar', 2, 'thing'),
-  W('carus', 'cārus', 'cārus, -a, -um', 'a12', 'dear (costly; loved)', 2, 'adjective'),
   W('scaurus', 'Scaurus', 'Scaurus, -ī m.', 'n2', 'Scaurus (Aulus Umbricius Scaurus, who made garum)', 0, 'name'),
-  W('roma', 'Rōma', 'Rōma, -ae f.', 'n1', 'Rome (Rōmae = in Rome)', 0, 'place'),
 ];

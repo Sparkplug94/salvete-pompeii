@@ -119,3 +119,26 @@ export function forMode(task, advanced) {
   }));
   return { ...task, nodes };
 }
+
+// ---- Mārcus philosophus (design doc §III): the Stage II half of the side line
+import epistula from './epistula.js';
+import hedone from './hedone.js';
+import salvius from './salvius.js';
+import diodorus from './diodorus.js';
+import iulia from './iulia.js';
+import salviusSolutio from './salviusSolutio.js';
+import hedoneSolutio from './hedoneSolutio.js';
+import confessio from './confessio.js';
+import '../marcusBackdrops.js';
+
+for (const t of [epistula, hedone, salvius, diodorus, iulia, salviusSolutio, hedoneSolutio, confessio]) TASKS[t.id] = t;
+Object.assign(TASK_LABELS, {
+  epistula: '📜 The emperor’s letter',
+  hedone: '🍷 Hedone’s bar',
+  salvius: '🎲 Salvius’s tavern',
+  diodorus: '🍷 The drunken schoolmaster',
+  iulia: '🤝 Iulia’s bargain',
+  salvius_solutio: '🪙 Paying Salvius',
+  hedone_solutio: '🪙 Paying Hedone',
+  confessio: '🏛️ In front of everyone',
+});

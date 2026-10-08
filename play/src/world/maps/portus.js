@@ -4,6 +4,7 @@
 import { createGrid } from './mapBuilder.js';
 import { L, N } from '../../story/stageOne.js';
 import { fill, tokens } from '../../story/profile.js';
+import { atHarbour, harbourArrival, marcusHarbour } from '../../story/marcus.js';
 
 const W = 30;
 
@@ -52,6 +53,10 @@ export default {
     { id: 'civis', char: 'civis2', x: 21, y: 8, dir: 'left', name: 'Mercātor', wander: 2, lines: [
       L('Mercātor', 'Amphorās vēndō. Vīnum bonum!', 'I sell amphorae. Good wine!'),
     ] },
+    // ---- Mārcus philosophus (story/marcus.js): off the boat from Puteoli, 26 June
+    { id: 'marcus', char: 'marcus', x: 17, y: 7, dir: 'down', name: 'Mārcus', when: atHarbour, talk: (api, w, npc) => marcusHarbour(api, w, npc) },
+    { id: 'iulia', char: 'iulia', x: 18, y: 7, dir: 'down', name: 'Iūlia', when: atHarbour, lines: [L('Iūlia', 'Frāter meus loquitur. Semper loquitur. Cum illō loquere.', 'My brother does the talking. He always does. Talk to him.')] },
+    { id: 'sextus', char: 'sextus', x: 16, y: 8, dir: 'right', name: 'Sextus', when: atHarbour, lines: [N('A quiet man counting the luggage. He gets the same number every time, and writes it down.')] },
   ],
   warps: [
     { x: 14, y: 0, to: 'via', tx: 1, ty: 7, dir: 'right', style: 'fade', when: (w) => w.state.flags.arrived },
@@ -67,6 +72,7 @@ export default {
     }
   },
   onEnter(world, api) {
+    harbourArrival(world, api); // Mārcus: the three Romans on the quay
     if (!world.state.flags.arrived && !world.state.flags.landed) {
       api.flag('landed');
       world.run(() => api.say([

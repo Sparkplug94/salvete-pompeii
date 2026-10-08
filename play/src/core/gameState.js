@@ -201,6 +201,27 @@ QUESTS.push(
   ], { unlock: 'stage2', ...SQ }),
 );
 // ---- end side quests
+// ---- Mārcus philosophus (design doc §III; story/marcus.js): optional, after
+// the news on 26 June. Later steps stay hidden in the tablet until the step
+// before is done, so each one only names what the player already knows.
+Object.assign(WHO, { marcus: { zh: 'Mārcus', icon: '📜' } });
+QUESTS.push(
+  Q(2, 's2_epistula', 'marcus', 'Epistula Caesaris', [
+    ['Go down to the harbour: three Romans off a ship from Puteoli have a letter from the emperor', 'readLetter'],
+  ], { unlock: 'marcusRumour', optional: true }),
+  Q(2, 's2_diodorus', 'marcus', 'Ubi est Diodōrus?', [
+    ['Ask at Hedone’s bar, on the street east of the Forum, about an old man with a beard and a rod', 'tabHedone'],
+    ['Follow the trail: Hedone says he drinks at Salvius’s tavern now, next door', 'tabSalvius'],
+    ['Fetch Marcus, Iulia and Sextus from the Forum: they know his face', 'trioInTavern'],
+  ], { unlock: 'trioLeftHarbour', optional: true }),
+  Q(2, 's2_magister', 'marcus', 'Magister ēbrius', [
+    ['Talk to Diodorus, at the corner table in Salvius’s tavern', 'diodorusRefused'],
+    ['He will only talk to you: let Iulia bargain through you', 'dealStruck'],
+    ['Pay Diodorus’s tab to Salvius, out of Marcus’s purse', 'paidSalvius'],
+    ['Pay his tab at Hedone’s bar, next door', 'paidHedone'],
+    ['Back to Salvius’s: Marcus has to say it, in front of everyone', 'diodorusAgrees'],
+  ], { unlock: 'trioInTavern', optional: true }),
+);
 
 export const LEVELS = [1, 2];
 // The last stage that exists so far (the design has four).

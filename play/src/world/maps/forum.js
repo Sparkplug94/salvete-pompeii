@@ -5,6 +5,7 @@
 import { createGrid } from './mapBuilder.js';
 import { L, N } from '../../story/stageOne.js';
 import { auction, miracle } from '../../story/stageTwo.js';
+import { sailorHere, sailorTalk, inForum, iuliaForum, marcusForum, sextusLines } from '../../story/marcus.js';
 
 const W = 30;
 
@@ -23,6 +24,7 @@ function grid() {
   }
   for (let x = 5; x <= W - 6; x += 2) g.set(x, 16, 'χ');
   g.fill(0, 18, W, 2, 'ω');
+  g.fill(W - 3, 9, 3, 3, 'ϕ'); // Mārcus: the street east, to Hedone's and Salvius's
   return g.toStrings();
 }
 
@@ -97,8 +99,18 @@ export default {
     { id: 'crowd2', char: 'civis3', x: 18, y: 12, dir: 'up', name: 'Cīvis', when: trial, lines: [L('Cīvis', 'Spectā! Corpora sub linteō!', 'Look! Bodies under a sheet!')] },
     { id: 'crowd3', char: 'civis2', x: 15, y: 13, dir: 'up', name: 'Cīvis', when: trial, lines: [N('He is trying very hard not to laugh.')] },
     { id: 'fulvia', char: 'fulvia', x: 20, y: 10, dir: 'left', name: 'Fulvia', when: (s) => !trial(s), lines: [L('Fulvia', 'Forum magnum est, nōn? Templum Iovis nōndum refectum est.', 'The forum is big, isn’t it? The Temple of Jupiter still isn’t repaired.')] },
+    // ---- Mārcus philosophus (story/marcus.js): the sailor with the news of three
+    // Romans at the harbour, and the three of them waiting while you search.
+    { id: 'nautaForum', char: 'nauta', x: 7, y: 12, dir: 'right', name: 'Nauta', when: sailorHere, talk: (api, w) => sailorTalk(api, w) },
+    { id: 'marcus', char: 'marcus', x: 14, y: 6, dir: 'down', name: 'Mārcus', when: inForum, talk: (api, w, npc) => marcusForum(api, w, npc) },
+    { id: 'iulia', char: 'iulia', x: 13, y: 6, dir: 'down', name: 'Iūlia', when: inForum, talk: (api, w, npc) => iuliaForum(api, w, npc) },
+    { id: 'sextus', char: 'sextus', x: 16, y: 6, dir: 'down', name: 'Sextus', when: inForum, lines: sextusLines },
   ],
-  warps: [9, 10, 11].map((y) => ({ x: 0, y, to: 'via', tx: 38, ty: 7, dir: 'left', style: 'fade' })),
+  warps: [
+    ...[9, 10, 11].map((y) => ({ x: 0, y, to: 'via', tx: 38, ty: 7, dir: 'left', style: 'fade' })),
+    // ---- Mārcus: east to the side street (vicus.js)
+    ...[9, 10, 11].map((y) => ({ x: W - 1, y, to: 'vicus', tx: 1, ty: 7, dir: 'right', style: 'fade' })),
+  ],
   examineTiles: {
     χ: [N('Columns of the Temple of Jupiter. Scaffolding still leans against them: the earthquake of 62 cracked the whole temple.')],
     ω: [N('Painted plaster, covered in notices: elections, games, a lost mule.')],

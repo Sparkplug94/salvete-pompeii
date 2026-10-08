@@ -45,8 +45,13 @@ over the Stage II screenplay, merge.
 
 ## Later
 
-- The **Mārcus philosophus** side line (design doc §III), Stages II–III. It
-  needs Stage III.
+- The **Mārcus philosophus** side line (design doc §III), Stages II–III.
+  Stage II half built on branch `marcus` (Epistula Caesaris, Ubi est
+  Diodōrus?, Magister ēbrius, and the unnamed merchants planted). Left for
+  later: the bath attendant as a third stop on the tavern trail once the
+  baths exist (`story/marcus.js`), Hedone's own Gradus I price-list quest,
+  dice at Salvius's, and the Stage III half (Medus et Lȳdia, Cursus
+  celerrimus, Disputātiō).
 - The vulgarity settings (default / Vulgāria / Schola, design doc §XIII).
   Not built.
 - Plot questions left as coded until the user playtests them: stealing both

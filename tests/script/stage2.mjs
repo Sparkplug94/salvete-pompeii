@@ -19,8 +19,11 @@
 //                 is what pays for the win)
 //   mill money:   'vitis' (Avus sells his vine stick) | 'fullery' (work more
 //                 days for Pullus)
+//   side line:    'marcus' (Mārcus philosophus, design doc §III: optional,
+//                 any time after the news; story/marcus.js)
 // The default and --steal playthroughs take lose + vitis; --rich takes
-// earlyFullery + win + fullery.
+// earlyFullery + win + fullery; --marcus is the default run plus the side
+// line, played as a leg of its own after the end of the stage.
 //
 // Npc ids are the map ids. The encounter with the robbers' lookout uses the
 // map npc 'custos' (sprite 'latro'); the auctioneer and the town crier are
@@ -36,6 +39,7 @@ const branches = {
   steal: ['lose', 'vitis'],
   push: ['lose', 'vitis'],
   rich: ['earlyFullery', 'win', 'fullery'],
+  marcus: ['lose', 'vitis', 'marcus'], // the normal run, then the Mārcus side line
 };
 
 const ROBBERS = ['latroDux', 'latro1', 'latro2', 'latro3', 'anus'];
@@ -252,6 +256,91 @@ const beats = [
     speaker: null, present: [], learns: [],
     appear: [], leave: [], transition: 'card', date: null, flags: ['chapter2Shown'], branch: null,
   },
+  // ------------------------------------------------------------ Mārcus philosophus (side line, after the news)
+  // A sailor in the Forum crowd: he brought three Romans over from Puteoli today; one has a letter from the emperor. They're at the harbour.
+  {
+    id: 'marcus.rumour', title: 'Three Romans at the harbour', where: 'forum', after: ['news.crier'],
+    speaker: 'nautaForum', present: ['nautaForum'], learns: ['three_romans_at_harbour', 'emperor_letter'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['marcusRumour'], branch: 'marcus',
+  },
+  // On the quay: a ship from Puteoli, three Romans among their luggage (a toga and a letter, a rose, a quiet man counting bags). They are there from the news on.
+  {
+    id: 'marcus.landing', title: 'Off the boat', where: 'portus', after: ['marcus.rumour'], line: 'A ship from Puteoli',
+    speaker: null, present: ['marcus', 'iulia', 'sextus'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['trioLanded'], branch: 'marcus',
+  },
+  // Epistula Caesaris: Marcus reads Titus's letter badly, Sextus corrects every word, Marcus takes the credit. The lecture is on the Kalends of November; he wants his old tutor Diodorus. You offer to help.
+  {
+    id: 'marcus.letter', title: 'Epistula Caesaris', where: 'portus', after: ['marcus.landing'], encounter: 'epistula',
+    speaker: 'marcus', present: ['marcus', 'iulia', 'sextus'], learns: ['lecture_kalends_november', 'diodorus_tutor'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['readLetter'], branch: 'marcus',
+  },
+  // Iulia: Diodorus loves wine; the sailor says Hedone's bar near the Forum is the best; an old man now, long beard, always a rod. They'll wait in the Forum, and go up under a fade.
+  {
+    id: 'marcus.toForum', title: 'We’ll wait in the Forum', where: 'portus', after: ['marcus.letter'], line: 'Nōs omnēs in forō exspectāmus',
+    speaker: 'iulia', present: ['marcus', 'iulia', 'sextus'], learns: ['hedone_bar', 'diodorus_looks', 'trio_wait_forum'],
+    appear: [], leave: ['marcus', 'iulia', 'sextus'], transition: 'fade', date: null, flags: ['trioLeftHarbour'], branch: 'marcus',
+  },
+  // Hedone's bar, east of the Forum (her real price list): ubi?, the description, tabula Diodōrī (six cups of Falernian, 24 asses). He drinks at Salvius's now, next door.
+  {
+    id: 'marcus.hedone', title: 'Ubi est Diodōrus? (Hedone)', where: 'vicus', after: ['marcus.toForum'], encounter: 'hedone',
+    speaker: 'hedone', present: ['hedone'], learns: ['hedone_tab', 'drinks_at_salvius'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['tabHedone'], branch: 'marcus',
+  },
+  // Salvius's tavern (the real dice-fight painting): senem quaerō, LX on the wall, two tabs now. An old man with a beard in the corner with two rich strangers; better fetch the family, who know his face.
+  {
+    id: 'marcus.salvius', title: 'Ubi est Diodōrus? (Salvius)', where: 'cauponaSalvii', after: ['marcus.hedone'], encounter: 'salvius',
+    speaker: 'salvius', present: ['salvius', 'diodorus', 'mercator', 'mercatrix'], learns: ['salvius_tab', 'old_man_in_corner'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['tabSalvius'], branch: 'marcus',
+  },
+  // In the Forum: "I've found him!" Marcus: "I found him! … We found him." You lead them to the tavern (a warp).
+  {
+    id: 'marcus.fetch', title: 'Fetch the family', where: 'forum', after: ['marcus.salvius'], line: 'Nōs eum invēnimus',
+    speaker: 'marcus', present: ['marcus', 'iulia', 'sextus'], learns: [],
+    appear: [], leave: [], transition: 'warp', date: null, flags: ['trioInTavern'], branch: 'marcus',
+  },
+  // They arrive with you; Marcus straightens his toga. The old man hasn't seen you yet.
+  {
+    id: 'marcus.tavern', title: 'At Salvius’s', where: 'cauponaSalvii', after: ['marcus.fetch'], line: 'Marcus stops inside the door',
+    speaker: null, present: [...['marcus', 'iulia', 'sextus'], ...['salvius', 'diodorus', 'mercator', 'mercatrix']], learns: [],
+    appear: ['marcus', 'iulia', 'sextus'], leave: [], transition: 'warp', date: null, flags: [], branch: 'marcus',
+  },
+  // Magister ēbrius: Salvē, Diodōre! "What is philosophy?" Sextus answers, Diodorus praises Marcus. He has sworn never to teach again, least of all Marcus, and talks only to you. Iulia has a plan.
+  {
+    id: 'marcus.refuse', title: 'Magister ēbrius', where: 'cauponaSalvii', after: ['marcus.tavern'], encounter: 'diodorus',
+    speaker: 'diodorus', present: [...['marcus', 'iulia', 'sextus'], ...['salvius', 'diodorus', 'mercator', 'mercatrix']], learns: ['diodorus_refuses', 'talks_only_to_you'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['diodorusRefused'], branch: 'marcus',
+  },
+  // Iulia bargains through you: money (no: wine), all his tabs, and Marcus must say before everyone that Diodorus was right. Marcus hands you his purse (84 asses).
+  {
+    id: 'marcus.bargain', title: 'Pactum', where: 'cauponaSalvii', after: ['marcus.refuse'], encounter: 'iulia',
+    speaker: 'iulia', present: [...['marcus', 'iulia', 'sextus'], ...['salvius', 'diodorus', 'mercator', 'mercatrix']], learns: ['the_price', 'marcus_purse'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['dealStruck'], branch: 'marcus',
+  },
+  // Sixty asses is fifteen sesterces; pay Salvius.
+  {
+    id: 'marcus.paySalvius', title: 'Paying Salvius', where: 'cauponaSalvii', after: ['marcus.bargain'], encounter: 'salvius_solutio',
+    speaker: 'salvius', present: ['salvius', 'diodorus', 'mercator', 'mercatrix'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['paidSalvius'], branch: 'marcus',
+  },
+  // Next door: tabulam Diodōrī solvō, twenty-four asses, Valē, Hedonē!
+  {
+    id: 'marcus.payHedone', title: 'Paying Hedone', where: 'vicus', after: ['marcus.paySalvius'], encounter: 'hedone_solutio',
+    speaker: 'hedone', present: ['hedone'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['paidHedone'], branch: 'marcus',
+  },
+  // Cōram omnibus: you coach Marcus (Ō Diodōre, magister optime! … piger eram et nihil sciēbam). The tavern cheers.
+  {
+    id: 'marcus.confessio', title: 'Cōram omnibus', where: 'cauponaSalvii', after: ['marcus.payHedone'], encounter: 'confessio',
+    speaker: 'marcus', present: [...['marcus', 'iulia', 'sextus'], ...['salvius', 'diodorus', 'mercator', 'mercatrix']], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['diodorusAgrees'], branch: 'marcus',
+  },
+  // Diodorus agrees: a crash course in the autumn. Marcus takes the credit. Iulia nearly places the woman merchant ("nōnne tē nōvī?"); her husband studies the wall; Marcus introduces himself: "Nōvimus." (Medus and Lydia, unnamed until Stage III.)
+  {
+    id: 'marcus.merchants', title: 'Nōnne tē nōvī?', where: 'cauponaSalvii', after: ['marcus.confessio'], line: 'nōnne tē nōvī',
+    speaker: 'iulia', present: [...['marcus', 'iulia', 'sextus'], ...['salvius', 'diodorus', 'mercator', 'mercatrix']], learns: ['crash_course_autumn', 'merchants_familiar'],
+    appear: [], leave: [], transition: 'none', date: null, flags: [], branch: 'marcus',
+  },
 ];
 
 // One entry per quest step, in the order the steps are listed. A quest's
@@ -288,6 +377,16 @@ const quests = [
   { id: 's2_hortulanus', step: 0, text: 'Talk to the Greek gardener outside the mill: he has Lucius', showAfter: 'mill.sold', requires: ['gardener_has_lucius'] },
   // s2_fullonica (optional; open from the start of the stage)
   { id: 's2_fullonica', step: 0, text: 'A fuller’s apprentice by the side street to the Vesuvius Gate is hiring', showAfter: 'start.card', requires: [] },
+  // ---- Mārcus philosophus (branch marcus; each later step appears when the one before is done)
+  { id: 's2_epistula', step: 0, text: 'Go down to the harbour: three Romans off a ship from Puteoli have a letter from the emperor', showAfter: 'marcus.rumour', requires: ['three_romans_at_harbour', 'emperor_letter'] },
+  { id: 's2_diodorus', step: 0, text: 'Ask at Hedone’s bar, on the street east of the Forum, about an old man with a beard and a rod', showAfter: 'marcus.toForum', requires: ['diodorus_tutor', 'hedone_bar', 'diodorus_looks'] },
+  { id: 's2_diodorus', step: 1, text: 'Follow the trail: Hedone says he drinks at Salvius’s tavern now, next door', showAfter: 'marcus.hedone', requires: ['drinks_at_salvius'] },
+  { id: 's2_diodorus', step: 2, text: 'Fetch Marcus, Iulia and Sextus from the Forum: they know his face', showAfter: 'marcus.salvius', requires: ['trio_wait_forum', 'old_man_in_corner'] },
+  { id: 's2_magister', step: 0, text: 'Talk to Diodorus, at the corner table in Salvius’s tavern', showAfter: 'marcus.fetch', requires: ['old_man_in_corner'] },
+  { id: 's2_magister', step: 1, text: 'He will only talk to you: let Iulia bargain through you', showAfter: 'marcus.refuse', requires: ['talks_only_to_you'] },
+  { id: 's2_magister', step: 2, text: 'Pay Diodorus’s tab to Salvius, out of Marcus’s purse', showAfter: 'marcus.bargain', requires: ['the_price', 'marcus_purse', 'salvius_tab'] },
+  { id: 's2_magister', step: 3, text: 'Pay his tab at Hedone’s bar, next door', showAfter: 'marcus.paySalvius', requires: ['hedone_tab'] },
+  { id: 's2_magister', step: 4, text: 'Back to Salvius’s: Marcus has to say it, in front of everyone', showAfter: 'marcus.payHedone', requires: ['the_price'] },
 ];
 
 // ---- side quests: the Gradus II town side quests (story/sideQuests.js).
@@ -454,6 +553,6 @@ quests.push(
 );
 const psycheNote = ' **psyche** = the old housekeeper’s story of Cupid and Psyche and its first two tasks, in the cave after the feast (`--psyche`: the normal run plus this chain).';
 
-const branchNotes = '**lose** / **win** = the auction (with 25 sesterces you outbid the priests, and they take Lucius back with the goat miracle). **earlyFullery** = a day at the fullery before the auction (what pays for the win). **vitis** / **fullery** = the forty sesterces for the mill, from Avus’s vine stick or more days at the fullery. The default and `--steal` playthroughs take lose + vitis; `--rich` takes earlyFullery + win + fullery. **side** = the optional town side quests (`--side`: the default run, then the side quests as one leg after the Stage II complete screen).';
+const branchNotes = '**lose** / **win** = the auction (with 25 sesterces you outbid the priests, and they take Lucius back with the goat miracle). **earlyFullery** = a day at the fullery before the auction (what pays for the win). **vitis** / **fullery** = the forty sesterces for the mill, from Avus’s vine stick or more days at the fullery. The default and `--steal` playthroughs take lose + vitis; `--rich` takes earlyFullery + win + fullery. **side** = the optional town side quests (`--side`: the default run, then the side quests as one leg after the Stage II complete screen). **marcus** = the Mārcus philosophus side line (optional, after the news); `--marcus` is the default run plus the side line, after the end of the stage.';
 
 export default { stage: 2, branches, branchNotes: branchNotes + psycheNote, aliases, beats, quests };

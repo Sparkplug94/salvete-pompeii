@@ -629,24 +629,25 @@ if (SIDE) {
   await playEncounter('urna', { wrongFirst: true });
   await expectFlag('sqUrnaDone');
   // Successus, Iris and the rival on the wall
-  await talk(39, 9);
+  await talk(38, 9);
   await playEncounter('successus');
   await expectFlag('sqSuccessusMet');
-  await talk(39, 4); // the rival's graffito by the snack bar
+  await talk(35, 4); // the rival's graffito by the snack bar
   await settle();
   await talk(38, 5);
   await playEncounter('iris', { wrongFirst: true });
   await expectFlag('sqIrisAnswered');
-  await talk(39, 9);
+  await talk(38, 9);
   await playEncounter('successus_responsum');
   await expectFlag('sqSuccessusDone');
-  await talk(35, 5); // Severus, off duty
+  await talk(33, 5); // Severus, off duty
   await settle();
   // the Stabian Baths: the tunic, the thief, the sundial
   await walkTo(27, 10);
   await settle();
   await snap('thermae');
   await talk(6, 2);
+  await settle(); // he takes your tunic; the bath (a fade); the empty niche
   await playEncounter('capsarius');
   await expectFlag('sqTunicaStolen');
   await talk(3, 6);

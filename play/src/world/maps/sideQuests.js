@@ -21,14 +21,14 @@ const PATCHES = {
       // Felix's notice goes up once Sabinus has named his price (see story/sideQuests.js)
       { id: 'tabernarius', char: 'tabernarius', x: 16, y: 5, dir: 'down', name: 'Fēlīx', when: (s) => Boolean(s.flags.knowsPrice), talk: (api, w, npc) => felixTalk(api, w, npc) },
       // Successus pines across the street from the snack bar, where Iris works
-      { id: 'successus', char: 'successus', x: 39, y: 9, dir: 'up', name: 'Successus', when: stage2, talk: (api, w, npc) => successusTalk(api, w, npc) },
-      { id: 'iris', char: 'iris', x: 38, y: 5, dir: 'left', name: 'Īris', when: stage2, talk: (api, w, npc) => irisTalk(api, w, npc) },
-      { id: 'severus', char: 'vigil', x: 35, y: 5, dir: 'right', name: 'Sevērus', when: stage2, talk: (api, w) => severusTalk(api, w) },
+      { id: 'successus', char: 'successus', x: 38, y: 9, dir: 'up', name: 'Successus', when: stage2, talk: (api, w, npc) => successusTalk(api, w, npc) },
+      { id: 'iris', char: 'iris', x: 38, y: 5, dir: 'down', name: 'Īris', when: stage2, talk: (api, w, npc) => irisTalk(api, w, npc) },
+      { id: 'severus', char: 'vigil', x: 33, y: 5, dir: 'right', name: 'Sevērus', when: stage2, talk: (api, w) => severusTalk(api, w) },
     ],
     warps: [{ x: BATH_DOOR, y: 10, script: (api, world) => bathDoor(api, world) }],
     examine: {
       '17,4': (api, world) => readPotNotice(api, world),
-      '39,4': (api) => readRivalWall(api),
+      '35,4': (api) => readRivalWall(api),
     },
   },
   forum: {

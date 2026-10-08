@@ -94,6 +94,14 @@ test('ORDER: branches the run took are derived from matched beats', () => {
   assert.deepEqual(fails(rep), []);
 });
 
+test('ORDER: a passive beat does not pull its branch in', () => {
+  const s = script();
+  s.beats[1].branch = 'buy';
+  s.beats[1].passive = true; // seen by anyone passing by
+  const rep = checkStory(run(), s, { branch: 'x' });
+  assert.ok(!rep.branches.includes('buy'));
+});
+
 test('SPEAKER: an encounter shown with the wrong npc fails', () => {
   const ev = run().map((e) => (e.task === 'lucerna_emere' ? { ...e, npc: 'lucius' } : e.speaker === 'lucernarius' ? { ...e, speaker: 'lucius' } : e));
   const f = fails(checkStory(ev, script()), 'SPEAKER');

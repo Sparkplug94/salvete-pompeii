@@ -159,7 +159,9 @@ export function checkStory(input, script, opts = {}) {
   const preset = opts.branch ?? input.branch ?? 'normal';
   const presets = { ...BRANCH_PRESETS, ...(script.branches ?? {}) };
   const expected = presets[preset] ?? String(preset).split(',').map((s) => s.trim()).filter(Boolean);
-  const derived = beats.filter((b) => b.branch && match.get(b.id)?.strong).map((b) => b.branch);
+  // (a `passive` beat happens to anyone passing by, so seeing it doesn't
+  // mean the run took its branch)
+  const derived = beats.filter((b) => b.branch && !b.passive && match.get(b.id)?.strong).map((b) => b.branch);
   const taken = new Set([...expected, ...derived]);
   const inScope = (b) => !b.branch || taken.has(b.branch);
   for (const b of beats) if (!inScope(b)) match.delete(b.id);

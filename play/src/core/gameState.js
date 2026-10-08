@@ -200,6 +200,29 @@ QUESTS.push(
     ['Buy the finest garum at Scaurus’s shop, on the quay below the Sea Gate', 'sqGarumDone'],
   ], { unlock: 'stage2', ...SQ }),
 );
+// ---- side lines (story/sideLines.js): optional. Each opens once the player
+// has met the person or read the notice it starts from.
+Object.assign(WHO, { publius: { zh: 'Pūblius', icon: '📜' } });
+QUESTS.push(
+  Q(2, 'sq_munus', 'you', 'Mūnus', [
+    ['Ask Aemilius Celer, the sign painter by the notice in the Forum, about the games', 'sqMunusDone'],
+  ], { unlock: 'sqMunusRead', ...SQ }),
+  Q(2, 'sq_celadus', 'you', 'Celadus Thraex', [
+    ['Find Celadus the Thracian in the exercise yard of the Stabian Baths', 'sqCeladusDone'],
+  ], { unlock: 'sqMunusDone', ...SQ }),
+  Q(2, 'sq_peculium', 'photis', 'Pecūlium', [
+    ['Photis has gone home to Milo’s house: visit her there', 'sqPeculiumDone'],
+  ], { unlock: 'photisLeft', ...SQ }),
+  Q(2, 'sq_passer', 'publius', 'Passer', [
+    ['Find Lesbia’s sparrow in the Forum: small, brown, with a red thread on its foot', 'sqPasserFound'],
+    ['Take the sparrow back to Publius', 'sqPasserReturned'],
+    ['Visit Publius in the Forum again', 'sqPasserDone'],
+  ], { unlock: 'sqPasserMet', ...SQ }),
+  Q(2, 'sq_cena', 'publius', 'Cēnābis bene', [
+    ['Buy bread, cheese, wine and salt at the Macellum, the market hall on the east side of the Forum', 'sqCenaBought'],
+    ['Take the dinner to Publius', 'sqCenaDone'],
+  ], { unlock: 'sqCenaInvited', ...SQ }),
+);
 // ---- end side quests
 // ---- Mārcus philosophus (design doc §III; story/marcus.js): optional, after
 // the news on 26 June. Later steps stay hidden in the tablet until the step

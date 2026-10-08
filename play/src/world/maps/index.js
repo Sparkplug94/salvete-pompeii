@@ -32,3 +32,8 @@ import { patchSideQuests } from './sideQuests.js';
 MAPS[thermae.id] = dress(thermae);
 patchSideQuests(MAPS);
 // ---- end side quests
+// ---- side lines: Publius, the games notice, Celadus, the hat boy and the
+// baker's wife (./sideLines.js, story/sideLines.js)
+import { patchSideLines } from './sideLines.js';
+patchSideLines(MAPS);
+// ---- end side lines

@@ -177,3 +177,20 @@ Built (branch `psyche`, for playtesting): after the feast the old housekeeper, w
 - **The oracle:** a temple attendant (*aedituus*) runs up with the aedile’s men behind him and accuses the priests before Philebus denies anything, shouting *Calix aureus ē templō abest!*; the right answer is now *Sub carrō est!* (the priest’s cart has the gold under it). Sabinus buys Lucius at the aedile’s sale on the spot; Photis explains the sale is done and *Sabīnus nēminem in pistrīnum admittit* until the Vestalia (the mill door is barred till then).
 - **Small fixes:** the mill reunion at the Vestalia (Lucius in his garland: *Ō!*); Avus didn’t hear the crier’s words; Photis’s *patria*, Thessaly; Charite says *Ubi tū Gāius, ego Gāia* herself and you shout *Fēlīciter!*; Charite calls him *asinus tuus*; Haemus stays outside as lookout (*Intrā! Ego hīc maneō*); *spōnsa* is “fiancée”; *Olface!*; *ūrīna*; repeat paid days at the fullery are a short task (`fullonica_iterum`, *Iterum? Optimē!*); the money step says how much more you need.
 
+
+### The optional content, built (8 October 2026)
+
+Everything deferred above is now in the game, as optional quests. Nothing here changes the main story; the `--side` playthrough plays all of it.
+
+- **Psyche** (`s2_psyche`): see above. Tasks 3–4 wait for travel in later stages.
+- **Town side quests** (`story/sideQuests.js`): Felix’s bronze pot (CIL IV 64, a third way to the mill money), Primus’s flats (CIL IV 138), Successus, Iris and the rival on the wall (CIL IV 8258–8259), the bath thief and the stolen tunic, the sundial keeper, Scaurus’s garum.
+- **Mārcus philosophus** (`story/marcus.js`): the emperor’s letter, the tavern trail, the drunken schoolmaster (its Stage II half).
+- **Side lines** (`story/sideLines.js`):
+  - **The games notice** (`sq_munus`): Suettius Certus’s real notice in the Forum (CIL IV 1189, *prīdiē Kalendās Iūniās*: you missed it). Aemilius Celer, the sign painter who signed his work *singulus ad lūnam* (CIL IV 3884), paints the next one: *a.d. VI Īd. Iūl.*, which you work out is 10 July (invented date).
+  - **Celadus** (`sq_celadus`): the Thracian, the girls’ heartthrob (CIL IV 4397, 4345, copied onto the baths’ wall), trains in the baths’ exercise yard. You tell him about Spartacus, another Thracian, and he decides the gladiators will stop eating barley: the start of the *Hordeāriī* strike.
+  - **Photis’s freedom fund** (`sq_peculium`): at Milo’s house after the priests, you count her *pecūlium* (fifty sesterces); Milo, from the next room, raises her price from a hundred to a hundred and twenty. You can give her a sestertius.
+  - **Publius’s sparrow** (`sq_passer`): he quotes Catullus 2; “Lesbia’s” sparrow has flown, you find it in the Forum (red thread on its leg). A few days later (a card) it has died off screen, and you help with the funeral: *Lūgēte, omnēs!* (Catullus 3).
+  - **Publius’s dinner** (`sq_cena`): Catullus 13. You’ll dine well, if you bring the dinner: bread, cheese, wine and salt from the Macellum (fourteen asses). He gives you perfume: *Tōtus nāsus esse volēs!*
+  - **The hat boy** (auction morning, `pilleus`): the auctioneer’s boy sells rides on Lucius in a hat. You pick the *pilleus*, the freedman’s cap; one as.
+  - **The baker’s wife** (Vestalia, `pistoris_uxor`): she stands in front of the kneading trough, which sneezes. You promise *Nihil videō, nihil audiō*; Lucius treads on the trough, Sabinus finds the lover, and the lover will turn the mill tomorrow instead of the donkey.
+- **Not built yet:** Publius’s Stage I poem (*Vīvāmus, mea Lesbia*, the kisses), so in this build you meet him first in Stage II. Hedone’s Falernian barge and Scaurus’s mackerel contracts are “later” in the design document; they belong with the boats of Stage III.

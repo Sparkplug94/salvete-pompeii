@@ -134,13 +134,13 @@ const beats = [
   {
     id: 'auction.lose', title: 'Quis emit asinum? (lost)', where: 'forum', after: ['wedding.after'], encounter: 'auctio',
     speaker: 'praeco', present: ['praeco', 'donkeyAuction', 'philebus', 'gallusForum'], learns: ['priests_have_lucius'],
-    appear: [], leave: ['praeco', 'donkeyAuction', 'philebus', 'gallusForum'], transition: 'none', date: null, flags: ['auctionDone'], branch: 'lose',
+    appear: [], leave: ['praeco', 'donkeyAuction', 'philebus', 'gallusForum', 'puerPilleus'], transition: 'none', date: null, flags: ['auctionDone'], branch: 'lose',
   },
   // With the fullery money: outbid the priests, pay a hundred asses, get the bill of sale, and Lucius follows you.
   {
     id: 'auction.win', title: 'Quis emit asinum? (won)', where: 'forum', after: ['wedding.after'], encounter: 'auctio_dives',
     speaker: 'praeco', present: ['praeco', 'donkeyAuction', 'philebus', 'gallusForum'], learns: [],
-    appear: ['follow_donkey'], leave: ['donkeyAuction'], transition: 'none', date: null, flags: ['auctionDone'], branch: 'win',
+    appear: ['follow_donkey'], leave: ['donkeyAuction', 'puerPilleus'], transition: 'none', date: null, flags: ['auctionDone'], branch: 'win',
   },
   // A priest hurries over (no second "Ō fēlīx emptor!": the encounter opens with it). The priests' free blessing: eyes shut, "asinum mūtā!", and a goat (sprite) on Lucius's rope, in plain sight with narration. The cart rattles off.
   {
@@ -264,8 +264,9 @@ const beats = [
     appear: [], leave: [], transition: 'none', date: null, flags: ['marcusRumour'], branch: 'marcus',
   },
   // On the quay: a ship from Puteoli, three Romans among their luggage (a toga and a letter, a rose, a quiet man counting bags). They are there from the news on.
+  // Passive: anyone who walks onto the quay after the news sees it (the --side run does), without taking up the side line.
   {
-    id: 'marcus.landing', title: 'Off the boat', where: 'portus', after: ['marcus.rumour'], line: 'A ship from Puteoli',
+    id: 'marcus.landing', title: 'Off the boat', where: 'portus', after: ['marcus.rumour'], line: 'A ship from Puteoli', passive: true,
     speaker: null, present: ['marcus', 'iulia', 'sextus'], learns: [],
     appear: [], leave: [], transition: 'none', date: null, flags: ['trioLanded'], branch: 'marcus',
   },
@@ -503,6 +504,113 @@ quests.push(
   { id: 'sq_garum', step: 0, text: 'Buy the finest garum at Scaurus’s shop, on the quay below the Sea Gate', showAfter: 'start.card', requires: [] },
 );
 // ---- end side quests
+
+// ---- side lines (story/sideLines.js; design doc §II Stage II "Optional",
+// §III, §XIII). Branch 'side' too: the hat boy on auction morning and the
+// baker's wife on the Vestalia are played in their days; the rest in the
+// leg after the end of the stage, after the side quests.
+beats.push(
+  // Auction morning: the auctioneer's boy has put a hat on Lucius and sells rides on him (Apuleius's cruel boy, made comic). "Hic asinus amīcus meus est", pilleum volō (accusative), one as, once round the Forum.
+  {
+    id: 'side.pilleus', title: 'Pilleus', where: 'forum', after: ['wedding.after'], encounter: 'pilleus',
+    speaker: 'puerPilleus', present: ['puerPilleus', 'donkeyAuction', 'praeco'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqPilleusDone'], branch: SIDE,
+  },
+  // The Vestalia: Sabinus's wife in front of the kneading trough, which sneezes. Asinum vidēre volō; "Nihil videō, nihil audiō."
+  {
+    id: 'side.uxor', title: 'Sub alveō', where: 'sabiniPistrinum', after: ['vestalia.price'], encounter: 'pistoris_uxor',
+    speaker: 'uxorSabini', present: ['sabinus', 'donkey', 'uxorSabini'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqUxorDone'], branch: SIDE,
+  },
+  // Lucius treads on the trough: "AU!" Sabinus: "Quis est sub alveō?!" The lover crawls out (no sprite: narrated) and will turn the mill tomorrow instead of the donkey.
+  {
+    id: 'side.uxor.lover', title: 'Crās tū molam versās', where: 'sabiniPistrinum', after: ['side.uxor'], line: 'Quis est sub alveō',
+    speaker: 'sabinus', present: ['sabinus', 'donkey', 'uxorSabini'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: [], branch: SIDE,
+  },
+  // The games notice in the Forum (real, CIL IV 1189): Suettius Certus's gladiators fought on 31 May.
+  {
+    id: 'side.munus.notice', title: 'Mūnus: the notice', where: 'forum', after: ['start.card'], line: 'SVETTI CERTI',
+    speaker: null, present: ['celer'], learns: ['games_notice'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqMunusRead'], branch: SIDE,
+  },
+  // Aemilius Celer, sign painter: prīdiē Kalendās Iūniās (already fought), the new notice a.d. VI Īd. Iūl. (10 July), Celadus trains at the baths, and why he paints alone by moonlight (CIL IV 3884).
+  {
+    id: 'side.munus', title: 'Aemilius Celer', where: 'forum', after: ['side.munus.notice'], encounter: 'munus',
+    speaker: 'celer', present: ['celer'], learns: ['celadus_at_baths'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqMunusDone'], branch: SIDE,
+  },
+  // Publius quotes Catullus 2: "Lesbia's" sparrow has flown; you promise to find it (passerem quaeram). It appears on a statue base.
+  {
+    id: 'side.passer.meet', title: 'Passer', where: 'forum', after: ['start.card'], encounter: 'passer',
+    speaker: 'publius', present: ['publius'], learns: ['lost_sparrow'],
+    appear: ['passer'], leave: [], transition: 'none', date: null, flags: ['sqPasserMet'], branch: SIDE,
+  },
+  // The sparrow with the red thread hops into your hands (it goes, with the line).
+  {
+    id: 'side.passer.find', title: 'The red thread', where: 'forum', after: ['side.passer.meet'], line: 'red thread round one leg',
+    speaker: null, present: ['passer', 'publius'], learns: [],
+    appear: [], leave: ['passer'], transition: 'none', date: null, flags: ['sqPasserFound'], branch: SIDE,
+  },
+  // Back to Publius: "Dēliciae meae puellae!" He'll write a poem.
+  {
+    id: 'side.passer.return', title: 'Dēliciae meae puellae', where: 'forum', after: ['side.passer.find'], line: 'Dēliciae meae puellae',
+    speaker: 'publius', present: ['publius'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqPasserReturned'], branch: SIDE,
+  },
+  // A few days later (a card): Publius in grey with a small box. Catullus 3: "Passer mortuus est meae puellae", "Lūgēte, omnēs!" (plural imperative). He'll write ten poems.
+  {
+    id: 'side.passer.funus', title: 'Lūgēte', where: 'forum', after: ['side.passer.return'], encounter: 'lugete',
+    speaker: 'publius', present: ['publius'], learns: [],
+    appear: [], leave: [], transition: 'card', date: null, flags: ['sqPasserDone'], branch: SIDE,
+  },
+  // Catullus 13: you'll dine well, if you bring the dinner. Ego cēnam portō; Quid emam?; pānem, caseum, vīnum, sāl.
+  {
+    id: 'side.cena', title: 'Cēnābis bene', where: 'forum', after: ['side.passer.funus'], encounter: 'cena',
+    speaker: 'publius', present: ['publius'], learns: ['dinner_list'],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqCenaInvited'], branch: SIDE,
+  },
+  // The Macellum stall: order from the price list (one of each), pay fourteen asses, "Pūbliī" (genitive).
+  {
+    id: 'side.cena.emere', title: 'In macellō', where: 'forum', after: ['side.cena'], encounter: 'cena_emere',
+    speaker: 'macellarius', present: ['macellarius'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqCenaBought'], branch: SIDE,
+  },
+  // Dinner (a fade): he gives you perfume. "Olface! Tōtus nāsus esse volēs!"
+  {
+    id: 'side.cena.done', title: 'Unguentum', where: 'forum', after: ['side.cena.emere'], line: 'Tōtus nāsus',
+    speaker: 'publius', present: ['publius'], learns: [],
+    appear: [], leave: [], transition: 'fade', date: null, flags: ['sqCenaDone'], branch: SIDE,
+  },
+  // Celadus in the baths' yard (real graffiti CIL IV 4397, 4345 on the wall): Spartacus quoque Thrāx erat; scālās ex vītibus fēcērunt; Quid vultis? Meat and a holiday: no more barley.
+  {
+    id: 'side.celadus', title: 'Hordeāriī', where: 'thermae', after: ['side.munus'], encounter: 'celadus',
+    speaker: 'celadus', present: ['celadus'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqCeladusDone'], branch: SIDE,
+  },
+  // Photis at Milo's house: count her pecūlium (fifty sesterces); Milo, from the next room, raises her price to a hundred and twenty. You give her a sestertius.
+  {
+    id: 'side.peculium', title: 'Pecūlium', where: 'miloDomus', after: ['dea.oracle'], encounter: 'peculium',
+    speaker: 'photis', present: ['milo', 'photis'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqPeculiumDone'], branch: SIDE,
+  },
+  {
+    id: 'side.peculium.gift', title: 'Mīlō, cavē!', where: 'miloDomus', after: ['side.peculium'], line: 'Mīlō, cavē',
+    speaker: 'photis', present: ['milo', 'photis'], learns: [],
+    appear: [], leave: [], transition: 'none', date: null, flags: ['sqPeculiumGift'], branch: SIDE,
+  },
+);
+quests.push(
+  { id: 'sq_munus', step: 0, text: 'Ask Aemilius Celer, the sign painter by the notice in the Forum, about the games', showAfter: 'side.munus.notice', requires: ['games_notice'] },
+  { id: 'sq_celadus', step: 0, text: 'Find Celadus the Thracian in the exercise yard of the Stabian Baths', showAfter: 'side.munus', requires: ['celadus_at_baths'] },
+  { id: 'sq_peculium', step: 0, text: 'Photis has gone home to Milo’s house: visit her there', showAfter: 'dea.oracle', requires: [] },
+  { id: 'sq_passer', step: 0, text: 'Find Lesbia’s sparrow in the Forum: small, brown, with a red thread on its foot', showAfter: 'side.passer.meet', requires: ['lost_sparrow'] },
+  { id: 'sq_passer', step: 1, text: 'Take the sparrow back to Publius', showAfter: 'side.passer.find', requires: [] },
+  { id: 'sq_passer', step: 2, text: 'Visit Publius in the Forum again', showAfter: 'side.passer.return', requires: [] },
+  { id: 'sq_cena', step: 0, text: 'Buy bread, cheese, wine and salt at the Macellum, the market hall on the east side of the Forum', showAfter: 'side.cena', requires: ['dinner_list'] },
+  { id: 'sq_cena', step: 1, text: 'Take the dinner to Publius', showAfter: 'side.cena.emere', requires: [] },
+);
+// ---- end side lines
 
 // The lookout's encounter reports its sprite id (task npc 'latro'); on the map he is 'custos'.
 const aliases = { custos: 'latro' };

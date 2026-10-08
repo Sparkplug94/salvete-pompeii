@@ -37,7 +37,7 @@ await acquireRunLock(); // one playthrough at a time on this machine
 const browser = await chromium.launch();
 // Watchdog: a hung run must not hold the machine-wide lock for hours.
 // (--side plays the whole normal run first, then the side quests: more time.)
-const LIMIT = Number(process.env.PLAYTHROUGH_TIMEOUT_MS ?? (SIDE ? 25 : 15) * 60_000);
+const LIMIT = Number(process.env.PLAYTHROUGH_TIMEOUT_MS ?? (SIDE ? 35 : MARCUS ? 25 : 15) * 60_000);
 setTimeout(() => {
   console.error(`PLAYTHROUGH TIMEOUT after ${Math.round(LIMIT / 60_000)} min`);
   browser.close().catch(() => {}).finally(() => process.exit(3));
@@ -622,6 +622,13 @@ await walkTo(5, 9);
 await settle();
 await walkTo(39, 7);
 await settle();
+// ---- side lines (--side): the auctioneer's boy sells rides on Lucius in a hat
+if (SIDE) {
+  await talk(12, 8);
+  await playEncounter('pilleus', { wrongFirst: true });
+  await expectFlag('sqPilleusDone');
+  await settle();
+}
 await talk(15, 8);
 if (RICH) {
   await playEncounter('auctio_dives');
@@ -656,6 +663,13 @@ await talk(6, 3);
 await playEncounter('vestalia');
 await expectFlag('knowsPrice');
 await snap('mill');
+// ---- side lines (--side): Sabinus's wife, and what is under the trough
+if (SIDE) {
+  await talk(4, 5);
+  await playEncounter('pistoris_uxor', { wrongFirst: true });
+  await expectFlag('sqUxorDone');
+  await settle();
+}
 await walkTo(4, 7);
 await settle();
 // Forty sesterces: --rich works two more days at the fullery (the auction
@@ -769,6 +783,55 @@ if (SIDE) {
   await playEncounter('primus');
   await expectFlag('sqPrimusDone');
   await snap('side-end');
+  // ---- side lines (story/sideLines.js): the games notice and Aemilius
+  // Celer, Publius's sparrow and dinner (still in the Forum), then Celadus
+  // at the baths and Photis at Milo's house.
+  await talk(5, 14);
+  await expectFlag('sqMunusRead');
+  await talk(7, 14);
+  await playEncounter('munus', { wrongFirst: true });
+  await expectFlag('sqMunusDone');
+  await talk(22, 12);
+  await playEncounter('passer', { wrongFirst: true });
+  await expectFlag('sqPasserMet');
+  await settle();
+  await talk(8, 6); // the sparrow, on a statue base
+  await settle();
+  await expectFlag('sqPasserFound');
+  await talk(22, 12);
+  await settle();
+  await expectFlag('sqPasserReturned');
+  await talk(22, 12);
+  await settle(); // a few days later (a card), then the funeral
+  await playEncounter('lugete', { wrongFirst: true });
+  await expectFlag('sqPasserDone');
+  await talk(22, 12);
+  await playEncounter('cena');
+  await expectFlag('sqCenaInvited');
+  await talk(24, 8);
+  await playEncounter('cena_emere');
+  await expectFlag('sqCenaBought');
+  await talk(22, 12);
+  await settle(); // dinner, under a fade
+  await expectFlag('sqCenaDone');
+  await snap('side-cena');
+  await walkTo(0, 10);
+  await settle();
+  await walkTo(27, 10);
+  await settle();
+  await talk(12, 5);
+  await playEncounter('celadus', { wrongFirst: true });
+  await expectFlag('sqCeladusDone');
+  await walkTo(6, 8);
+  await settle();
+  await walkTo(13, 10);
+  await settle();
+  await talk(9, 3);
+  await playEncounter('peculium', { wrongFirst: true });
+  await expectFlag('sqPeculiumDone');
+  await settle(); // give her a sestertius (the first choice)
+  await expectFlag('sqPeculiumGift');
+  await snap('side-lines-end');
 }
 // ---- end side quests
 // ---- Mārcus philosophus (story/marcus.js): from the end of Stage II, the

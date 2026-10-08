@@ -48,13 +48,24 @@ import horarius from './horarius.js';
 import garum from './garum.js';
 const SIDE_QUEST_TASKS = [urna, primus, successus, iris, successusResponsum, capsarius, furBalnearius, horarius, garum];
 // ---- end side quests
-
+// ---- side lines (Gradus II; story/sideLines.js)
+import munus from './munus.js';
+import celadus from './celadus.js';
+import peculium from './peculium.js';
+import passer from './passer.js';
+import lugete from './lugete.js';
+import cena from './cena.js';
+import cenaEmere from './cenaEmere.js';
+import pilleus from './pilleus.js';
+import pistorisUxor from './pistorisUxor.js';
+const SIDE_LINE_TASKS = [munus, celadus, peculium, passer, lugete, cena, cenaEmere, pilleus, pistorisUxor];
+// ---- end side lines
 
 export const TASKS = Object.fromEntries(
   [salve, via, avus, lucerna, lucernaEmere, lucernaDare, miloDoor, iudicium, noctua, asinus, pistrinum, excusatio, photis, pistrinumSolvere, capillus,
     spartacus, haemus, tiro, caupona, convivium, nuptiae, auctio, auctioDives, miraculum, oraculum, vestalia, fullonica, fullonicaIterum, fullonicaTertium, vitis,
     praeco, vespasianus, hortulanus,
-    psyche, psycheGrana, psycheLana, ...SIDE_QUEST_TASKS].map((t) => [t.id, t]),
+    psyche, psycheGrana, psycheLana, ...SIDE_QUEST_TASKS, ...SIDE_LINE_TASKS].map((t) => [t.id, t]),
 );
 
 export const TASK_LABELS = {
@@ -106,6 +117,17 @@ export const TASK_LABELS = {
   horarius: '☀️ The sundial',
   garum: '🐟 Scaurus’s garum',
   // ---- end side quests
+  // ---- side lines
+  munus: '⚔️ The games notice',
+  celadus: '🌾 Celadus the Thracian',
+  peculium: '👛 Photis’s savings',
+  passer: '🐦 Lesbia’s sparrow',
+  lugete: '🪦 Lūgēte',
+  cena: '🧺 Publius’s dinner',
+  cena_emere: '🧺 At the market hall',
+  pilleus: '🧢 Hats for a donkey',
+  pistoris_uxor: '🥖 Under the trough',
+  // ---- end side lines
 };
 
 // Advanced mode (settings.advanced, “Prōvectus”): a node's `adv` block

@@ -2,6 +2,7 @@
 // won't pay for a fire), and Pamphile's locked door upstairs.
 
 import { L, N, transformation } from '../../story/stageOne.js';
+import { peculiumTalk } from '../../story/sideLines.js';
 
 const W = 12;
 const F = (s) => s.flags;
@@ -81,6 +82,8 @@ async function miloTalk(api, world) {
 
 async function photisTalk(api, world, npc) {
   const f = world.state.flags;
+  // Stage II, once she is home from the priests' cart: her freedom fund
+  if (await peculiumTalk(api, world, npc)) return;
   if (!f.metPhotis) {
     await api.encounter('photis', npc);
     return;

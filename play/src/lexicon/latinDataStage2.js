@@ -240,8 +240,8 @@ export const STAGE2_ROWS = [
   // The robbers' old housekeeper tells the story of Cupid and Psyche; you do
   // Venus's first two tasks (story/psyche.js, tasks/psyche*.js).
   W('anus', 'anus', 'anus, -ūs f.', 'n4', 'old woman', 2, 'people'),
-  W('venus', 'Venus', 'Venus, -eris f.', 'forms', 'Venus (goddess of love and beauty)', 0, 'name', { forms: F(['Venus', 'n.nom.sg'], ['Veneris', 'n.gen.sg'], ['Venerī', 'n.dat.sg'], ['Venerem', 'n.acc.sg'], ['Venere', 'n.abl.sg']) }),
-  W('cupido', 'Cupīdō', 'Cupīdō, -inis m.', 'forms', 'Cupid (god of love, Venus’s son)', 0, 'name', { forms: F(['Cupīdō', 'n.nom.sg'], ['Cupīdinis', 'n.gen.sg'], ['Cupīdinī', 'n.dat.sg'], ['Cupīdinem', 'n.acc.sg'], ['Cupīdine', 'n.abl.sg']) }),
+  W('venus', 'Venus', 'Venus, -eris f.', 'forms', 'Venus (goddess of love and beauty)', 0, 'name', { forms: F(['Venus', 'n.nom.sg'], ['Veneris', 'n.gen.sg'], ['Venerī', 'n.dat.sg'], ['Venerem', 'n.acc.sg'], ['Venere', 'n.abl.sg'], ['Venerēs', 'n.voc.pl']) }),
+  W('cupido', 'Cupīdō', 'Cupīdō, -inis m.', 'forms', 'Cupid (god of love, Venus’s son)', 0, 'name', { forms: F(['Cupīdō', 'n.nom.sg'], ['Cupīdinis', 'n.gen.sg'], ['Cupīdinī', 'n.dat.sg'], ['Cupīdinem', 'n.acc.sg'], ['Cupīdine', 'n.abl.sg'], ['Cupīdinēs', 'n.voc.pl']) }),
   W('styx', 'Styx', 'Styx, Stygis f.', 'forms', 'the Styx (a river of the underworld)', 0, 'place', { forms: F(['Styx', 'n.nom.sg'], ['Stygis', 'n.gen.sg']) }),
   W('proserpina', 'Prōserpina', 'Prōserpina, -ae f.', 'n1', 'Proserpina (queen of the underworld)', 0, 'name'),
   W('pensum', 'pēnsum', 'pēnsum, -ī n.', 'n2n', 'task, a day’s work', 2, 'thing'),
@@ -367,4 +367,6 @@ export const STAGE2_ROWS = [
 // ---- side quests: the Gradus II town side quests' words (sideQuestWords.js)
 import { SIDE_QUEST_ROWS } from './sideQuestWords.js';
 STAGE2_ROWS.push(...SIDE_QUEST_ROWS);
+import { SIDE_LINE_ROWS } from './sideLineWords.js';
+STAGE2_ROWS.push(...SIDE_LINE_ROWS);
 // ---- end side quests

@@ -80,6 +80,7 @@ const files = [
   ...(await readdir(new URL('world/maps/', src), { recursive: true })).filter((f) => f.endsWith('.js')).map((f) => `world/maps/${f}`),
   'story/stageOne.js', 'world/companion.js', 'lexicon/phoneUI.js',
   'story/sideQuests.js', // side quests
+  'story/sideLines.js', // side lines
 ];
 for (const f of files) {
   const text = await readFile(new URL(f, src), 'utf8');

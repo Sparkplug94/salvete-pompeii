@@ -36,12 +36,17 @@ trial, the facts learned, the transitions) and re-render
 `docs/script/stage1.md`. Update `tools/playthrough.mjs` for the new beats.
 Done when story-check shows 0 FAIL on normal, --steal and --push.
 
-## 2. Stage II: merge `stage2-story`
+## 2. Stage II, complete (8 October 2026) · DONE
 
-The story session is doing the Sextus → **Pullus** rename (the fuller's
-apprentice; Sextus now means only the *Familia Romana* Sextus, Iulia's
-husband) and rebasing onto master. After that: verify, run the reviewer
-over the Stage II screenplay, merge.
+The main line (merged 7 October) plus all of the stage's optional content:
+the story polish, Psyche's first two tasks, the town side quests, the Stage II
+half of Mārcus philosophus, and the side lines (games notice and Aemilius
+Celer, Celadus, Photis's savings, Publius's sparrow and dinner, the hat boy,
+the baker's wife). Details in `docs/stage2-script.md` ("The optional content,
+built"). `npm run story-check` now runs seven playthroughs (normal, steal,
+push, rich, psyche, side, marcus); all pass with 0 FAIL.
+
+Playtest notes wanted: everything in the side lines is new and unplaytested.
 
 ## Later
 

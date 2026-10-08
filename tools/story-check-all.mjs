@@ -8,6 +8,7 @@
 // Usage: node tools/story-check-all.mjs [--quiet] [--current-only]
 
 import { spawn } from 'node:child_process';
+import { rmSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
@@ -76,8 +77,10 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     for (const s of STAGES) scripts.set(s.n, (await import(pathToFileURL(`${ROOT}${s.file}`).href)).default);
     for (const branch of RUNS) {
       console.log(`\n=== playthrough · ${branch} ===`);
-      const code = await run(['tools/playthrough.mjs', url, ...(branch === 'normal' ? [] : [`--${branch}`])]);
       const file = `${ROOT}tools/out/transcript-${branch}.json`;
+      // A failed run must not be judged on an old transcript.
+      rmSync(file, { force: true }); rmSync(file.replace(/\.json$/, '.md'), { force: true });
+      const code = await run(['tools/playthrough.mjs', url, ...(branch === 'normal' ? [] : [`--${branch}`])]);
       if (!existsSync(file)) {
         bad = true;
         summary.push(`${branch}: playthrough exit ${code}, no transcript`);
